@@ -1,0 +1,50 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "executable": "/home/nakagawa/venvs/swallow-py312/bin/python",
+  "modules": {
+    "transformers": {
+      "version": "5.8.0",
+      "available": true
+    },
+    "pytorch_lightning": {
+      "version": "2.2.1",
+      "available": true
+    },
+    "huggingface_hub": {
+      "version": "1.14.0",
+      "available": true
+    },
+    "numpy": {
+      "version": "1.26.4",
+      "available": true
+    },
+    "iterstrat": {
+      "version": "0.1.9",
+      "available": true
+    },
+    "safetensors": {
+      "version": "0.5.3",
+      "available": true
+    }
+  },
+  "torch": "2.10.0+cu128",
+  "cuda_runtime": "12.8",
+  "cuda_available": true,
+  "device_count": 1,
+  "devices": [
+    {
+      "index": 0,
+      "name": "NVIDIA GB10",
+      "total_bytes": 128517992448,
+      "free_bytes": 109518839808,
+      "properties_total": 128517992448
+    }
+  ],
+  "tensor_probe": {
+    "passed": true,
+    "loss": 0.9707064628601074,
+    "gradient_finite": true,
+    "updated": true,
+    "device": "cuda:0"
+  }
+}

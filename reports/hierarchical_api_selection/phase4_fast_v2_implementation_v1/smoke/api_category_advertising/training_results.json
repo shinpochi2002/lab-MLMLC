@@ -1,0 +1,638 @@
+{
+  "api_validation_reduction_applied": true,
+  "classifier_uid": "api_classification/category_advertising",
+  "complete_production_selection": false,
+  "final_training": {
+    "actual_epochs": 2,
+    "best_epoch": null,
+    "best_metrics": null,
+    "best_weight_sha256": null,
+    "best_weights_restored": false,
+    "fresh_initialization": true,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.8206315636634827
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.7644291520118713
+      }
+    ],
+    "initial_model_sha256": "5738fa9aec72c43a8ea5e231c9fc17fef535e619633c775c005f1b822dc05257",
+    "train_entity_ids": [
+      "api:11877",
+      "api:13542",
+      "api:14251",
+      "mashup:1074"
+    ],
+    "train_label_weights": [
+      {
+        "correction": "zero_positive_use_one",
+        "label": "google-ad-manager",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": "zero_positive_use_one",
+        "label": "google-ads",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": "zero_positive_use_one",
+        "label": "google-adsense",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": null,
+        "label": "google-adwords",
+        "negative": 3,
+        "pos_weight": 3.0,
+        "positive": 1
+      },
+      {
+        "correction": null,
+        "label": "google-affiliate-network",
+        "negative": 3,
+        "pos_weight": 3.0,
+        "positive": 1
+      },
+      {
+        "correction": null,
+        "label": "launchbit",
+        "negative": 3,
+        "pos_weight": 3.0,
+        "positive": 1
+      },
+      {
+        "correction": "zero_positive_use_one",
+        "label": "prosperent",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": "zero_positive_use_one",
+        "label": "unbounce",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": "zero_positive_use_one",
+        "label": "yahoo-ads",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": "zero_positive_use_one",
+        "label": "yahoo-search-marketing",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": "zero_positive_use_one",
+        "label": "zanox",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      }
+    ],
+    "train_services": 4,
+    "uses_previous_fold_weights": false,
+    "validation_services": 0
+  },
+  "fixed_evaluation_used": false,
+  "folds_tested": [
+    "fold_01"
+  ],
+  "learning_rate_candidates": [
+    2e-05
+  ],
+  "legacy_inference_strict_load_and_logits_equal": true,
+  "model_sha256": "33429f156e917da1face83e53b5e0771480e09b6a5ca2b39c2f306654be563e0",
+  "phase4_experiment_id": "phase4_lr2e5_api_validation_negative_half_v1",
+  "results": [
+    {
+      "best_epoch": 2,
+      "fold_id": "fold_01",
+      "learning_rate": 2e-05,
+      "micro_f1": 0.0,
+      "precision": 0.0,
+      "ratio": 1,
+      "recall": 0.0,
+      "validation_loss": 0.743848979473114
+    },
+    {
+      "best_epoch": 2,
+      "fold_id": "fold_01",
+      "learning_rate": 2e-05,
+      "micro_f1": 0.0,
+      "precision": 0.0,
+      "ratio": 3,
+      "recall": 0.0,
+      "validation_loss": 0.7461190819740295
+    },
+    {
+      "best_epoch": 2,
+      "fold_id": "fold_01",
+      "learning_rate": 2e-05,
+      "micro_f1": 0.0,
+      "precision": 0.0,
+      "ratio": 5,
+      "recall": 0.0,
+      "validation_loss": 0.7461190819740295
+    }
+  ],
+  "roundtrip_predictions_equal": true,
+  "runs": [
+    {
+      "best_checkpoint_path": "best_ratio_1_fold_01_lr_2e-05.pth",
+      "best_epoch": 2,
+      "best_metrics": {
+        "micro_f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "validation_loss": 0.743848979473114
+      },
+      "best_weight_sha256": "52a6cbede941a838fcef2faedefbdfa31b542a3be123d0c9caf01cb2f256f814",
+      "best_weights_restored": true,
+      "fold_id": "fold_01",
+      "history": [
+        {
+          "epoch": 1,
+          "fn": 1,
+          "fp": 20,
+          "micro_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "services": 4,
+          "tp": 0,
+          "train_loss": 0.8206315636634827,
+          "validation_loss": 0.7684010863304138
+        },
+        {
+          "epoch": 2,
+          "fn": 1,
+          "fp": 18,
+          "micro_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "services": 4,
+          "tp": 0,
+          "train_loss": 0.7644291520118713,
+          "validation_loss": 0.743848979473114
+        }
+      ],
+      "initial_model_sha256": "5738fa9aec72c43a8ea5e231c9fc17fef535e619633c775c005f1b822dc05257",
+      "learning_rate": 2e-05,
+      "micro_f1": 0.0,
+      "precision": 0.0,
+      "ratio": 1,
+      "recall": 0.0,
+      "train_entity_ids": [
+        "api:11877",
+        "api:13542",
+        "api:14251",
+        "mashup:1074"
+      ],
+      "train_label_weights": [
+        {
+          "correction": "zero_positive_use_one",
+          "label": "google-ad-manager",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "google-ads",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "google-adsense",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": null,
+          "label": "google-adwords",
+          "negative": 3,
+          "pos_weight": 3.0,
+          "positive": 1
+        },
+        {
+          "correction": null,
+          "label": "google-affiliate-network",
+          "negative": 3,
+          "pos_weight": 3.0,
+          "positive": 1
+        },
+        {
+          "correction": null,
+          "label": "launchbit",
+          "negative": 3,
+          "pos_weight": 3.0,
+          "positive": 1
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "prosperent",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "unbounce",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "yahoo-ads",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "yahoo-search-marketing",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "zanox",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        }
+      ],
+      "train_services": 4,
+      "validation_entity_ids": [
+        "mashup:1008",
+        "mashup:1018",
+        "mashup:1025",
+        "mashup:2183"
+      ],
+      "validation_loss": 0.743848979473114,
+      "validation_services": 4
+    },
+    {
+      "best_checkpoint_path": "best_ratio_3_fold_01_lr_2e-05.pth",
+      "best_epoch": 2,
+      "best_metrics": {
+        "micro_f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "validation_loss": 0.7461190819740295
+      },
+      "best_weight_sha256": "46be7c73b41d1f8a68fc584c51d216c4f0a3d76d2b1437e39e847b38dd243c62",
+      "best_weights_restored": true,
+      "fold_id": "fold_01",
+      "history": [
+        {
+          "epoch": 1,
+          "fn": 1,
+          "fp": 20,
+          "micro_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "services": 4,
+          "tp": 0,
+          "train_loss": 0.8235335946083069,
+          "validation_loss": 0.7700220346450806
+        },
+        {
+          "epoch": 2,
+          "fn": 1,
+          "fp": 18,
+          "micro_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "services": 4,
+          "tp": 0,
+          "train_loss": 0.7671268284320831,
+          "validation_loss": 0.7461190819740295
+        }
+      ],
+      "initial_model_sha256": "5738fa9aec72c43a8ea5e231c9fc17fef535e619633c775c005f1b822dc05257",
+      "learning_rate": 2e-05,
+      "micro_f1": 0.0,
+      "precision": 0.0,
+      "ratio": 3,
+      "recall": 0.0,
+      "train_entity_ids": [
+        "api:11877",
+        "api:13542",
+        "api:14251",
+        "mashup:101"
+      ],
+      "train_label_weights": [
+        {
+          "correction": "zero_positive_use_one",
+          "label": "google-ad-manager",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "google-ads",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "google-adsense",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": null,
+          "label": "google-adwords",
+          "negative": 3,
+          "pos_weight": 3.0,
+          "positive": 1
+        },
+        {
+          "correction": null,
+          "label": "google-affiliate-network",
+          "negative": 3,
+          "pos_weight": 3.0,
+          "positive": 1
+        },
+        {
+          "correction": null,
+          "label": "launchbit",
+          "negative": 3,
+          "pos_weight": 3.0,
+          "positive": 1
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "prosperent",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "unbounce",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "yahoo-ads",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "yahoo-search-marketing",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "zanox",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        }
+      ],
+      "train_services": 4,
+      "validation_entity_ids": [
+        "mashup:1008",
+        "mashup:1018",
+        "mashup:1025",
+        "mashup:2183"
+      ],
+      "validation_loss": 0.7461190819740295,
+      "validation_services": 4
+    },
+    {
+      "best_checkpoint_path": "best_ratio_5_fold_01_lr_2e-05.pth",
+      "best_epoch": 2,
+      "best_metrics": {
+        "micro_f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "validation_loss": 0.7461190819740295
+      },
+      "best_weight_sha256": "46be7c73b41d1f8a68fc584c51d216c4f0a3d76d2b1437e39e847b38dd243c62",
+      "best_weights_restored": true,
+      "fold_id": "fold_01",
+      "history": [
+        {
+          "epoch": 1,
+          "fn": 1,
+          "fp": 20,
+          "micro_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "services": 4,
+          "tp": 0,
+          "train_loss": 0.8235335946083069,
+          "validation_loss": 0.7700220346450806
+        },
+        {
+          "epoch": 2,
+          "fn": 1,
+          "fp": 18,
+          "micro_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "services": 4,
+          "tp": 0,
+          "train_loss": 0.7671268284320831,
+          "validation_loss": 0.7461190819740295
+        }
+      ],
+      "initial_model_sha256": "5738fa9aec72c43a8ea5e231c9fc17fef535e619633c775c005f1b822dc05257",
+      "learning_rate": 2e-05,
+      "micro_f1": 0.0,
+      "precision": 0.0,
+      "ratio": 5,
+      "recall": 0.0,
+      "train_entity_ids": [
+        "api:11877",
+        "api:13542",
+        "api:14251",
+        "mashup:101"
+      ],
+      "train_label_weights": [
+        {
+          "correction": "zero_positive_use_one",
+          "label": "google-ad-manager",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "google-ads",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "google-adsense",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": null,
+          "label": "google-adwords",
+          "negative": 3,
+          "pos_weight": 3.0,
+          "positive": 1
+        },
+        {
+          "correction": null,
+          "label": "google-affiliate-network",
+          "negative": 3,
+          "pos_weight": 3.0,
+          "positive": 1
+        },
+        {
+          "correction": null,
+          "label": "launchbit",
+          "negative": 3,
+          "pos_weight": 3.0,
+          "positive": 1
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "prosperent",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "unbounce",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "yahoo-ads",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "yahoo-search-marketing",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "zanox",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        }
+      ],
+      "train_services": 4,
+      "validation_entity_ids": [
+        "mashup:1008",
+        "mashup:1018",
+        "mashup:1025",
+        "mashup:2183"
+      ],
+      "validation_loss": 0.7461190819740295,
+      "validation_services": 4
+    }
+  ],
+  "selected": {
+    "best_epochs": [
+      2
+    ],
+    "epochs": 2,
+    "learning_rate": 2e-05,
+    "mean_metrics": {
+      "micro_f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "validation_loss": 0.743848979473114
+    },
+    "per_ratio_best": [
+      {
+        "best_epochs": [
+          2
+        ],
+        "learning_rate": 2e-05,
+        "mean_metrics": {
+          "micro_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "validation_loss": 0.743848979473114
+        },
+        "ratio": 1
+      },
+      {
+        "best_epochs": [
+          2
+        ],
+        "learning_rate": 2e-05,
+        "mean_metrics": {
+          "micro_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "validation_loss": 0.7461190819740295
+        },
+        "ratio": 3
+      },
+      {
+        "best_epochs": [
+          2
+        ],
+        "learning_rate": 2e-05,
+        "mean_metrics": {
+          "micro_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "validation_loss": 0.7461190819740295
+        },
+        "ratio": 5
+      }
+    ],
+    "ratio": 1,
+    "selection_origin": "local development validation; not fixed validation100/test236"
+  },
+  "selection_performed": true,
+  "single_output_sigmoid_shape": [
+    1,
+    11
+  ],
+  "smoke_only": true,
+  "validation_overlay_path": "data/hierarchical_api_selection/api_validation_half_v1/validation_subsets/api_classification/category_advertising.json",
+  "validation_overlay_sha256": "a7d160d8c05458d9d640c6b983e358bc117372ad1ecfb2c4113f7399fe5486dd"
+}

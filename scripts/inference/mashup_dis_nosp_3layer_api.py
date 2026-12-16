@@ -15,6 +15,9 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common.project_paths import legacy_path
+from common.inference_threshold import inference_threshold
+
+INFERENCE_THRESHOLD = inference_threshold()
 
 target = os.getenv("TARGET", "16_4_3")
 _tokens = target.replace("-", "_").split("_")
@@ -140,7 +143,7 @@ def load_model(model_class, model_name, num_labels, path=None):
     return model.to('cuda')
 
 # Prediction function for a single text
-def predict(text, model, tokenizer, index_to_category, threshold=0.5):
+def predict(text, model, tokenizer, index_to_category, threshold=INFERENCE_THRESHOLD):
     inputs = tokenizer(text, return_tensors="pt", max_length=512, truncation=True, padding="max_length").to('cuda')
     input_ids = inputs["input_ids"]
     attention_mask = inputs["attention_mask"]
@@ -154,7 +157,7 @@ def predict(text, model, tokenizer, index_to_category, threshold=0.5):
     return recommended_categories, probs
 
 
-def run_model_and_get_results(text, model, tokenizer, index_to_category, threshold=0.5):
+def run_model_and_get_results(text, model, tokenizer, index_to_category, threshold=INFERENCE_THRESHOLD):
     """
     モデルによる予測を行い、結果を返す関数。
 

@@ -1,0 +1,15 @@
+{
+  "names": [
+    "test_early_stopping_restores_earlier_best_epoch",
+    "test_lr_loss_first_ratio_f1_first_median",
+    "test_ties_choose_smaller_ratio_and_lr",
+    "test_missing_duplicate_or_nonfinite_result_rejected",
+    "test_single_output_loss_nonzero_gradient"
+  ],
+  "passed": true,
+  "run": 5,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "scope": "Existing CPU synthetic tests, including mocked early stopping; separate from real GPU BERT checks"
+}

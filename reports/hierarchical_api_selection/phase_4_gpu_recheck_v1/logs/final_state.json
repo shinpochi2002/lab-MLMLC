@@ -1,0 +1,54 @@
+{
+  "nvidia_smi": {
+    "command": [
+      "nvidia-smi"
+    ],
+    "returncode": 0,
+    "stdout": "Thu Oct 22 15:34:09 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GB10                    On  |   0000000F:01:00.0 Off |                  N/A |\n| N/A   39C    P8              5W /  N/A  | Not Supported          |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+    "stderr": ""
+  },
+  "git_status": {
+    "command": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "returncode": 0,
+    "stdout": "?? reports/hierarchical_api_selection/phase_4_gpu_recheck_v1/\n",
+    "stderr": ""
+  },
+  "git_diff": {
+    "command": [
+      "git",
+      "diff",
+      "--stat"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "git_cached": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--stat"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "git_new_ignored": {
+    "command": [
+      "git",
+      "ls-files",
+      "--others",
+      "--ignored",
+      "--exclude-standard",
+      "results/hierarchical_api_selection/phase_4_gpu_recheck_v1"
+    ],
+    "returncode": 0,
+    "stdout": "results/hierarchical_api_selection/phase_4_gpu_recheck_v1/api_cv_multi/config.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/api_cv_multi/failure_attempt_1.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/api_holdout_multi/config.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/api_holdout_multi/failure_attempt_1.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/api_one_positive/config.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/api_one_positive/failure_attempt_1.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/api_single_output/config.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/api_single_output/failure_attempt_1.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/category_cv/config.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/category_cv/failure_attempt_1.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/category_holdout/config.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/category_holdout/failure_attempt_1.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_cv_multi/api_labels.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_cv_multi/best_model.pth\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_cv_multi/config.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_cv_multi/result.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_cv_multi_lr3e5/api_labels.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_cv_multi_lr3e5/best_model.pth\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_cv_multi_lr3e5/config.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_cv_multi_lr3e5/result.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_holdout_multi/api_labels.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_holdout_multi/best_model.pth\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_holdout_multi/config.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_holdout_multi/result.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_one_positive/api_labels.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_one_positive/config.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_one_positive/model_weights.pth\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_one_positive/result.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_single_output/api_labels.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_single_output/best_model.pth\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_single_output/config.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_single_output/result.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_cv/best_model.pth\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_cv/category_labels.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_cv/config.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_cv/result.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_cv_final/category_labels.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_cv_final/config.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_cv_final/model_weights.pth\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_cv_final/result.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_cv_lr3e5/best_model.pth\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_cv_lr3e5/category_labels.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_cv_lr3e5/config.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_cv_lr3e5/result.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_holdout/best_model.pth\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_holdout/category_labels.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_holdout/config.json\nresults/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_holdout/result.json\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "fingerprint": "b7aa2fee8536227bb510f61b042dd423bd237ea7341e31e099237009ac774dfb",
+  "identity": {
+    "batch_size": 1,
+    "datasets": {
+      "layer2_4_43": "/home/nakagawa/lab-MLMLC/data/splits/model_selection/validation/by_pattern/4-43/test_data_mashup_apis_with_hierarchy_layer2_4_drop_unknown_samples_categories_from_collaboration_api_name_masked.json"
+    },
+    "device": "cuda:0",
+    "evaluator_sha256": "0500c76d5e4365ba34e8274cc07bc24d4a31e03abd7827b95d4f6019a99e91d8",
+    "experiment_id": "phase4_lr2e5_api_validation_negative_half_v1",
+    "model_root": "/home/nakagawa/lab-MLMLC/results/hierarchical_api_selection/phase4_all_training_v2",
+    "patterns": [
+      "layer2_4_43"
+    ],
+    "sample_keys": [
+      "weathercheck"
+    ],
+    "schema_version": 1,
+    "selection": null,
+    "selection_sha256": null,
+    "smoke_only": true,
+    "split": "validation",
+    "split_manifest": "/home/nakagawa/lab-MLMLC/data/splits/model_selection/manifest.json",
+    "split_manifest_sha256": "15d2e6ad81e7e6394da9e12173698420f67d6bcf282775df5ab36dcffff1d4ad",
+    "threshold": 0.5,
+    "threshold_comparison": ">=",
+    "training_fingerprint": "2b83cbcfc0bae4938499de413eb18f941b39d8303d3bde0f4f6c0a247232d09b"
+  },
+  "state": "complete"
+}

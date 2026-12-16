@@ -1,0 +1,47 @@
+{
+  "classifier_uid": "api_classification/category_weather",
+  "entity_indices": [
+    0
+  ],
+  "entity_keys": [
+    "weathercheck"
+  ],
+  "fingerprint": "b7aa2fee8536227bb510f61b042dd423bd237ea7341e31e099237009ac774dfb",
+  "model_sha256": "2549bebfbe3baf0eeba04549d6d3a469dcce6c1f1c212dd55e4eaefb6d129644",
+  "output_labels": [
+    "accuweather",
+    "aerisweather",
+    "api-hood-global-tides",
+    "metno-weather",
+    "national-weather-service-ndfd",
+    "noaa-national-weather-service-nws-ndfd-soap",
+    "norway-weather",
+    "openweathermap",
+    "weather-central",
+    "weather-channel",
+    "world-weather-online"
+  ],
+  "predictions": {
+    "0": [
+      "weather-channel"
+    ]
+  },
+  "probabilities": {
+    "0": [
+      0.31805694103240967,
+      0.08905278891324997,
+      0.042906854301691055,
+      0.06178519129753113,
+      0.16873699426651,
+      0.07573572546243668,
+      0.09239446371793747,
+      0.3863218426704407,
+      0.43576619029045105,
+      0.9045152068138123,
+      0.21045905351638794
+    ]
+  },
+  "schema_version": 1,
+  "threshold": 0.5,
+  "threshold_comparison": ">="
+}

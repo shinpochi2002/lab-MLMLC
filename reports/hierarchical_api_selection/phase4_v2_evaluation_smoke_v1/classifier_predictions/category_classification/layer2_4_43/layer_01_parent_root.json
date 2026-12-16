@@ -1,0 +1,33 @@
+{
+  "classifier_uid": "category_classification/layer2_4_43/layer_01_parent_root",
+  "entity_indices": [
+    0
+  ],
+  "entity_keys": [
+    "weathercheck"
+  ],
+  "fingerprint": "b7aa2fee8536227bb510f61b042dd423bd237ea7341e31e099237009ac774dfb",
+  "model_sha256": "adbae0f52ab60e7ca01f9ab455e64adceb78925c84433dcc35fd8a406b503c57",
+  "output_labels": [
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "predictions": {
+    "0": [
+      "3"
+    ]
+  },
+  "probabilities": {
+    "0": [
+      0.04830591753125191,
+      0.08134817332029343,
+      0.1668645441532135,
+      0.9891881346702576
+    ]
+  },
+  "schema_version": 1,
+  "threshold": 0.5,
+  "threshold_comparison": ">="
+}

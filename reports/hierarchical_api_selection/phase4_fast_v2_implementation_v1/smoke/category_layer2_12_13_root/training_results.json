@@ -1,0 +1,328 @@
+{
+  "api_validation_reduction_applied": false,
+  "classifier_uid": "category_classification/layer2_12_13/layer_01_parent_root",
+  "complete_production_selection": false,
+  "final_training": {
+    "actual_epochs": 2,
+    "best_epoch": null,
+    "best_metrics": null,
+    "best_weight_sha256": null,
+    "best_weights_restored": false,
+    "fresh_initialization": true,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.7789807319641113
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.718409389257431
+      }
+    ],
+    "initial_model_sha256": "f59f65565603674c7ba84f02bba8b7edd14a7cb93cad9935b290bd4fd11712f3",
+    "train_entity_ids": [
+      "api:1",
+      "api:100",
+      "api:1000",
+      "api:10000"
+    ],
+    "train_label_weights": [
+      {
+        "correction": "zero_positive_use_one",
+        "label": "0",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": "zero_positive_use_one",
+        "label": "1",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": "zero_positive_use_one",
+        "label": "10",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": "zero_positive_use_one",
+        "label": "11",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": null,
+        "label": "2",
+        "negative": 3,
+        "pos_weight": 3.0,
+        "positive": 1
+      },
+      {
+        "correction": "zero_positive_use_one",
+        "label": "3",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": "zero_positive_use_one",
+        "label": "4",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": null,
+        "label": "5",
+        "negative": 2,
+        "pos_weight": 1.0,
+        "positive": 2
+      },
+      {
+        "correction": "zero_positive_use_one",
+        "label": "6",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": "zero_positive_use_one",
+        "label": "7",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": "zero_positive_use_one",
+        "label": "8",
+        "negative": 4,
+        "pos_weight": 1.0,
+        "positive": 0
+      },
+      {
+        "correction": null,
+        "label": "9",
+        "negative": 3,
+        "pos_weight": 3.0,
+        "positive": 1
+      }
+    ],
+    "train_services": 4,
+    "uses_previous_fold_weights": false,
+    "validation_services": 0
+  },
+  "fixed_evaluation_used": false,
+  "folds_tested": [
+    "fold_01"
+  ],
+  "learning_rate_candidates": [
+    2e-05
+  ],
+  "legacy_inference_strict_load_and_logits_equal": true,
+  "model_sha256": "75ea6d182c00479334a4830aa2da064fd977439d6d136c5656b5603583e715d2",
+  "phase4_experiment_id": "phase4_lr2e5_api_validation_negative_half_v1",
+  "results": [
+    {
+      "best_epoch": 2,
+      "fold_id": "fold_01",
+      "learning_rate": 2e-05,
+      "micro_f1": 0.24999999999999997,
+      "precision": 0.15,
+      "ratio": 0,
+      "recall": 0.75,
+      "validation_loss": 0.6811919808387756
+    }
+  ],
+  "roundtrip_predictions_equal": true,
+  "runs": [
+    {
+      "best_checkpoint_path": "best_ratio_0_fold_01_lr_2e-05.pth",
+      "best_epoch": 2,
+      "best_metrics": {
+        "micro_f1": 0.24999999999999997,
+        "precision": 0.15,
+        "recall": 0.75,
+        "validation_loss": 0.6811919808387756
+      },
+      "best_weight_sha256": "ac7f789fe011569af488bb00ed039c04d5c31d20f46eab78d02e7499c3ba5184",
+      "best_weights_restored": true,
+      "fold_id": "fold_01",
+      "history": [
+        {
+          "epoch": 1,
+          "fn": 1,
+          "fp": 23,
+          "micro_f1": 0.19999999999999998,
+          "precision": 0.11538461538461539,
+          "recall": 0.75,
+          "services": 4,
+          "tp": 3,
+          "train_loss": 0.7789807319641113,
+          "validation_loss": 0.753151923418045
+        },
+        {
+          "epoch": 2,
+          "fn": 1,
+          "fp": 17,
+          "micro_f1": 0.24999999999999997,
+          "precision": 0.15,
+          "recall": 0.75,
+          "services": 4,
+          "tp": 3,
+          "train_loss": 0.718409389257431,
+          "validation_loss": 0.6811919808387756
+        }
+      ],
+      "initial_model_sha256": "f59f65565603674c7ba84f02bba8b7edd14a7cb93cad9935b290bd4fd11712f3",
+      "learning_rate": 2e-05,
+      "micro_f1": 0.24999999999999997,
+      "precision": 0.15,
+      "ratio": 0,
+      "recall": 0.75,
+      "train_entity_ids": [
+        "api:1",
+        "api:100",
+        "api:1000",
+        "api:10000"
+      ],
+      "train_label_weights": [
+        {
+          "correction": "zero_positive_use_one",
+          "label": "0",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "1",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "10",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "11",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": null,
+          "label": "2",
+          "negative": 3,
+          "pos_weight": 3.0,
+          "positive": 1
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "3",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "4",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": null,
+          "label": "5",
+          "negative": 2,
+          "pos_weight": 1.0,
+          "positive": 2
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "6",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "7",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": "zero_positive_use_one",
+          "label": "8",
+          "negative": 4,
+          "pos_weight": 1.0,
+          "positive": 0
+        },
+        {
+          "correction": null,
+          "label": "9",
+          "negative": 3,
+          "pos_weight": 3.0,
+          "positive": 1
+        }
+      ],
+      "train_services": 4,
+      "validation_entity_ids": [
+        "api:10005",
+        "api:10015",
+        "api:10016",
+        "api:10034"
+      ],
+      "validation_loss": 0.6811919808387756,
+      "validation_services": 4
+    }
+  ],
+  "selected": {
+    "best_epochs": [
+      2
+    ],
+    "epochs": 2,
+    "learning_rate": 2e-05,
+    "mean_metrics": {
+      "micro_f1": 0.24999999999999997,
+      "precision": 0.15,
+      "recall": 0.75,
+      "validation_loss": 0.6811919808387756
+    },
+    "per_ratio_best": [
+      {
+        "best_epochs": [
+          2
+        ],
+        "learning_rate": 2e-05,
+        "mean_metrics": {
+          "micro_f1": 0.24999999999999997,
+          "precision": 0.15,
+          "recall": 0.75,
+          "validation_loss": 0.6811919808387756
+        },
+        "ratio": 0
+      }
+    ],
+    "ratio": 0,
+    "selection_origin": "local development validation; not fixed validation100/test236"
+  },
+  "selection_performed": true,
+  "single_output_sigmoid_shape": [
+    1,
+    12
+  ],
+  "smoke_only": true,
+  "validation_overlay_path": null,
+  "validation_overlay_sha256": null
+}

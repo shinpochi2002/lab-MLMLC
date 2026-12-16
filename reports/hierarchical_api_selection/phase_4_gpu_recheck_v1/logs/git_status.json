@@ -1,0 +1,11 @@
+{
+  "command": [
+    "git",
+    "status",
+    "--short",
+    "--untracked-files=all"
+  ],
+  "returncode": 0,
+  "stdout": "?? reports/hierarchical_api_selection/phase_4_gpu_recheck_v1/logs/git_branch.json\n?? reports/hierarchical_api_selection/phase_4_gpu_recheck_v1/logs/git_head.json\n?? reports/hierarchical_api_selection/phase_4_gpu_recheck_v1/logs/gpu_processes.json\n?? reports/hierarchical_api_selection/phase_4_gpu_recheck_v1/logs/hostname.json\n?? reports/hierarchical_api_selection/phase_4_gpu_recheck_v1/logs/nvidia_query.json\n?? reports/hierarchical_api_selection/phase_4_gpu_recheck_v1/logs/nvidia_smi.json\n",
+  "stderr": ""
+}

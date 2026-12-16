@@ -66,6 +66,8 @@ def create_split(
     output_dir: Path = DEFAULT_SPLIT_DIR,
     validation_size: int = 100,
     seed: int = 42,
+    *,
+    validation_keys: list[str] | None = None,
 ) -> dict[str, Any]:
     source_root, source_path = source_root.resolve(), source_path.resolve()
     output_dir = output_dir.resolve()
@@ -77,7 +79,14 @@ def create_split(
     identities = {key: sample_identity(entry) for key, entry in source.items()}
     if len({identity[0] for identity in identities.values()}) != len(source):
         raise ValueError("Source contains duplicate numeric mashup IDs")
-    splits = split_keys(source, validation_size, seed)
+    if validation_keys is None:
+        splits = split_keys(source, validation_size, seed)
+    else:
+        keys = set(validation_keys)
+        if (len(keys) != len(validation_keys) or not keys or not keys < set(source)
+                or len(keys) != validation_size):
+            raise ValueError("Invalid explicit validation membership")
+        splits = {"validation": sorted(keys), "test": sorted(set(source) - keys)}
     membership = {name: set(keys) for name, keys in splits.items()}
     paths = sorted(set(
         list((source_root / "layer1_direct_api").glob("*_drop_unknown_samples*.json"))
@@ -104,7 +113,8 @@ def create_split(
     manifest = {
         "schema_version": 1,
         "purpose": "Select the hierarchy using validation only; evaluate the fixed choice on test.",
-        "sampling": "random.Random(seed).sample(sorted(mashup_keys), validation_size)",
+        "sampling": ("random.Random(seed).sample(sorted(mashup_keys), validation_size)"
+                     if validation_keys is None else "explicit validation keys; see parent fold manifest"),
         "seed": seed,
         "source": source_path.relative_to(source_root).as_posix(),
         "source_sha256": source_hash,

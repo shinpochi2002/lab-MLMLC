@@ -1,0 +1,55 @@
+{
+  "chosen": {
+    "ratio": 0,
+    "learning_rate": 3e-05,
+    "mean_metrics": {
+      "validation_loss": 0.6119146347045898,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "micro_f1": 0.6666666666666666
+    },
+    "best_epochs": [
+      2
+    ],
+    "epochs": 2,
+    "selection_origin": "local development validation; not fixed validation100/test236",
+    "per_ratio_best": [
+      {
+        "ratio": 0,
+        "learning_rate": 3e-05,
+        "mean_metrics": {
+          "validation_loss": 0.6119146347045898,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "micro_f1": 0.6666666666666666
+        },
+        "best_epochs": [
+          2
+        ]
+      }
+    ]
+  },
+  "scope": "one saved Fold, bounded subset, API ratio1 only; NOT production hyperparameter selection",
+  "actual_gpu_scores": [
+    {
+      "ratio": 0,
+      "learning_rate": 2e-05,
+      "fold_id": "fold_01",
+      "best_epoch": 2,
+      "validation_loss": 0.6272402405738831,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "micro_f1": 0.6666666666666666
+    },
+    {
+      "ratio": 0,
+      "learning_rate": 3e-05,
+      "fold_id": "fold_01",
+      "best_epoch": 2,
+      "validation_loss": 0.6119146347045898,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "micro_f1": 0.6666666666666666
+    }
+  ]
+}

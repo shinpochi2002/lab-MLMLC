@@ -1,0 +1,1394 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-10-28T05:26:42.440025+00:00",
+  "experiment_id": "phase4_lr2e5_api_validation_negative_half_v1",
+  "policy": {
+    "experiment_id": "phase4_lr2e5_api_validation_negative_half_v1",
+    "learning_rates": [
+      2e-05
+    ],
+    "api_validation_negative_fraction": 0.5,
+    "seed": 42,
+    "positive_group_policy": "retain all records in every positive-bearing Validation group",
+    "negative_group_policy": "deterministic whole-group prefix targeting ceil(50% of records in negative-only groups); retain at least one negative group when available",
+    "excluded_negative_policy": "do not move excluded Validation negatives to Train",
+    "train_negative_sampling": "unchanged Phase 3 ratio 1/3/5 artifacts",
+    "category_validation": "unchanged Phase 2 artifacts",
+    "fixed_evaluation": "Validation100/Test236 excluded and never used for fitting or condition selection"
+  },
+  "source_hashes": {
+    "data/hierarchical_api_selection/api_negative_sampling_v2/manifests/classifier_manifest.json": "90cb42161a201bb0fdc87d3434290621567fc996fc531bebc9614f626b6b8a75",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_accounting.json": "c09850ea61d201fb5683799fecc1893b2dcd645fbf293b7ff3023bf756f1b0de",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_addresses.json": "d76b14cc3a8243af20fcebf80016ca11244252c29819bbe56868b6bae7e61375",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_advertising.json": "61a100a63f6c21fef4dffd7742c75c697f24b774c362170c3cc7d85faf312306",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_air_travel.json": "0a813e2cbdd7f00f4e16e98f5c4a65ffbbdf498280def2dc1f38530988db3676",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_analytics.json": "c09dc5fad90a799db35338213eb838036812a647f8d0b645392dcf5b3c5daeb8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_animals.json": "a135df4996b739c9b666ee436deb13cc9ea4c3f0ca6784b34bb993df91320ab9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_api.json": "e800b3cbefb39466b0376b0c5976267a83ab101f20995e9b4fe834c855139cf3",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_application_development.json": "70e897b87ac3309013cd3cd92d29f477886df5abc7c25250c118bf692681e2d0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_applications.json": "d56aeaead80bf0b9587f65b9e15cd139a0bb10652b45f4fe63d3c2d125e627a5",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_astronomy.json": "d39df9e4fc0cce4b89c1b46588041dd556dfb383cbff8d32436df8331f68bd8d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_authentication.json": "365d05d84ee64216b05d7d228169a26c2c8a024a00f2ba52d9a73723b1c9765f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_auto.json": "9d03b79adbb1120b8fd9b2e700f590e6407ee740145d017813d0fda95aee565a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_backend.json": "06ed37fa39e59b3766a4ae467f40fbf2569704250d7b5f853165658265ca7e6c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_barcodes.json": "64763775c8e82f8db5cffc32887a5cbab6efdf400fcadd4d0f396d4b50921d56",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_big_data.json": "af96f07992edf31de6461608184ab40eca3faa6de7f7c4fd9f72cf9469db0dfa",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_biometrics.json": "45d6d17d251c477f7a3ea4a27e87fe914c55b6a5fed16be58c4939cde872d000",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_bitcoin.json": "971e5e382595a2283e193fd7b2653793e51b7d6bf6e47a925d28ec01de62e1a4",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_blockchain.json": "7a0683f692fc4852fe6d2aeb27c509795869a2be6a40eaece9f1721a16fb4b43",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_blogging.json": "40f5e2d70f8eb30be4a97e0e7ea60da196e8f7329568f8a086e0552514941851",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_booking.json": "830d6d1905257bfd83fe302a71341b9b39dc7faca04e8c211937e358c0e9cb99",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_bookmarks.json": "18905a5e012acbcc9eaa85d0bea8ab418a222f0ee4eb77c1480b14367d560004",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_books.json": "5c01857c961c30fdeae259b1f6ee89d28d18ebed2ef116e510f4fd53a71404e0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_bots.json": "e2949afa34821a4aacf9cb227509f5b9b7f5ac36194b1eb03d07c09af535704f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_business.json": "0a32d73ef081422be337723cac9968b6f6fcc017d85a1eae333a2a6b6612d1ba",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_calendars.json": "ff68ec06ba012fba6ee002df217928b0b79990715443824bdcf9c5136cf9a764",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_chat.json": "80f3c6c41e6fa909cf947ee3e440db0cf0e93aacae022f04da37f70ec3b989c9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_classification.json": "21e998e6f0ec7189e5ce8b24164be805cacd8de1eacc5a4380b0e4b3fc05f939",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_cloud.json": "8c5c1d502c21e9512d620777bd512e3680c1c6bf02ad92463451011f0afa466d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_collaboration.json": "9a461d462f933aad7745a43ddb4216c5a65e7491e77ee54d2b5a87aeac028354",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_content.json": "d5c903536bd777b9b0d006fde166ffe36393d22de462fec1b04d018d7666037b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_coupons.json": "91d1bc7c687b78f4be84451b09fa8be8527614bd7b91af4ddd72f3597d32b6a8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_covid_19.json": "a1b0fe11caab0264acc5fe62ff834968de6e06c7047179510d80bb582090b797",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_cryptocurrency.json": "07526fee1ba703023bd7776adf43df1b449727df811e0e31d67ad894184d0cf6",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_cycling.json": "122617e633362fd5912ee71c372a6a8801caa7c7263f983f250e99c6308f7578",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_data.json": "578c01888a2bf08b69f26bb28f1f441d91570861750a92b9f10460069590b152",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_data_as_a_service.json": "c0f3184a9e080c8fbcde628a98717b3b08e6c0ebd775e7a7b78dac5ffee1aea8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_data_mining.json": "6be42067c937ac1004e6c5640c774011abbf5cbe833f799e2738c0132e28f261",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_database.json": "ee5a6177e9a79a142e4266e53b67e82ee13b9b1c1772c0fd9bb9e3382b2e226a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_design.json": "e1406be2ae47deead137d7ee5149652ef1ca51d39e88b233174af74b30b4675c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_developers.json": "1d2bf1aa73826912ebeaf2bca476d078f9af71992330cc4f5f6a3343a379d688",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_documents.json": "1b67d9630a6c6b807f81c3644f6a866d3ca3dc71fdf05b0b755a37bb59ec6a75",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_domains.json": "d9a19c223896c6225fe11d458a219ed0f963d58175bb315623044f620af6741a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_ecommerce.json": "a5a035c2cb88562a681779b81b27e2e4f5a26654baec62b9bcbc7a19c5fd7c69",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_education.json": "a3a3af63da7dad3735fabb9335082f8e92fd31e914d77176f5ec99ce040f2349",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_electronic_signature.json": "051836981eeb88166c753e6ed2f23edf0b1ed96e865f7b382860bb4b793ebdd8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_email.json": "124d146cfc283c14342aa0ee6e1124604d8c14e944a1ecace73b76b3b1b18f52",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_enterprise.json": "dd73aadee310981ab55c70a4c90864ee064e1483f3c4b464a1553aed2a180499",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_entertainment.json": "32aa74f22ab9b7171a75ca55da20dedb534887a54eacb17da007d4f344f89f48",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_environment.json": "26d068c29c0ff4122aa382dd01c149162b5c34d847a4f9b87b8999e5451a75e0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_esports.json": "e5e9475844005057814034004fafae1958ee247bc35a853dc696c2ee661855a5",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_events.json": "f9e7df73a0aa4c7736d122b779b16e7be34645f7983c5d6dc672afc9082abb69",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_fax.json": "6675e1f561a8cb5757377d0c0781161e17d23a2c475b261d522add4177726fb5",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_feedback.json": "1510bd669f0f0c3c414cecca17484bb6f819fbfebe15294ed64399ba4f54939c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_feeds.json": "cda778923dc0814a338deebfba3d2786fc946266ad80a5a4691d26f249b91972",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_file_sharing.json": "a8e3335f069e8aa8df58cff052d0312da34f0f2bb8f706379db0176127d9411d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_financial.json": "f2ee2dd9f49027909ce38bb94d78f2373cd348ab88321ff99ca4ee3bfc24f5e0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_fitness.json": "4f2134e1f33d4f2e4ce092a2405ada12bbf326f4f7579f6546e814e1f5bf4eab",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_food.json": "eda453f7c317293eda70292a481abc5f0af6f77e3c2968694a45cf732e359de5",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_forms.json": "987241acf953b2178b34a232e266e32edaae9acb6692f6ff9aa2a63732c54263",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_framework.json": "fb5fabf64ff2a91b805c0a1a70800a6ed552ab2fc91fbd6e12824cf7eb2ddf1d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_gambling.json": "f79498204ed24e03d4a52497afaa96610e1aaf48d44f8ebd27a4f172d96bb44c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_games.json": "4af70f52b89e4ec4a3a63d5ca0487f2a9a9f0127fca32a5d08cefc26393302fe",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_geography.json": "5f26023f58bd36daa742ec47fb27f191fd1151d3e8f280f335d919ea49a53f44",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_government.json": "a7921753bfc35c5eb31104161a9c55e807b3886ef97f3529b436ae5f7ae25ecb",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_hardware.json": "bfa80ccd5eb36d118ab3294267a379b3d8867800fe96708b4f7b1519b8c2c7ce",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_health.json": "c2f3e94db1ec5782fcff7b2b49f3fe1484abec813d5ed201033b6263bfe2f0e1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_healthcare.json": "6bbfdd35d594003e82573ec7f80d6929618e47ddce717f2f8ee34b30d42567cd",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_home_automation.json": "cf2f52681c344bdb630b0e36ca11d19a0e50b2664ef2030affda1325432ea656",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_hosting.json": "98762eb30f6d35258d073e1f62fa153d252fda60c2a9b3b99410f6e118c33535",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_identity.json": "5ed7565d39c6f8c8102906510c8e8bda305ea6efb28c6ad6a51d33003837ceb9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_images.json": "3e9e89d3960b8e74597837d9a04c1fc6aa71a34711b7429b0b8a47ae6feb1b31",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_intelligence.json": "09fa6b5f3f09a543abf860503c4fa24c531dfd4085fecbc3ddf737c3fab9e33a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_internet_things.json": "4bf50bf438ba61322f1b49796c68ff7ea10fe2dd55322f553e09a70de6354a99",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_invoicing.json": "13320cd9dac09a6042dac48d55cb10819ef57c91658eaf4935c5608706a4fa5e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_jobs.json": "27ef01a773fca3a528d17a903545b99352e5cd51c3b1986b83215285660fac62",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_language.json": "0e2342f975c1bd2d0eaa48aadfb76bbe82a8f2eeb03747d110dc9cecab9afc97",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_learning_management_systems.json": "0197bf072bf199ca2296ebbe4f989768348d60b8fee8a4f13c71a71b35eef61a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_library.json": "a6110f57d7e4f4f9b2f7662058803bf4cfa706638e11b577ce001301bbff9e4d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_location.json": "8041ae596d59e97096154ca34926b1d20798c2e9b0da88806d528b2ca5ff24b1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_machine_learning.json": "5146599af99cb8c5d5ae62735736d308aed95f2a17959aee398e9c2cb595b579",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_mail.json": "8bcd10a6f4dc1e2f9332703515f17dff413c41f3326b08425c6a8926eb814d75",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_mapping.json": "2e07241ab9d4d8e4e7c6cd6f65331117dbaff7fbadab9c68e96b61454d0a62c5",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_marketing.json": "04e735a09b47b8c138091b8969483085dfabd1b876e8fd0617535108feb6f37e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_media.json": "b69e3b7f0c90ea274211394108613dd00cb46cdd22c3ffeeb8ee1cd655f72c7a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_medical.json": "d71e006c93aebdd168598ead3a2cdf5bb083697bdd50562f676e4e2a500961bf",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_medicine.json": "3d35bd608ef63622ec36dd469e9d645e7ac7bb04eb21c09494718d7a97a9d07f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_merchants.json": "6dcbe53b77592577919ca8adb09f83d5aee32e22812f1d0d48ea46e4e5dcbde9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_messaging.json": "ebb4cc1ed0e021da5e9bf11885722bd03b164fbf52b920b46ce8dc0fde4e777e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_monitoring.json": "47622579a3eced67c1fee5dd9547b81433eaf75c0e09e8dcce7d17260e1543e9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_movies.json": "9cc0709b40812df2169aabcc7dd5a9caa84d0d6238947fbd15dd351f370c52aa",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_music.json": "34550d68180a980bef03f8b6cbabde063dc342fe72e60c8dbe6f3d398c744374",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_natural_language_processing.json": "d7ffef10529d5a426d9d73368bb2bdf7e966096251744f2c955db77291f42b8e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_news_services.json": "c1dfc0bf6fe88efc2fb68d9d0dca1898ac37464b5764054e449f82a832e9f1b7",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_nutrition.json": "0a28873c9d63f07fc214ead75d8366c3fd83346e71ec21245b348d1d18db5c6f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_office.json": "7ef777bc71b1bcb6df7e427f5136841fdce04e499189f5b8aee03a026f6bc022",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_other.json": "5a8d798d2dc69afff6f18f4414cb9f68e1c4fbecae211e1cf38a08a6db6d92ff",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_parsing.json": "753bb9007c9c7d6130461ff99f6f852b14e6758bec5969de4d590f4f58813067",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_payments.json": "b6917c2676f3365699ba45ed0b0a263b931118d2370f0cc22d05d9919bedd2be",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_pdf.json": "48aa762d18181b6eaf3987cc90a45c592221837c3d107061df77473035c777ac",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_performance.json": "a3d3f656687d14378864172896c0c3595cee914f7930fab9d854835fc05a30a1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_personal_information_management.json": "f18a8686f560a75ea457fdf2b137bad2e78b384961fd2a480e554b5927302b11",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_photos.json": "36037c9e3148016712836864d878eb971c61f1f9c7c7ad87abd2767a21e3961b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_platform_as_a_service.json": "3c08089464fb56deac401e089a6ba8008fec4165092ec619735046a1b59964b0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_politics.json": "a627b765b4f69be8e3a7d81baf351c0689b2bd5797af6a7f12432ae20ff58e1d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_predictions.json": "14bacba062188684ca3bdc32c64d984418db46636c7a3816fe203fc378ef805d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_printing.json": "5bd7c8287188097342137920f64120bc8adde390f28e56e88001ded7a57d0bb8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_products.json": "f34c9ab59e64a061121329ed981af36911b7c9a14fef66025775bff573362b3f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_project_management.json": "e1fbcc39793ef753a4ab2c0acd5ebc0ca227c352c2b53db83ff3e74177a7cbc1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_purchasing.json": "85d2f6d73e760d2f7a22d4984eeca40a3e5119e214eae6c115198bd82375178b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_qa.json": "625fbd216bc874614a84c9831248f1f6c5ba71c1cb960ddca00080ec120e4e01",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_random.json": "467f783561a69fc927f577ae16cca188c524347449dfd5d34206db499ea95e2f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_real_estate.json": "62e25f12108dede3d545107ad30a8955a7fab79f008a388091f9a204ee00542a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_recognition.json": "75b69eb4acc796638fb4ec6c39a2af5ff61515040d4b729f67cc82126acc9cdb",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_recommendations.json": "ba84f7cc44fa7b9bb6c26741557dbc2ac08267c30e8fb21ec60eb52b164c6699",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_reference.json": "88f063d401227c5af260ec759d8a0e07a2cc38fc43fe52f3049e4b50a7f70f94",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_reporting.json": "35a22eaf90aac3fa7a667bcc3950f8276981f2008fb1b84a98b7f097d40d65e3",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_rewards.json": "d7828748076996cc55d79ce5f2e7441671d56e2cf783b77c76b186aeb947a71b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_ride_share.json": "616e0aaccf3255fba99b37e133313ed5fcf559137c1b3fc2d97abdd0d6f3cfc1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_sales.json": "64230b2689e28e70896e4a8a80438bc352941017f8d689746a2897e7a1addef4",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_science.json": "613691dc4717c54dbcbe28d4f45e627947f7e48acaf3e21ff9ecaf82aa2f6455",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_screenshots.json": "2ae4f528f17f61051797b113f03fe3b5aa17e6adb79aa905f6b4e903898236c1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_search.json": "c0d8ab7f893d7fb6e6ee147484d49af47334de05570e9beb03fd21146cec3b59",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_security.json": "837914545f5a4d02a033b529e3ef82d6023e5fb2867e439d30c7579394e2fc89",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_semantics.json": "ffa3fa3cb00c5191f6fa4792cfad4c2d6da16ca5d2c7d594cf0b3d059281cd09",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_sentiment.json": "7bdddb54c8584129fcd501be0e2df78c443224091aac0698e57f737e5c7d18aa",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_seo.json": "df7305e1a9f74fc6090b3405768daf24ebdf4f3cbe2cf0247ff5e883835da8b0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_shipping.json": "2860a3f25dd0d381e3404b82d4ada512080d69780840101e6c942ab1e28421e1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_social.json": "7ee7e55be767b256f8bf8082cedb50da9dfb5675e49cf87d2e9c55e9e72db56e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_spam.json": "873dbd2dd78d60cffcea5337d8b6ee4a434fb526e8034b2f2d21f15f19e6202b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_sports.json": "e9581e432b8fb58f2d54011ec06788a1e282f817d8f7db85e625c10857c62132",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_spreadsheets.json": "ef0693de820978101903b6540004542102a34d18058193fca52736a1e977ee4e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_standards.json": "0766e0bba9231f96e4fc4a4363b71e6256f44ce49713df51caae55f00e7b90c0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_statistics.json": "e0099cb673405e750fe52942da460736f28b051c7e0eec2401a3139072c29652",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_stocks.json": "4438834468b2535a2ddfe614dd541c4d75b53d954938c31088e2029af3870934",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_storage.json": "3b85fada7ffd46cf91d3501c72ed6450a543421a509ba51b77e02c667959368a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_streaming.json": "1dbcb1d1b90636f7ce2420c2dc722eef3739c4eebfb30b79002d80d5997cf7db",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_support.json": "a6088e56c42f4998744b3c9ecac66da4fbcc14bc090e6a134fd312c0196cefd7",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_tagging.json": "6800aeb4130e00d66ac0b2189dca3928c9b2d4071a397f7d15fe6743e11b37bc",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_telephony.json": "1fa6202cdf77fdc5c308aa49788e0ef4098c08b80f01c3faafaf8ac334bb9f00",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_text.json": "4bedb224dcfc6a346d81f106dba354ea858ba4eb444180b326e491d2b0cf1596",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_tools.json": "3b58c2e1a3bdf91ef8e40b84f87bd6a22beddb2011c560cace0a1316000769e3",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_translation.json": "495b8276c2d9db3f8d0becb80a2ba95e5fa468b0c1bd72b622a8a2585d7b34ac",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_transportation.json": "817dea474a8d69ad4b270005664dbff72f99016847b9317040f6071952307eeb",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_travel.json": "6e33d7d6e2cc51a8e363ce003171cb519a6cef3a37164ded1d550d7cd699beb3",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_url_shortener.json": "756f2b6f47eba5c4f70cef38cf3e06bd4e8296f051dbff2d0152f36b0b8f9b67",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_video.json": "9d6ba977768a041fc0f49989c0b6870b639bab41ad837da661c8b52c6de4fc16",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_voice.json": "85eaaa5420829f62cae6dafc982363464eba9c2d2d38948f6ddf15b282f23860",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_weather.json": "a681536b30b25814e2891e6d57ebb34f10052f1cc23f18143f6e02db08b0b100",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_web_site_management.json": "e2a5e9de8f91419bc92a24a6daf28b9688d63f6428bf5150a1fc7d83f3552b7d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_wi_fi.json": "bc32cc0d59170603efcb676051c0faf2fc7daa55b683cadfcf2297e3071be9f6",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_widgets.json": "aa11730000ca5332258406208e1529e9ca8a9ff1d2693df774f46d75de55b7f9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_wiki.json": "163cfd57e446ee564f930bd5b464406ceafcbadf9256e3c02d17faa140f3ed08",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_accounting.json": "69eacc4c9ed1bffa0c71515659a7163b7b6ebdf1f6698c104453e5e7e2e3caec",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_addresses.json": "d5e9ca4ec20b26193f0626cbb1c9eadfd1b8dd3640c25cd4ee7bd26b2e8d0e68",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_advertising.json": "eefd76e841c026b3e016d63395361ca565ad3f3fc01b230b4afba04a85913456",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_air_travel.json": "7f7ec8cb8980264152bf537b4bf2d991068d4bfb05be7789966fbb3756dbd958",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_analytics.json": "d2568722b7372eeee827c9064163e2777526477c3e1d2ad0304b1db26880bcd9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_animals.json": "cedd511393b2701c8fb39b6cd8b0d794689d2edf996a842eb6770133899cd4a4",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_api.json": "4a7288514232e5f33c3ab925b7a2517af273e26e3602faa126dcbc7459b61f46",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_application_development.json": "675f1daa6e4f11b46ae2e727d2be9e5d7f45b4044eb34f66c9bc05c62b0a657b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_applications.json": "4e9327fdf80ab4588bfafe49319dee3f0eb49e98c437cc854c23e8987e89278c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_astronomy.json": "67daaf75509dbdb7bdeab2226ca5fe9ec2fb0867ef73ea80c7c3d19bfe90df3c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_authentication.json": "dbfdac9546c2274af77a1eab08c401d8f84d423da1489d2a0d04d2fb3c564aa0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_auto.json": "4b3bf6e2a20aa9d45e7d8a7e660de5171fa5eaa2dc7397d3534b21d31f1bfe50",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_backend.json": "eb232c00e6fbfd9daf50f7ad4a1460991e3ae98abb399b9a917c9c344172e22e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_barcodes.json": "b2f1642631eda2c5a5e84c3bfcd8302b51669b6237051b115a091079832e751f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_big_data.json": "b1e6e4692172eb58c36933192abe93d4503cbf87c9c986b86d49ec3ee793a735",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_biometrics.json": "74f8c4272162ed2fd8f588515440f588aef95fbac487ca4c6d6791614f7b30c9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_bitcoin.json": "8efbe1d181312b86ca27dfea055bdd4bead071a8ee9ea451cedfc860aaef9cba",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_blockchain.json": "5893e41e69823e329a00773fd712c82fff3c604a5553967340243e1a4cde34ed",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_blogging.json": "b8ac824f419cd1c42b433e50b266a090400fc7a78955ffb8752cf6650c364c69",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_booking.json": "595096931bbcec0c52c6e50149a403c30a6572fa4b228fd5b190e50d2292a6f4",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_bookmarks.json": "a841ccc169a213f092938a50e6fcda696fc6cb73d627f23a6db9a5fbc05b8722",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_books.json": "5cb203f726dc7ed6ef3f600b019eb423e49387ae7f6cf9b1e284c4a7f1823c31",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_bots.json": "f99c144243ee8b6da5e9c2f6c02aea16bf06d857caee2233a1437f924208184c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_business.json": "c539cfa463a8ddb4453e7851fee1658067d0013f25231357402dfdec419d8a8e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_calendars.json": "fb90b47bd5a0e0fcdf8a01f6904d3f64878e2b41e8ca42cff83e578a87c93c62",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_chat.json": "a4b86f1885058f59d953338c10756fb90859c6d494cf9992cd215750db079ee0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_classification.json": "038f40b12e12135fe38f5ee70c282e7d5c65104c49e91eb0ad4b8ef425ef2c35",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_cloud.json": "f4061c21b163dd2a15db1a8cfcae3c3b0c12cab717f92db092d325fd9e6b922d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_collaboration.json": "1e2fb29e4f3b1f34ca452f61a640c343dfe68f77d767abeb081495d0682259a5",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_content.json": "dc0a186922f0e2b1a3f4ecbae68f3988faa38da7b75c8bc48b8093a12a2193a8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_coupons.json": "2a0de63d251cb4753049b023e37d5039a38dee99f32a9b5d4e55c4d17c272ad1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_covid_19.json": "104093ce329f95f763af5e2b05de3180208444f3c6ca721a71099fd6e4a43add",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_cryptocurrency.json": "b751aab45a0f208bc35e0940c74ad0474891c6e752d438c299da7076536b4f31",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_cycling.json": "5de5b0c236c3adc4e0162f5ac39c3fb55d6d8a7a0dedb92e5bd4d61ff1751bc7",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_data.json": "159a4e17a3c467c24b170f34794367dddf27007c90f61bdc77c6e0359453be68",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_data_as_a_service.json": "e72f86b525ae0b2ab7a1ca7763a2948e3065684674a3cef559765833414bf69b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_data_mining.json": "caa9aab0261b124bd1779cdd5c76b5e750c84d3953fdd33929dd76cea2f38f79",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_database.json": "e954a0686b96cef8f24422579103bde3b9e13058e16929a8397cfc816992cf93",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_design.json": "e6af63434d68ef07f6843879315f7bc3e6a2541221d99132e8c02043c7cb415c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_developers.json": "19359ded4809cc14a14f70b2ae12aaa149bf0f7a3d97c46a0c2b2982fb0098a2",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_documents.json": "6fae05243385bd5b8d999e425c8393c642ffd1bc13db14abf8519146d8c7aa0b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_domains.json": "c1625f4ea321794de112d5032d9888fb829620799d59bfcd4ba420eaae9b9103",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_ecommerce.json": "aa25da1897f1379bbfb337ab1178fd64bfe71309aae39f8aac5d0186fd911282",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_education.json": "1936ebccc0d0bb10e37fc2ec4bb2fc5ee5d968fe8bf2d42b6c8365bfb42b145a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_electronic_signature.json": "f6f16cfc8dcff75408ba489258bdfee7fc3ba2c3736842ed9c26b455d3b8834f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_email.json": "59f65cfb169cd591850040e474cdfe59b91284502812f53ca266f9e2402cbfe4",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_enterprise.json": "6ef9f028c4e22208e0adcd5bd01e8077104bec77628aa6ac010212a4b37a5ff1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_entertainment.json": "2862b662aad788f5494e64193f65e8afbc1fea5b49fe9393cecaed2b0f14d5fd",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_environment.json": "158620463b9083c9b796292d1b7d5e0a77152f41a54985bfbfe5070f094b8b88",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_esports.json": "662fce5d07507164f7dfdae3ee660b0677b361b9f4c7caffb49b829f5ba4ac37",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_events.json": "9759fefe4d1ef557d6bb6dab2ca57a8a5d03ddbb78c59c998b61bdd963db3a63",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_fax.json": "792fcdcd04f07294d6e94bee309e7f039e86d556b6a0a60e65b6b1ceaf6e5cb8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_feedback.json": "da82a92e62b499707bfcac0ad78a9d12f88fbe1218a923b8c694a016a22a5815",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_feeds.json": "f6dcbbe9a874844c6c99713ea99d42c14706b935974177d495e72a275fd5c5ff",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_file_sharing.json": "bff1306f2b04682379c434ddc5b6e094b2e8c0e1ece792b43954453e9cde7409",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_financial.json": "a97de9643fc70cd3bbd163277486950137a1f98bd8fb55bcd6d475c073ac7946",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_fitness.json": "0c2b863ac6ed8fcf0851d807b3e9aeebada28d1732764c866edc68d51b033e94",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_food.json": "6d0f616ef2f4cb59666090810d4ca1c38b6de2fa69708b47779cf02b6ceec02d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_forms.json": "7ed736ea38a7b008bf43f7c7ab2002dfea0ae2746af935bf61f30a89ab09b1b6",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_framework.json": "03cf9a279a21910aec665d6737d9a0de284b1a30addb39c123c6986ae953d406",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_gambling.json": "165da3ce3084eaa19bd39307f0f9e6efd8ceed89f14730cca9632827d6406c9e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_games.json": "4fc3b0dc1ec26b7610f4403a2bba9a8a6d9505a5076db231d6d63d7e8ba236fa",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_geography.json": "9fef43114a2519ebc5becfdf1f01b9caba5550c5d850493cf5011b421cb70354",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_government.json": "06b424f33fe5691287b02be9fe66dec45c2834b2be7906ebe5e32bd294e27a8f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_hardware.json": "dd6556f53d9065e714467cd1c6cb9f31aa28bfbf6036a629af6057e2f6bc3e5a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_health.json": "71e042fb65c732a632f0dc5d178a704ee1111f35ca6ef49828bfd394e41b8650",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_healthcare.json": "7a830d1bb366beed7f3ef6835211b2a38c2a84a278f7c859ca31baf4ace3c1e8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_home_automation.json": "17b66e2e27720df0fa94691036af262cdad4075c9639cf01072d52a6910d0b68",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_hosting.json": "2844e734dc02c2df45da288867ff107e5b75a157a0f778c1f20ed6f5aa83a305",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_identity.json": "3686ea32b8225c4784777a430810f1a52a843c3efc71e95795d7dfe651883c06",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_images.json": "e6506a8c56aea1da7e8630a04401393b88b1356dbfc54e4045f4f16119028c58",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_intelligence.json": "45f0fb1e358155783252ed505658c175cb06ca0cb4f7b1c710734b870b897744",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_internet_things.json": "a17e409c6894fc062715dc2756d265c151af08bb4043d21e66df8e2fe278676c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_invoicing.json": "eca1d49da799bda0104aeccca3f50038649414ab3dbe047a035aad1da3446850",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_jobs.json": "f2bef41810e8a58ceaf5a55c5c5f6e5cf1e4d2e4e2f2e8116e233c4d57612cf3",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_language.json": "c4b643cafdacced7aedf6c3bdf31597222bf1275c4e3327442f198e2871484bc",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_learning_management_systems.json": "ac6055e088117354997a15c9f3b4fa3c8bc8c8537015d15a052b0349bb1eb279",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_library.json": "5912334aedf1cebc243c79a55b14ada1507fc1d4707cedee2f4f17ff5533c4b0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_location.json": "1ff1990c713f74fb4fe2e155458a78f72185538effa1444e7323a7e78137ca73",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_machine_learning.json": "710815720478413474fdf97060bab75f7211ac73d786a11b7a59675a929fa2fe",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_mail.json": "d16b564213a732b579e674875902740bcac4bcf5eebb9225aaa78951e4466cc9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_mapping.json": "0b5cfdcf3b31b1c38d67c2ac7893b24852c3447de7190d62c4546f9a88ca8a58",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_marketing.json": "0421b44099dd79daa93a564b564421a2aace234e5277f68ed8c31238e0e21ef2",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_media.json": "4b0208b9b171ecfba29630844a3bd7620286ef55d953e470a35138a8ff5a5d71",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_medical.json": "8d5c22b0353192217f5a04e898caf82331ad55be0f957033a73c293f7fa193ac",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_medicine.json": "403232efa128cf4d016decaea94d89068f95abfcb886021cf957d9ed3578a926",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_merchants.json": "fe1d8171c182b6df8b88be13d13b8fa69c202145ac74e4f7bde5119727709689",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_messaging.json": "4c54857309bcc9f8551dc5909784f378fea194201e00fda092703076cd96904f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_monitoring.json": "88746f17806d215cc9b68710f26f5436c9b7518da70adb83fed07a285f84123a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_movies.json": "37d7c3a9e5cfcb9d41624aec165fc964bbe88014b12d624f87f1393e22bd41ac",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_music.json": "7e181b7d3334b86fda46735fa5ebcaba023644d249dd23c3089785a812d90732",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_natural_language_processing.json": "854d3609ecfa69d7a4815d027222be69aedb8cb565981778f0a1d70103289be1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_news_services.json": "a609b09737f794b0d6b38862447ec8cc89aa8b864a859ca740be23a28db51c74",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_nutrition.json": "6e2dfdcf2c118d724a5626ba0796c333aa1bbcef505f23d6f264bcedd5982862",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_office.json": "f4c42208b403a7ea9aa8a2d21ecf8bad94207d80a5e0b1df41833323e681c911",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_other.json": "e9bef57d2ba073cfe36f56390bafe4c77d4672110b656c81e452683b2dcebd38",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_parsing.json": "92f758b50f6fee816edec68b421afa2b305e39dbb32bbd5f07eb9e4193761002",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_payments.json": "82d0238072a0a6d8189a286623cc62b430eedc1e323e50b40b966ed5bf1c302d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_pdf.json": "0f7584ac2288afd6436c5415c822916f7b54c522ab8aac23caad7db83ccb1a5f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_performance.json": "d65d3c3607c976e95e25fc66271d2c554dfcb027fa22165be8a307f8ee36923f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_personal_information_management.json": "fb0e1ab24a8fc125a666131355ceca48a110e35a2059871dc92889b93efceb71",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_photos.json": "0566ab34bfd0e09f6ebe8cafb353881eb1122ee0a2f089de5d417ae7ff67ea68",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_platform_as_a_service.json": "53ee28cdab25620cc0530a9ebb83708ab659dbd7f6c1f42e4e988222994920a2",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_politics.json": "d2a0701b58c1c0b64fb4cdcbbcc52588e8d09671d41e3485511397e0a4ff8d31",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_predictions.json": "7df52ad6aa6b9510220f6915bfa19318ae199d7d41be2c693ba237e7cd719794",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_printing.json": "82d061229d274b6eaec104d8cbc9e10af23ea73a98c350b916ec9553143d5790",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_products.json": "4235346d670378e4760d794be5cfb5583fdc8772709125975b74131237866299",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_project_management.json": "e42be3e13fb34ee37c90b47d9f73b626b33fff494dfa8ebb99d65e9f787b234d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_purchasing.json": "0f6d49f459f8edf26d05e3773476ff36b33930cd026ae31a036fa39fd4e8b49f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_qa.json": "52bca1fabf82658d0c880f4df2af8d3320b5637493839b5bc44b1eb2a0a87fa0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_random.json": "e94e63730f9164c36f56f6bb81078f98694c3521bbcab67905898153745ec792",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_real_estate.json": "e713f73faf074717d826d67947b28d83707d02557a70534e1fe2d001dda8d31c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_recognition.json": "9004d0e18d6072edd5534b25e6dfdb65e87f32a8a015a6f5981c1f057a9bde4f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_recommendations.json": "50b7c3cbadb292a199cbe76eea52dbe87135a5477c57d72bb712132914d66ae2",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_reference.json": "417e3a62f94b0d12c0097044a56d514046f8c5028af545e9d786f55a1170e39b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_reporting.json": "7eae7ab471b331e47ea90798fd82be1529e382fbac74f13f0dfa4fd41fb40a89",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_rewards.json": "0921c79d2a0f23656a563540add96b9f81f851d9fad5169b9e23b01544c617ff",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_ride_share.json": "8c2923b6686acc7f389231a60649dd8fcd1aca6a9ba10824ee05e6d612b1ff01",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_sales.json": "bd40f05a50abc56a721af244b6f2f0bcfeb5056a4cb4718ac72c10e0062712d3",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_science.json": "ca073a0f8c392cd7f9e316afab3c9325da0b3f9c464b80c29439ef85a8054b1a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_screenshots.json": "0108f68132f05947220d92263d4cb7d480a5ac86f027ee07fab408b71dc07ac7",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_search.json": "48f74706d6004006604a02d9bc8dca5f82a2e05de823b3ce6ddb909e1ee0dadd",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_security.json": "22e378772aee385957410a6d4f9283f2fffd036aee8c8c358c2d7f46d306ded5",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_semantics.json": "6d6a8a5f191925ae80c1e713c7240e17535be6fcc1b6c926d305dccc4a2a7a5a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_sentiment.json": "db187b863baaebce252ede878c1354e1d511d2a841915931a5ad31dff97addc4",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_seo.json": "3606ea37db163f603b79848fbb5ae85c22c7ea99fe8937d71e4cd9491148d515",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_shipping.json": "c2b68d3fab45f518a8a9d1fcb35942d7d84e7d6bf8ff632083d796a793e1fd73",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_social.json": "3375dd846dd5086a9ef1057b7eefd8e67b661ad60c4de8a206d3ea13b37b2b68",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_spam.json": "3c7b17965fc46f73a67021f25855ec269314b12ffb831195ec2835092022f832",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_sports.json": "7385ff9d1e4eff00a0ea15cc304a2878d4a2a8b9ca57293f145f19a3af4b1d19",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_spreadsheets.json": "cca5a8d908f63f340483905124f77079e4cf7dd0870ddedea2135acee2ec5852",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_standards.json": "3b01fd0ceea8bd9773695f03c9d2c465a56ddf8d958d7d160180b997ed528649",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_statistics.json": "629e9713696ac525819bd153a997c3f4b3b7617a7350082445fba413c61c9656",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_stocks.json": "153780e4b4b3b28d5d3f640ce7a23ad03f30b70bea5ffa1b06af416b3b5f71d6",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_storage.json": "093100424753243e23e01fc6f2f3af9ee45ceaa18cf8f5e24d34aa0354fcbea6",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_streaming.json": "845df7c2f982d9b323083ce96d0127b11d35678e457d5a043a1768caa367b095",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_support.json": "94cfb3aa2fdc6b627c94b700277c2e86594537e7933471d3314dd62adf030e6f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_tagging.json": "7fcab58139119b9afe4ec7714d0e12530a7b772351f9f33d731e000ef7bdf9c9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_telephony.json": "ec4a69f75b434d82aa0d72bc7f753c0c1e439b0857c9b681a1dfd4f3558d9fba",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_text.json": "d528952d08bd1166ebb19070f1f65ec927f7581140e656c77eb5d2bc4e7ba378",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_tools.json": "90cf06f3e5c745d6c3a4f42118a36bd4c2b803154990564b4050cfa26b7c1a9b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_translation.json": "a944645d5ad57e59d60fd9398988c4816aabeb02d3d7b6faa12c237e26fe7bb7",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_transportation.json": "0aef5b78bc3f3197887e19c2b1df5ed5beb348dafc0e8c2415ab8d1ea5b84858",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_travel.json": "4f6d8186a98378375c68cf8e4273a8602275109407937d856ccd9be2c281b242",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_url_shortener.json": "0c9c39546d8ae211e041734e2a6df86d63cecab1d0030752437bce21f0a90bba",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_video.json": "c7b1370493bcbeec864115953ca0b8febac283133d6bcd6d01cecfa54adef124",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_voice.json": "04e2c2f27d6e96d6670a388efb4fef2e87af72e153b737e40d3d4f8d96966e62",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_weather.json": "1fbe415b30aaef344347c9027c1985679b1ccecef61e94ea04a2aa43c6199305",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_web_site_management.json": "4a5dd49810bf3b35e54e8574281dff52cdcb451b56c9251fc173d6b1425b2bee",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_wi_fi.json": "c80bcd70968ef25a37fcd33b90c209746d2036af061fef43dd075bead2c924ab",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_widgets.json": "6b644d95b8a60b62aa66e20d7c20eaf13eda0fc2e913c5f3d34a95b5f714e940",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_wiki.json": "a57f862b3ab3959f6f0ac0fe177d6d5a8d051ddb5b05f954a4a983f45c93efe1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_accounting.json": "83182fc3fe54b47d51410bbaf02d16a1ad27c66dbdebdcd998729c93dca13f43",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_addresses.json": "2991c9b43be253adfe6404ba7218a5a63931c0109a1b72c442deda22a829f075",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_advertising.json": "aaa8fbd969dc6fa883c4f9aac680c66f5cbf04e271c35f31a15dfa339c84b975",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_air_travel.json": "b8771c8dacdd4b7cd7f7d35fc5bc11803cf6899622b36f6cd07f0af4bdb94ca7",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_analytics.json": "cf3f43de4cd0f0ca95eba4c7ab7867c4fb36a73d490aba35c2e0b59fde1d21ed",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_animals.json": "ba7c594b3efa94120ec8e8efc3cb4823116dada1271a6d004558aeb9e7e58190",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_api.json": "e26bfe5fb034ad1b1292d6263e18ddd55909842fefbac501176def22e2f82279",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_application_development.json": "b851ca2838fefaea802d8801342a901e8ccb3989ee68d0aa3d5f5a9a42ef0d12",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_applications.json": "cf02b36bc2864c1d25cfd051213f63c590160889940e1e5d453cfa95109cf9db",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_astronomy.json": "ea368ce76018a2334819c352fe9a203d10c46e86c22378453d18b3cd42ad4be3",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_authentication.json": "bbde3927adf8271b3c6cc7f9ac8d202cb7da8d07c006cba5aadcd2bec5a73fd8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_auto.json": "1e1cacd0ced7f03a7fd297085893cf2af86517db173571a0945c65bf3b454df8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_backend.json": "880efa4de9b4a32a4b5ecbbf9a48d219271bd02611858d207501212bdc144964",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_barcodes.json": "7ca94c29367110f70b5842cba81134722a4cfa9ce1abebfcfc48f5bbaad9ac5c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_big_data.json": "310ce420f1b265f678e7301785cf202f295ef146a07836d51ed674febc67e000",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_biometrics.json": "1b05f5506d6ff29815c0337a27ba7cf581778fa751a47080b7dcbaab04292ca8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_bitcoin.json": "af5001ee599d2742549db473569b4f7d7239123bd05c243ecb09dc6c744bd2e7",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_blockchain.json": "c9464529d46e23e0b30eedfc0c10f0679b80c546c58ebc10e13021ddceea307e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_blogging.json": "e32e58c177ca6935865c6371658ffeee3fb49c149befc703e81dd4a253e13116",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_booking.json": "3b659716439033b882550581f1d757c2dc82ceb1013d1f22e32d1f4b97b3864d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_bookmarks.json": "96b330d0af8199f3a21348fde08b6a7235f9fac52f1d48dd15114228bef5bb4b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_books.json": "ef96980fa7ace9d4a3dd1ff6efc4f274d499348c3bf1a83d01a9c10fbbcb3411",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_bots.json": "2b52ca6b7077b24fb9db5d11cc27311bb5a638b1a81ee674ef1b848270a3d22f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_business.json": "98dac475a4a1b3b780149e0b11054c0bf21d061f22ec5411a11174ad07893c62",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_calendars.json": "db0105704f098dee220d60168edf15c7f5bc2b0423241ba07acdb670d07d8ccb",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_chat.json": "8c16a352f175733da1be18bbf3e57b894263bc97239c012d42b39a4f6a6db43e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_classification.json": "f38d696aecf2c492a507682528c2e69803ca950e1018c2dd7d04054bb9ce4ea8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_cloud.json": "d4266147bfeb58b0059ee43d3e24b4828b8cf3cb9f3abc4410ed4254c234f0aa",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_collaboration.json": "e12963a6aee7d0fdb35644e0baa42b43c2359ba9895bf0cf81e6a3fd0ba5fc75",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_content.json": "24757e6f94d20ffacd8db3eea0256442136d83f5ad543bf3731c672158c272f0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_coupons.json": "b45f7b81f207e08d8b5e457007c6ebdbbeab88b9cdb469fd2a9a0eec32accd57",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_covid_19.json": "113590cca306242f7a049892830799bdb123b9ec4f2cf74a39c2c777e706c5dd",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_cryptocurrency.json": "a6ee21e15de677440f1cc6e759d0053d078d032ec425983db25a0acb3d1cf200",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_cycling.json": "e24ca63b15be10c1a3fb4c6f5471f3257a5e6f8d53abc9b7b4a8f57fc06c9d9e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_data.json": "fae1186c0a648471d35de5bb4fb05ba08223ce86161442ed4d2a9ccc2db88442",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_data_as_a_service.json": "34aa9992fb3feeca2c52acb0e065a44a9a04522ae355f8e33d4feebbf77ce760",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_data_mining.json": "c31ea77980af919ce6b48e8e274bd5b860ceedccf6cb6bd2fde810c2e8459aef",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_database.json": "a82bc7563f5203639217ab7835f37937e636620c093882c7e62b17db2bd75c2d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_design.json": "7dda0691fb01e5cadb1e1ead848c28b1a1300aa7da8ba248a586287c5e97927c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_developers.json": "7adcb36cadbc47dbccef496e8fcaa83b74c5e0e74d7e943539b5a682b983571d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_documents.json": "b56c54c52bbc1771c0c891c75f9d5a36bef22e35df4c2d43316fe671f92dfad6",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_domains.json": "e74111fcc08327773ea32f48bdd8cabdad619e07fa4b9118c747a0e9f79731e3",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_ecommerce.json": "8e0692819d9015ac1c87515ba9c4290b4390e2443e2d4392cf2073ccfc94302b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_education.json": "8c24ed37ff7841c8e2bcdceec2e40ee6c88290cc9364540d45b0e4f24c455fcb",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_electronic_signature.json": "2f2b5e4698220495644a24086300274b5adeae692e9d5da4b524a17c2d327c66",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_email.json": "cf84dd5a520d237b2c14dcd06177b859303fae3ff93b7dbb6ee7d9cc9768fb8e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_enterprise.json": "55bc30b424e46005ae40c828b8d2c0a367177d1674f815253ff2ff7280e5bbf6",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_entertainment.json": "4c6887f815c55698dbdb33b05f496f271d00bbae8d3e20e2afd42a8745349d33",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_environment.json": "b35129503b5fcae54c00a086f67e29f77cb19d811991ec918c988540967c11cf",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_esports.json": "289def5f7a5112127b3bf13c1872d0f776e75db40ed9bdcbbe0c44110960bd0b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_events.json": "d3f71e97e50c43e9f768f53ed01410ca87dfc826b034259a9ff2671370234c3c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_fax.json": "56c5ca38cb95fa4dbe6d11ba0d7cc6cbad5e8d9763630da9d5a2361e03196d45",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_feedback.json": "766e6f10658019ab5cb4cd3ba965419beaeb8447b507781760adc0ee5a972475",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_feeds.json": "97913ffcf6f2ee8c5f331a5da58b9c9b74dbe1f5175c0e470247db91af96769e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_file_sharing.json": "a9fba15018a041d398ce8a77b53c4642d1bc42f9b0ec2ed36f14a14aa94df67b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_financial.json": "1cf82f2308bea914800ed3e8009c26dd9d010106d0c336cfa597692ce2bd0126",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_fitness.json": "afd92170877a8a5a50be5e99511d316bf3b1b520b457c6f69362976c288caba8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_food.json": "751a9d4809de83b6bf76a3df4b07c74a4675235581c2339cf1c0ae874bdce8a6",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_forms.json": "f38c3121de8276364fcf4751c60fbf33ae653396deb399340b68fda9725215fc",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_framework.json": "47b25dc67d239fc4386ed937bde6b517c58943826d8a4162c6f3aa3e9ca843dd",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_gambling.json": "2b56c8fc7623ec8031506e80d32b7d4369cc9dfd4ab9bb8f87d7af9ea53e6024",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_games.json": "15e4a1023e14b6373d04de1167c061629aecab6cc481465aa9142c55fee1b2c9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_geography.json": "06bbd59d9587cc04b16f8483f8ace3c2a36312d6c3750370e22c37d20f9aa3bc",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_government.json": "1b049cbb0e15818b67a8f3959a88781d68c98ff2975262bd69fc1e5653488d07",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_hardware.json": "bde2ec23703ef51322e24c4fc509c5de70aa6cd034ee19da6a2781967d73634f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_health.json": "a1fd204983d0891c0c6e6061aa2167b6dd6cfcb075f5258c6972a63b7aab2aa0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_healthcare.json": "dceafca8dfe29271d952e279e00652219599ffc79e8faff9c49b798a0027106f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_home_automation.json": "f6b727e57dad571b081e2f4eaa5eb9db62e7fb046c7365b533c12fb4605e0536",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_hosting.json": "dd5de865a446c896155d9a7e5f4ba14fa13b0828a98140564116839fddac5cb0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_identity.json": "f2315c5a53992f73f73984d0ba694801748fca821262f46891197d8b5cb3b6e4",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_images.json": "797639a986be8a1ae763a64710856e70458b450de98b6db120c3e17516f7fa9a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_intelligence.json": "7a68fe9fb5b793aa1ce5421b293f4ce6824089133bd3733dbf036f051a57c7fb",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_internet_things.json": "f9a08a8c33f0e4046fc90866ab237e8fefa598f47a52625e367e0084d60a16d6",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_invoicing.json": "790a8f5295ec454c85e7c2f11fc24100a8a2a8053440309f0a9dc00624191e29",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_jobs.json": "0107a3fed9ce3e2755b165b0e6903a594a7611fa63cf38a20de87d5820ee4148",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_language.json": "42d508b9b90526e28e67f729e4c4fae4cf5dd392c7f4fab5895aabdbf3bd4a44",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_learning_management_systems.json": "d95e0483e745febad6a2496fe4483456b891e8b87285cd5e71207a954a108f1c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_library.json": "c33a177ef821ca502f1352f1acd037e0527cd88c8ed087ffaaa9c64a53b17479",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_location.json": "0e667abd4e6522600cd28e91821bd405fb7eda0a30f0a390b6c24c60a5fe1b95",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_machine_learning.json": "e33950268f1251c2f7f2ebf0e701fe3bf95484b4f205d76f3561e5021af7ef01",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_mail.json": "ddf5f3661f98738b9a37d859c08cb305c55570cb43b97a1ffabe2fa5e717836b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_mapping.json": "9e7b48756e8f3f329c559079172005b22016221022621f343f32d81327cff863",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_marketing.json": "2236de5f49fb3e8262a93b1895fa45e31c6d5898f4da88f50d2afc434c8aa9fc",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_media.json": "6147c163e322b1f55a8802f9e121c7ac0a1ea77fa75c0d18fa20e01a5b6ca3af",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_medical.json": "b7d093b7033359d8f92cfbfc208b6f563a3a22f27d468231c12c5ab6dd8bb660",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_medicine.json": "8b1b2b83de86673c6e4a66700e58283cd6eabed740cf8646134d724a40be6e63",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_merchants.json": "498c7080c29803aee42cbed46c361afeb1c00ee1cbb0742f125e865886f1faee",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_messaging.json": "e295f83070e7ad59ecb02e68167c948794aa46d82df57c270ff1837a0d3ca353",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_monitoring.json": "2b0170926dc4497fdc94a8c05f7501e5707012231cda332384c01e85a358b26d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_movies.json": "7149f34fa383660bebc6501d5f1a62b4a411ad1a46994790c0e93e7adbabd4c0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_music.json": "d94e682cdbef500c13d3df772d53e69b0af1a3a603662efd71cddd2f05047d78",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_natural_language_processing.json": "19084eb76a660785e7c681686558413fb4227fb23979683cda0a17bc1f8bcdc7",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_news_services.json": "fa96cd92e9c31f1502af7188a73853cdd3df34bbd1fedf540e063831191a1f63",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_nutrition.json": "9fcee25004a3f19bcae03ce8b37c76c0ddf6454bc27dacfb34c623a85c6280f4",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_office.json": "9814a3f07abde3e3d0626f553c8ba2b4a0afa58b85b29e6b383f78faffee7f08",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_other.json": "4c04ebb581a0e6b69c9c4d03634ad5f3ae667d77789c3c3b6e67fb1297b13181",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_parsing.json": "0132933fdc29bd42e1e093cd8ae273096d0bab13400988430a400b5bbe027a31",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_payments.json": "ee3356e077cf72162a82cbd2fa3b2952b18b605200ef15c37fed17c3f323f09d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_pdf.json": "fffb6e7b31e7914583092be2397796fba659e2e72e62c51985fe29b2ea96fdd2",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_performance.json": "4884395274b86ae050b0db9bfb5af2c2ef71d988b19e8cd2640340b861ff68ea",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_personal_information_management.json": "8a57c1ab67d472c9d3a6649bb1371ba234d857274112987689359f9f97c06422",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_photos.json": "3a72c369af6b73119f73a32e75fae76286918805904f70de50ea9b456dc30252",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_platform_as_a_service.json": "1dbcdab536071888ba1aa07b15a281d63646ee318ed7de1c7fea80d1e0ca9a07",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_politics.json": "ab035343cf98f9906a05918617f9d3a2575349a5f4c9f83e750cd1afea0d6542",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_predictions.json": "7584732116b4bf4b4ac9e79fe01eb0292ceaaa1a49076e6fe6ced952a7327b85",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_printing.json": "944a4303e0960df6f1e648f610f122ce5e045a70c414d8c41bd2de5e518a6d6c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_products.json": "7932d8246ade7266d1afddb7f7f997bf51ff5fa7c7b5ce67c38220b37f9fe4af",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_project_management.json": "0a09eca1a3917d1e6db51c5c68e41166f79ea10e8fe4d4ede237ac3462c9a324",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_purchasing.json": "197e9c01a3f58b338d5e5f6b43af81c7f033e6edfd8add9cbc0f728d7dc1fcfe",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_qa.json": "b47f8c566f7da158618fe1132561c702521017a67ee40deb8ad46908c85b8023",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_random.json": "a35b87c37aef1227c81b1ab34af467e386669e5d3a6237d1631552f869556326",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_real_estate.json": "ed4aa80c78f665c3b96851ed050146ca2913c2574d7df3947b363fc250d85529",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_recognition.json": "a03fe5361a3d87894f0b6b22cd3c4be504b9aa846857358f938b796a48e865d4",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_recommendations.json": "39ccce8f4750210c39547e5e1561fad7487aef7d6011c0a92884600e24b9f13e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_reference.json": "1eca377a8c2382c5f624a6216f758acc56a5f9874fa67db3d8837f3807ee8173",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_reporting.json": "5038ba139cc39bec6ccd0d4b46299d5e448387835d634171f3bdfd96fee271af",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_rewards.json": "7863671e70a84d12d995606a623545a8cdf784d99e168fd2ff92028696630059",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_ride_share.json": "cb789b3d2c92362e5d5af4cf65bf60e2e43bf703bd442849484a236c69661705",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_sales.json": "6cc8f177a687d6473facb08cb445817b4ff1d86b02b0203843178502df3dad9f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_science.json": "dbeae5201f1d10bc9edd739c80edd5602e597f52b0d5a8cd7d97bb853beba102",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_screenshots.json": "5c995c3258f1dbb141221653e6f655df6d328e16e9240dca0143b0b25763abc7",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_search.json": "d32d148530b4144c7a239880023c2c78c00ff5ef55de6158bae163363d18659d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_security.json": "4fa36721bc0d842fee5f04883cc2cdc4d82ea144a8fff95f24af33ec8bb38c7a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_semantics.json": "fcd079123cb8196bef47a589f92ece7bddc866012f81d2051a36b3e2a1454d22",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_sentiment.json": "ef0679d77e8221bfe8a958c1960b0b2c85c8bc226d37ec57d6670b125370ef28",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_seo.json": "de2c3168a7e67665c0c86257784e93e0ed715299b60e55470fc39623ba2d1399",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_shipping.json": "a98c826c5fb12bc6695b74867f7acdfe2a901cde9afd5552679be99b42360427",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_social.json": "8f151bca59f7dfe76f5b94d1e8e70b5485d40db790f203333ce936a30df1587b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_spam.json": "4ad5f56f7dc7484ce516374defd891d476f3098879486c3598c90a08eddf8662",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_sports.json": "e534234df3eb317d565bd27486fc15db73eb3075ac9090432742ad505c8154bb",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_spreadsheets.json": "2f2f1b5940cf58b55864bbfda3bf0703a00c28ad98ecae7344f1a35e6f214fd1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_standards.json": "18ace93827cb4d3c970023e312a47951f082cc7a6cdf566f8f4929820935cb49",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_statistics.json": "f8fef3b2b64f25632a30e2660d1f2af28f84a19d0ccf5ecef0465acc8fe258cc",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_stocks.json": "388cac5a6e03ebbb65529a6cb8e56b184af0c02897112082088026f8dc08fa56",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_storage.json": "973ac505517d3508dc264162aae717c9ced3accd4cf809b0e76a215f59fb961d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_streaming.json": "efc0827b11580e93eed12384936b66679cc467615b5f8e1d1a81b27e5f1e1abd",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_support.json": "9118d2a6cc8e77ac0180a466ed17c6a1f20294d0213b6d56b8773960842b304d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_tagging.json": "000d587c4899136fe0f1847151f9b64fc5629c765430a15f8213334f7d527532",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_telephony.json": "76145a7c01b7a8fed6a865f5e49114768c649f162f4946177566781df64929f5",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_text.json": "0c0c90d9c7c78e84e6984d8885bd59a08d2f0283207a8d7a4b1cb956efac80ff",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_tools.json": "08a97f8dcc64489a675e36f69d2daff4a85fc7715bee6d96bec57adebee04322",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_translation.json": "f12e38b73571fd1addeb3a334f401768fdf12277957d2966a8064b67d48db095",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_transportation.json": "85de4f55aa6a5d7d8cb691b82b77ee9b7cbcf65c31ac52e3f938ba4d4edb7dd0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_travel.json": "7da8a0b812b0b70be2d94b39a29ec1ef0096f219cf4e05c7448f12931a537b15",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_url_shortener.json": "bbe4548142309292f412f52babcea8a479dca2acf73609b0f238f49c6853c63a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_video.json": "0d73cd93467ed9030d3ad777e9a2f31eecfd4f9d0fd0a2fb7986d4324b7b4d32",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_voice.json": "20cb07d3215aaba771f6b698defab7bebf68f8c0c4f279dcf0513d01d86307b8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_weather.json": "7567f549da1bc14218c66df7707ee8249eaa6e8a95f2e5b89b1045226a786426",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_web_site_management.json": "57d6f5f51624e8a335eac830b33a3535b0ce14060f282538169320140402fa70",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_wi_fi.json": "435ef6234cb995efea35ecf79a5544782fc128d0fbf98bbc698771377fd076a0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_widgets.json": "4b5c8fbb26e6ddf22bae9a43a3d8dd3d54e5b3e2e5d2f76dae8deff69583cc84",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_wiki.json": "7d54ae5896814344c26727fb2371e98f88a8ed21229d1e1d75a183d158cfe391",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_accounting.json": "aadf411a881af3e8f1ce85d5c1ed94476c5da1c51e10f950626cdd3168e76a8b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_addresses.json": "b7fc39f32b9f81cda05ac3d2885f67cf7a0623f62d3bbe126a5b8736164d923b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_advertising.json": "dc3ef4eaecb495d9ec8fe54893ef13095463bb702df4509a3f07609ba452d927",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_air_travel.json": "87c4119c756acd6736e07daea45ac357a4e518c3c477bcf88a47cd7a6bcee446",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_analytics.json": "88caabdfa0a56ae0e56b78048585b30eb0c696430760aca8c2b322b8e32ca16d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_animals.json": "0a7274aca198c888079fa465faa00669c8d2adf8602bdc8c50c34a65b46c04cd",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_api.json": "3314248b503787cc8896ea70ae1ca48947bfbb21e9b6eefa9c55f469c13fc29a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_application_development.json": "f1df34716d36f0a188eff1e7e967ebc00f86e0971bbee8672afa853317894d58",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_applications.json": "91ae4e892584f6316d3b003972c6b5811680815d7e763c4bfd9bd8e4ff7228e9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_astronomy.json": "f1ab83ba9e90b173e6a92f1cf344c5311fdca11d6f42b7a37323b7963ea1458b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_authentication.json": "6f94d417068b7dbe419f04511011c738ae4554a5a5fad22a51ef30ffda54e2f3",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_auto.json": "229630e42b5c18782f30facd11c512a19db3e10c6df73de6ab2d9a763ee34a6e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_backend.json": "dc04008fb3e1aa4481e81b3d1baf96d53b2a8a7889546ece3e08b52bf384207c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_barcodes.json": "361ea1e25f1f27e8b602a6a235de2bdbdbdc9f39db6e34223567bf60d75f0708",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_big_data.json": "13485fb3bbbff49fe29f4675856154587bf6af26e533035f42efbf62dd923e74",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_biometrics.json": "7b6c990191fecc17f624d575d89b25c46ff2c42b97736558aeaee11ab0c131d8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_bitcoin.json": "84cd820470fed98c54011a7271de58cc4f97e8f7f7dd86727c7c8743c3d23f1e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_blockchain.json": "fafbdf840f0185134eeed54e2ce3af0b948d348a24bde82b4e40a96874fe78a9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_blogging.json": "7df177e28e76d21c0d8827d2fbc564f00a21cd1e147906b2b023223a003adea0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_booking.json": "2b777ca43ae8239438ab44d281a5eba63a1ea2bf5387cc2e7fb2630da4ead1a5",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_bookmarks.json": "b678436c175fa044c33e530a084c28da00f3cae4aa20aa59457a3382c45d5f73",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_books.json": "7a9d6575a455a4e4f34587c795039b1c3f852b9a5b00cdf389ba3ffe31662d5c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_bots.json": "3311cdbe40062a3f775404efe0f6df33852fc9ae2aef3556677ec72078dc3b13",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_business.json": "3dfdf6e86144425018557ad887c1e59bd393d8a6659adf357fb61ebb4c29d5e3",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_calendars.json": "365a2f53390e8e0bf72cb00da6116b8fab7bd4fb2ca84e38d7d71d8614566e1c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_chat.json": "dfc4e2c86397e5a10d762605f551691b0fd02887796d12a848c5701e4abcf9f9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_classification.json": "107ef2d0ec895c68f1ef860f42f12fb2226aa8a6cce7fd3693dd300a3130b566",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_cloud.json": "6c1158c73128269a8e061cc301a7cfd62d7fc871e710ec5d0f187738ed6e64e1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_collaboration.json": "56990074c275c2286449ddde6ac1bdfee06a6bd9207e598423b26a5c3abba49a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_content.json": "e210efa89810bff5639ddcf23be1c45d7d1e0e1d53d79287183b36bd93a7c595",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_coupons.json": "71fb501febbe1c34539fb97f54a63a91a2ff932cdaef8573a7b296b3ed6a0a86",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_covid_19.json": "8623c457bef282b6d443eaff006eec7b6b3f1abb919c55912bf0c9f9ece34e97",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_cryptocurrency.json": "c10b5ca6d4c42f2ddb9840893a3e839b0acaa2426adcd9aadfd52c013ea2933d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_cycling.json": "6b1528bc3f6e873a43fbd4edf712ac8421523f0069fecc31b7f9f64271320e32",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_data.json": "472650b3713471b5d6dfdbbd3260a683f9580b9ec08ad11ac5bd4118c2ecb430",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_data_as_a_service.json": "c98a66cd8910686e6a455b670d9e2fcacc3fe282e58a7f551d8f2c7507ee34ca",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_data_mining.json": "22f0cf96d169a20850dedc201d8e3b1628bdd1108d3f4208281db98479b9082d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_database.json": "438b9ab4a9b5c43dc15d57aef90b2a2d6219988028edecfd9f5b4448fea7fa97",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_design.json": "1bd6986c41c48db70fab8597851147b118b063cb9fecb24edbd914c81ddc6954",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_developers.json": "f84fb0d73257fbe4200115ef4de2cc6a38c54f9364553ac77671f51e8acd9de1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_documents.json": "922f39ade95dcc0e6b7616958a2f74693bda5f32b471d552519fe8b276990ff1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_domains.json": "8a1e3f22c4cbad11f6e2d63c4def03248ed5b03a604615b6b9650fca32bc12a6",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_ecommerce.json": "1c15395d9557caf8b1d7e3685e7f25ca91f92002f75634b6d91fa9413efddae8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_education.json": "50826a83f1d32b78e683e41fb7986d8db3cd296c9ab2274d20fbf44d3b1f2d1a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_electronic_signature.json": "5fffdb34554dafe5df3e329c3fc9bded99f3ebc6eb54ec304dc6611b0d6094cb",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_email.json": "b5310237f69452d5b59fca582cad9c8ae728350317039c236c7339c85916d5e8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_enterprise.json": "5d7e178f3f8aa2a8b563ded59e4a85eebfdeb1ef80775c4b96593d3d4d2d3ad0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_entertainment.json": "5b65819bb1846a4909ebcf264ff1db9e5bf07ddf1bc538d5571d686c98624bb8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_environment.json": "fab7b9f7441b62a87d6f65a6489495ab5f2b48c35e9e8f91a4cf5046c94f2954",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_esports.json": "282f895c925548154bcb297cf47c2332f1c998be52d324c5664f825c56bc32e3",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_events.json": "33051b8cf65059703bb120e20b4b4365ea83c350054b7486483b5a146deb2f17",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_fax.json": "f3002c25793d730d17d6ae0d1764fd6183b270419bc460e1424fcea9a50374ac",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_feedback.json": "2703ca85e4906472d5379b30f206afd04e0a2f60a7bb0020a4fabccd305c820b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_feeds.json": "49d9daa0c496e0108b383d6e2ca7171ff66c4050f90bd1f1db5c55677a3d014d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_file_sharing.json": "8b8b41e8cc358484367927730d291d98c1ff1f79be5bb7b855c07fa13907eeb5",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_financial.json": "b1e5f8ec24561774eeb65d1bb25b646255338d1c0aca8293cbfefcbb5878de49",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_fitness.json": "027f07ec3288e190861e51912502763f93ca72ba9eb9ebfe20d21085ba8eabcd",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_food.json": "e5ccff99b578b709f8dfc72db856ce73566bf781d8314a94f107abeba1f071c4",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_forms.json": "d4a6658499df6f302c33fc9b4d1f31be90a81abfc7749f11d401a98b06f67959",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_framework.json": "b8c7ada273fc4c7e310c6564062249fb66e3355d4713678beb73bb8bfc130270",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_gambling.json": "311dd45b76f1ac747c3f65a9be2bdc8a0f82711184f0a4bd7778c8e55e6f31e0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_games.json": "21c114f161a930af0846ebf7bde05f2b41a218602c2f0d795a21e259efa86d70",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_geography.json": "3a567f9acb862693ba39e208a514e29ba23bd09e110a03248947871a3e2b5f85",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_government.json": "554206110567e7a0761322bb15f9f3ed37d6feb64544b06e87cdc8b131882fb0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_hardware.json": "b4248efd67f3bb198a6361b06bd412597fcbeefdd217a970a709d042f0a574fb",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_health.json": "e407bef482d08ce23f198801bf464a9156d1f03497f93abb79525156c764b85b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_healthcare.json": "6993206bbd7516382eaa2eeae315062dc08d1682535d019bb32578dc21445bfe",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_home_automation.json": "a076bf3004f0b1e43bb15ca46d63f91b86d5a64d6b4aedb3978f45c978e39afe",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_hosting.json": "406e7cc6aa835c4a99dc0fc9eda27371949968cf1f9a3735747acf4e04193aa2",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_identity.json": "53a0936845bc652e2c28f35d204ecc54fcda343ae1e5d8d98d6e1a524f73166b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_images.json": "ec2020288eca6b15bb9a72e3cfcbfff4327de70999b540b7a7be612e9ecf0faa",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_intelligence.json": "87aef5d2e5b59f60d56f8c1c1f513f46198e0fc6b7756eec27612940dc1554f1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_internet_things.json": "35bf752efa16bd90aafe1a63321ad231e0a40edbafd78b32955b437ee11839e4",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_invoicing.json": "37fc66b3d489e7049bfc172efc1b2cd8734938adcbcaebf2c445629ed5634b0b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_jobs.json": "e4d3be5dee53a8c1868419eee521a42149e56c2fe37a814badb0937fa2932a86",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_language.json": "10e6846c678ca7bda09c1c48903990b696123ec038857b2b314c93d09fd7cef9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_learning_management_systems.json": "d353ad524949d01a7ecb7e24cb83d023ec5116590e95047cbef2461c958de83a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_library.json": "7804cf8f87febb80d988cbfe34ce084016343b248db33cb7025de14a40f434ce",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_location.json": "8a86bc223a69607e115710195f6af3f286fa01e9c9363f289ece64d51683bb05",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_machine_learning.json": "ac5363b354a4d9e4d11d5f235cb1589f356d744cee137b8e52df80c2b2f28da5",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_mail.json": "1657ce73f5ca8b660de37acb959b02810777716f1c0227db530faa3fb233bc27",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_mapping.json": "cce0212d3220cc35afa9956541832c41258cfbed23ce0050cf76952bdaf9ff84",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_marketing.json": "a850ff3e26c0cfaddf598eaca3d3cfbdf021d95e429fe664fc456084703872ef",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_media.json": "3125f1cc73d0cfb6d4bd3a131720bbca68231bf07fc43297c7d5742f7144d818",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_medical.json": "3b13afe47f0bdcc34ec89d10ef9f2c8138cd5ff721bb6f5002f68cf46dbc20ba",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_medicine.json": "910ec175936f43cc141472dabcd6d0c0ca319b64780bbb6f3aa971f1e76d0875",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_merchants.json": "40afcd978eddd97e3aa81968dac3d6f64400da2de00ebffc2c607595dd19b107",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_messaging.json": "49889748e8b36c47eeea6b0917179f1462ac909f0e01fca8d46fee054877cec8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_monitoring.json": "a551c949905e28279b8eef2022aa88aed98ac9db5cb877715ee0f1fef13b608f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_movies.json": "3a097e2a47fce9386391c9e9dce6f249664fa6be1d8e8e902e86b3769e8e3e84",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_music.json": "eac8df8072d0582e51c789ca5d03c294be7dbb6bb8b7edb05b6e8fd2abb425e1",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_natural_language_processing.json": "132d45a521b6c359fcfc404334396409cad3e6986f3b012cde305b878e35da00",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_news_services.json": "ef9a34c7cd00272e187a9f60fad06643b4cf9815c1b3721ce1d1ed5c3cd1b7ba",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_nutrition.json": "fb7b253372c87b69b50985566cacd9c5e25ca6653d742403a77b373bed0a043f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_office.json": "8d799a8a75a8b046a68b92e30374c0e579f502f9e6842472d44ea962514f7f9a",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_other.json": "d935cde3f1a176e52a26f9f5c4016f5ec67d22ffb6341bc528005d1190c4e1ed",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_parsing.json": "97ddd0896a8ec8d222fafb57cc3a3cc4746e5eb1e0d7e69ba065d519c41c7f68",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_payments.json": "e9ada96e775ab4064f40c0749e83153128cc74ba935a3ea9420c21c7c5b4f9c6",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_pdf.json": "ee2244f3701608600567b7e79f2637e1eb3c189ab6db6bbfa88802928294c44f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_performance.json": "6a15386600602a8cf6e7416597a764c41884220252544c792e45960fca684cc2",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_personal_information_management.json": "d20096a320a25c2acad1479b022a5f27bcc7c76badef880ec27f6789eed01bd5",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_photos.json": "7ff439011422251ae151b27d5f8adf623246ee57de0728eb7e6f462fbd5b4fa4",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_platform_as_a_service.json": "366efe14123106552b8e3abd47d7c0c670ec0a530930f7bd67832d0809e05758",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_politics.json": "a49ef25e96028dbe41ca10e4dc65b85acd93510d5bbe515e80c71a83889b7385",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_predictions.json": "662a1c7d51463b937cdd93aecbde6dd7736850b2b83052a4e4a031ea10ab8c58",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_printing.json": "ef4614aecf0881145ce1b92ce022cd33ee4c862772770bf73eaec2a1252e9c0f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_products.json": "8fda9172f8cf69cda219831363d508402222613fed35176b1dce6c99dea87bd7",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_project_management.json": "fb8d4f33d12b4f65cd721c458b3fa0e2e7a10281a4f31a441267377de8678ccf",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_purchasing.json": "dc9dc875e505ccfb063248c61ae3a088782cd1db812c0e35b8cd50aade22bc70",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_qa.json": "6a0ff49a7c238c415cbc8bd606bb3229b17a3765a6a2e84fb650a1dc4cf0d7d0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_random.json": "30baf01cf7ca01a3484dae240ca963fc597c8f2b4bce5629ac97a8dfb025f044",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_real_estate.json": "b6786aa952d793337edb03a41aafbe4f9aac83b5812fb99adce35f143ea1e3da",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_recognition.json": "993f6f309366bfc9107a69ddb848b69a05468803f12a91c9da15af2d37c95e31",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_recommendations.json": "a3acfae026bd46c7b99c501c05706d15c2951dcad273882016d1565bce9bcb28",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_reference.json": "f34b1fc2119ad6fa49e9e943a70d0df86c997871412c133be6360f14337d5d67",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_reporting.json": "92b1daa0d91289198d59ccdc9198e2ed3ee1c31d7ddc508d2d0404229e942cc7",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_rewards.json": "3ba3b3dba35ae4933c6986c4143dd906585764fd35d46e05d17aeb4553d80f6b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_ride_share.json": "6f22e1c6ea0b32a9519c82430b2e14b7cca47cfc4f2577236dacc8acdff72b20",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_sales.json": "8de0b087423ce63a3452201052b5569b0af4a9ae7a342e4a7c5a75cdd5677265",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_science.json": "50549ba8dd24e0fbac62f1ff30302b2e5720728d59d6e079091d8b7110de9a60",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_screenshots.json": "597cbad89861db32e0a69471ed2e85098c31dc51424c0c5c9d8214dfdee52e41",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_search.json": "9a2368e894207ced181f2161f0a98f3bf52848d9fb5d43665810797b8601412f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_security.json": "293b9b7499a0330db45a86f1892e91f9ee5ecf07bdfc6ef6cfe3541b0237045e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_semantics.json": "ac4a345d67c963621159eecc86ed90ab7711a849a89f0553bbd1057c058992eb",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_sentiment.json": "fc62fa37fffcc30afea10a5ad70bca4b839675daa29aa33ffcd3453172552a53",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_seo.json": "1a897ffacf52e83783a8525a92e01e1b59d623c625da65e3df4c438202e4b6a0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_shipping.json": "c9680372c228b011826ddc3c5e4395f7b4100463a644935d40ca72bcd2bf3d95",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_social.json": "93e8d51cfa4bb526808766ddef6268d7a9fd310534c3c594322baa330da5e55c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_spam.json": "69003209fe856ef828d93af3a7feeea35d8193840fd5338c5cae657e87ed3658",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_sports.json": "6eda5a492334dc18f93540eef03822677e9d7f4acac86abf4ac4b2b569de2d92",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_spreadsheets.json": "3eb37e832b813580d5d8553a0a12f9af2fd64ac277ab9c1c3298a0b110979f23",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_standards.json": "7c7513d7ed8430b7d00e8d88b8d0730d03abc83e1a184ec332891081f5d7a026",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_statistics.json": "27942c4e93f98d640d29b47ba39bd150a633eef9d05dd8f3af1973bd97e0b61d",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_stocks.json": "b591337fe699f9a4f7887b7b30f2fd8221330a27761cc4d7ac5be1607436e23e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_storage.json": "d7105d8a39d0bda70813a94b4dd52be5e9234782d7829d1fe8e5595731a1d7fb",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_streaming.json": "12039ac1334112cd8a05dafedc69588a0fb29590a8aef35e5bda58e8e7961e20",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_support.json": "0d916bc9abbfd5773727a6cd979bd86323b5ff3703870d38e8cadf4e4b3f7676",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_tagging.json": "ee6633f2a639db19f80a3d9ef98bd724df32a24cca2b4e71619600f1c392d406",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_telephony.json": "0d2bf8fe2de319f28c08cfb029d2d000113894defa10616ecc0fafc1de0b769e",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_text.json": "b1e7228db0bd80205e835377efa514ecd06c5be65c36d443901caefecca99a49",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_tools.json": "6f88e14038371004ab4fd5c7a8b93ec86d3f0abe9a404c51ada7c1922e1b69bb",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_translation.json": "aee3aa17156e2a69698b19709ecae872a0338c1af7801293230cca36fcf954cc",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_transportation.json": "115cbd0cc47f24b946edda9bcad0b6055961e1fda7dbe499c9e229c850be59b6",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_travel.json": "94ed6e1f5d3caf8d2e8579fb3e3805184d37c046c83b539660074c637c8566e0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_url_shortener.json": "59602832fe4c475009be60f96c8676955b597b2bf01d469b9d5b2926e616c3e6",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_video.json": "808c75048e6195bcba84b16c607dc6661b9190420cb1beed50872dc305f3b258",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_voice.json": "0244ae473ed0335e61fd43717ec8c1327650a60bfd63265e349cc1e2e71e6351",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_weather.json": "3bc3c3b3e6de7984c2fa9c96bf625cd5abf553ccd43469be063ba2ef254d3811",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_web_site_management.json": "2cb0fcc3ce6813c7d84840c467d878f80a6ac520cdc0606c6f59216f3b3ee1b9",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_wi_fi.json": "c195d3fa1994a1d616d0bebc2a66c2575d111bb8e0bf86b6e579c81c730f093f",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_widgets.json": "8e37516c2f635e4dcac4d1a494a653f2a049ffe53ba107653fd3306260a0a9db",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_wiki.json": "02f0034d706aa4ccf131d68853a843eb3f44b227affe18292007726c0c9177b8"
+  },
+  "generator": "scripts/hierarchical_api_selection/build_fast_validation_v2.py",
+  "generator_sha256": "3d0676e1319df4506a822c008e6044882370098532d30760e1fc3214ab734d1f",
+  "classifiers": [
+    {
+      "classifier_uid": "api_classification/category_accounting",
+      "path": "validation_subsets/api_classification/category_accounting.json",
+      "sha256": "3e82f424bcc9d50e678e5a37db6526ab77c2f3ed85f6deef07619efbbebc3c59"
+    },
+    {
+      "classifier_uid": "api_classification/category_addresses",
+      "path": "validation_subsets/api_classification/category_addresses.json",
+      "sha256": "edcc090a142ac2bc15d9b62e4a7c471b944d50b8ab7ebe8ff28eb315a8ff7d43"
+    },
+    {
+      "classifier_uid": "api_classification/category_advertising",
+      "path": "validation_subsets/api_classification/category_advertising.json",
+      "sha256": "a7d160d8c05458d9d640c6b983e358bc117372ad1ecfb2c4113f7399fe5486dd"
+    },
+    {
+      "classifier_uid": "api_classification/category_air_travel",
+      "path": "validation_subsets/api_classification/category_air_travel.json",
+      "sha256": "7583b7289a278e9a4669b1f1a0bc54d6a5fe906afc9254b010bf3a0422da5fc1"
+    },
+    {
+      "classifier_uid": "api_classification/category_analytics",
+      "path": "validation_subsets/api_classification/category_analytics.json",
+      "sha256": "25fc167e45eb063ee0826d81968f4a78c5cec2b604060f6ecaa6bacf18512175"
+    },
+    {
+      "classifier_uid": "api_classification/category_animals",
+      "path": "validation_subsets/api_classification/category_animals.json",
+      "sha256": "be1b9e3be1891bca77a7661bc4f3c8bc2a855c3e3ee1ef72c0b566536b8e372f"
+    },
+    {
+      "classifier_uid": "api_classification/category_api",
+      "path": "validation_subsets/api_classification/category_api.json",
+      "sha256": "992561200fc311615f1d0e26605ba82b0cbd300b6d8e2362bbfad100b04d982a"
+    },
+    {
+      "classifier_uid": "api_classification/category_application_development",
+      "path": "validation_subsets/api_classification/category_application_development.json",
+      "sha256": "b9eaac6a4f813159b8ccec01bb8e1153b49d3bdf2f0bbf59667f31988d606167"
+    },
+    {
+      "classifier_uid": "api_classification/category_applications",
+      "path": "validation_subsets/api_classification/category_applications.json",
+      "sha256": "474d2a1bf46ca56bd3b188bc5a3c0499ae5e8a11057c219ca8c9949e0ef04287"
+    },
+    {
+      "classifier_uid": "api_classification/category_astronomy",
+      "path": "validation_subsets/api_classification/category_astronomy.json",
+      "sha256": "fe20e66d20e0cbed3ceeaebb109a89cbc354839540dd2009bfad2f623f6204ea"
+    },
+    {
+      "classifier_uid": "api_classification/category_authentication",
+      "path": "validation_subsets/api_classification/category_authentication.json",
+      "sha256": "c65da20baffc9bc8a0600372692cad99ba4b82a427ef8c740277997776c3fef8"
+    },
+    {
+      "classifier_uid": "api_classification/category_auto",
+      "path": "validation_subsets/api_classification/category_auto.json",
+      "sha256": "a66609c7eec5ad56ebd291827422d37988f4fa39c040d43e8d4fe41cb5b26836"
+    },
+    {
+      "classifier_uid": "api_classification/category_backend",
+      "path": "validation_subsets/api_classification/category_backend.json",
+      "sha256": "068e0306a2cc61b12d3009233d0bb2b518deca0a0374d821d8fa6cef8af0c8ad"
+    },
+    {
+      "classifier_uid": "api_classification/category_barcodes",
+      "path": "validation_subsets/api_classification/category_barcodes.json",
+      "sha256": "18f1766f5fe3b78f9e886f08dc3146fc9829c5f30ec8631cdfcc470ac9ce94fb"
+    },
+    {
+      "classifier_uid": "api_classification/category_big_data",
+      "path": "validation_subsets/api_classification/category_big_data.json",
+      "sha256": "c06f4ae9651d33275f8f7f4bc0bd38a8a1bb3b51d47d9e4f7be5369d03cc72f0"
+    },
+    {
+      "classifier_uid": "api_classification/category_biometrics",
+      "path": "validation_subsets/api_classification/category_biometrics.json",
+      "sha256": "92a7c502e346912d18cf3b1295c7718a62dca2440fa482c2b56d58e1f0b72d21"
+    },
+    {
+      "classifier_uid": "api_classification/category_bitcoin",
+      "path": "validation_subsets/api_classification/category_bitcoin.json",
+      "sha256": "b398f7ff83ebe0316529460bb88056890ef60efe3548061ba86d02b92970bd59"
+    },
+    {
+      "classifier_uid": "api_classification/category_blockchain",
+      "path": "validation_subsets/api_classification/category_blockchain.json",
+      "sha256": "e5541c6c00a75a553c15c62699483f580b45d856fcfc3d83594d4ba8c8387ec4"
+    },
+    {
+      "classifier_uid": "api_classification/category_blogging",
+      "path": "validation_subsets/api_classification/category_blogging.json",
+      "sha256": "406f2d87efe2e677bf1de6e8fc85682e8f8213d9862085dcd36b29439fc045db"
+    },
+    {
+      "classifier_uid": "api_classification/category_booking",
+      "path": "validation_subsets/api_classification/category_booking.json",
+      "sha256": "498ba6d251bd27da04ebc9f913a93380171a4ef4c7d9a9d5cd5f4ee3c91d8325"
+    },
+    {
+      "classifier_uid": "api_classification/category_bookmarks",
+      "path": "validation_subsets/api_classification/category_bookmarks.json",
+      "sha256": "b73bf463aa86f69c328449027bf28f4ba1f7484ae4eb73bc01efa28376ef378b"
+    },
+    {
+      "classifier_uid": "api_classification/category_books",
+      "path": "validation_subsets/api_classification/category_books.json",
+      "sha256": "b7d151c5cb9f810c69d3860b61d91fc820ae5bb7655f6aadf1730327e660c7ef"
+    },
+    {
+      "classifier_uid": "api_classification/category_bots",
+      "path": "validation_subsets/api_classification/category_bots.json",
+      "sha256": "8cff4249b99457c014d95770c604a902b6e96229d5f9b9d89ae6972716db5f88"
+    },
+    {
+      "classifier_uid": "api_classification/category_business",
+      "path": "validation_subsets/api_classification/category_business.json",
+      "sha256": "7463d5ed4967ca84adfa54720acfc1a15b67eca58f91f3f4b94b109df661d9aa"
+    },
+    {
+      "classifier_uid": "api_classification/category_calendars",
+      "path": "validation_subsets/api_classification/category_calendars.json",
+      "sha256": "f3e6e6e4dc76a974194913d623909682bb270caafcce03ea14db86d8e06259d2"
+    },
+    {
+      "classifier_uid": "api_classification/category_chat",
+      "path": "validation_subsets/api_classification/category_chat.json",
+      "sha256": "36e141ab42e1c9c49df16538d239d9abff19abe3869fc586dbfb740b634b8a89"
+    },
+    {
+      "classifier_uid": "api_classification/category_classification",
+      "path": "validation_subsets/api_classification/category_classification.json",
+      "sha256": "861b19712832e20e8e9cc2aefe35fbc646bbc7164d978fb497daddee492d1f2c"
+    },
+    {
+      "classifier_uid": "api_classification/category_cloud",
+      "path": "validation_subsets/api_classification/category_cloud.json",
+      "sha256": "23a173c0f7a32e8871d0ba9781100329db351974de89e3f01bb98ca55e963bbd"
+    },
+    {
+      "classifier_uid": "api_classification/category_collaboration",
+      "path": "validation_subsets/api_classification/category_collaboration.json",
+      "sha256": "a77815e8fc6f6e66064c003325daccc8d972126f8518e1dcc58ac895c9d0dc92"
+    },
+    {
+      "classifier_uid": "api_classification/category_content",
+      "path": "validation_subsets/api_classification/category_content.json",
+      "sha256": "e1bcb3fa685f34f72a9b5dabbe45e07f2607463e21b847240a578583ae2a9a42"
+    },
+    {
+      "classifier_uid": "api_classification/category_coupons",
+      "path": "validation_subsets/api_classification/category_coupons.json",
+      "sha256": "f7aa330e32e447df485366c51a484384ea7be6521d8f7701da95a15d646ddb8e"
+    },
+    {
+      "classifier_uid": "api_classification/category_covid_19",
+      "path": "validation_subsets/api_classification/category_covid_19.json",
+      "sha256": "92c538743a8e2ed0d4b478ef3f40b2567e7c7182d280dcf0878b576e59f13c72"
+    },
+    {
+      "classifier_uid": "api_classification/category_cryptocurrency",
+      "path": "validation_subsets/api_classification/category_cryptocurrency.json",
+      "sha256": "da7cd6992af32c0cacf9c7d66d961de11b9b32d0c3500687e9603ac519205fee"
+    },
+    {
+      "classifier_uid": "api_classification/category_cycling",
+      "path": "validation_subsets/api_classification/category_cycling.json",
+      "sha256": "fcff33ecfbac517895178cb3ed1c67a0e19e99e3afb87f8403e6fe2a557953d7"
+    },
+    {
+      "classifier_uid": "api_classification/category_data",
+      "path": "validation_subsets/api_classification/category_data.json",
+      "sha256": "4e6d0955b0ecabbf02f35a12b5cbb9ea39af2413c39cec05345af65112beb47e"
+    },
+    {
+      "classifier_uid": "api_classification/category_data_as_a_service",
+      "path": "validation_subsets/api_classification/category_data_as_a_service.json",
+      "sha256": "183854a9ee000f3c652d088203d4834f8a21cacea7ee3e1f3b26c85d9d63d32e"
+    },
+    {
+      "classifier_uid": "api_classification/category_data_mining",
+      "path": "validation_subsets/api_classification/category_data_mining.json",
+      "sha256": "8104b62e8c1b9b2ba64f182fb871ebdaba2079ed0407fb205a1eaa16b6e9fd57"
+    },
+    {
+      "classifier_uid": "api_classification/category_database",
+      "path": "validation_subsets/api_classification/category_database.json",
+      "sha256": "bc1402e876870448f28a865e7ebc5c5ad4df972ae3fb3db8979c7dff01b8334a"
+    },
+    {
+      "classifier_uid": "api_classification/category_design",
+      "path": "validation_subsets/api_classification/category_design.json",
+      "sha256": "b33cb4f9e0ad3ef07ef880dbdeb0a0a9d26eb6c6ff597a9b9a5f459ed807f2ca"
+    },
+    {
+      "classifier_uid": "api_classification/category_developers",
+      "path": "validation_subsets/api_classification/category_developers.json",
+      "sha256": "9cac21785b74587c14a5a5d595643ec6e288ca77206ae61cb1c7ee64246712d8"
+    },
+    {
+      "classifier_uid": "api_classification/category_documents",
+      "path": "validation_subsets/api_classification/category_documents.json",
+      "sha256": "59663c646ebd9737349e7dfc2a8a241d6ac7ca986dd23550a7a506aa23b64b64"
+    },
+    {
+      "classifier_uid": "api_classification/category_domains",
+      "path": "validation_subsets/api_classification/category_domains.json",
+      "sha256": "467632f046b34601c89764885eec14f90207938e93d352eb99677feee30bb2e1"
+    },
+    {
+      "classifier_uid": "api_classification/category_ecommerce",
+      "path": "validation_subsets/api_classification/category_ecommerce.json",
+      "sha256": "7b839519afc928a93a02684b9edbb539e2224c460f8e0f804238affc02ebb3ee"
+    },
+    {
+      "classifier_uid": "api_classification/category_education",
+      "path": "validation_subsets/api_classification/category_education.json",
+      "sha256": "34a93ea698686afdb0b3b64d13f21f1924ff155836edf0aacb00e412355e8308"
+    },
+    {
+      "classifier_uid": "api_classification/category_electronic_signature",
+      "path": "validation_subsets/api_classification/category_electronic_signature.json",
+      "sha256": "cb5635705a5fcc4e91b6ff11863c3e5ae6fa8c5b9c6b004ca633eeb3e13678fe"
+    },
+    {
+      "classifier_uid": "api_classification/category_email",
+      "path": "validation_subsets/api_classification/category_email.json",
+      "sha256": "1e22b8288c92ac77ba2a362e4a6de41b14189aa8b25ed63fecd8f300a59908fe"
+    },
+    {
+      "classifier_uid": "api_classification/category_enterprise",
+      "path": "validation_subsets/api_classification/category_enterprise.json",
+      "sha256": "51eb679c455ac41b82979870c2d9195edaac8f5943bafc26e9d6e4c2f38d749d"
+    },
+    {
+      "classifier_uid": "api_classification/category_entertainment",
+      "path": "validation_subsets/api_classification/category_entertainment.json",
+      "sha256": "f43f0728bc0bd7f0a809cd872f642a571f3bdeceffaf62fa80db9b4176c6427d"
+    },
+    {
+      "classifier_uid": "api_classification/category_environment",
+      "path": "validation_subsets/api_classification/category_environment.json",
+      "sha256": "75a8a8065569559e6d6f5f6c0892531c99e5639d10e84f4c462cd49a7bfdd3a8"
+    },
+    {
+      "classifier_uid": "api_classification/category_esports",
+      "path": "validation_subsets/api_classification/category_esports.json",
+      "sha256": "672b40cd448574ba96352f1612b90a00db574309403a8dcfd30ca947323b2901"
+    },
+    {
+      "classifier_uid": "api_classification/category_events",
+      "path": "validation_subsets/api_classification/category_events.json",
+      "sha256": "04e8b715801566e9fd7ebe23918241f6d74cba860009253554ef316b1336c45f"
+    },
+    {
+      "classifier_uid": "api_classification/category_fax",
+      "path": "validation_subsets/api_classification/category_fax.json",
+      "sha256": "a7de81fe203055301dc92371bd37c6aa7bf6f00906f0584efc7968d7e303d783"
+    },
+    {
+      "classifier_uid": "api_classification/category_feedback",
+      "path": "validation_subsets/api_classification/category_feedback.json",
+      "sha256": "370a2c15c6699f1506a2c8f67e67516a64afdadfe5e441fe1cd373a4e6256e53"
+    },
+    {
+      "classifier_uid": "api_classification/category_feeds",
+      "path": "validation_subsets/api_classification/category_feeds.json",
+      "sha256": "68e2459fd7e1dcde95adfd9218a8e41ec484db25b31f3b3b059300118b235599"
+    },
+    {
+      "classifier_uid": "api_classification/category_file_sharing",
+      "path": "validation_subsets/api_classification/category_file_sharing.json",
+      "sha256": "1252e5c258712eb285e81f08d62a15c5e2f5d85e996a2340144d3cb9ec1fd870"
+    },
+    {
+      "classifier_uid": "api_classification/category_financial",
+      "path": "validation_subsets/api_classification/category_financial.json",
+      "sha256": "c19d83ac6ad0b1a82b2a530551875c4e7d65cbe49ef3bc10f7b887158c8c1399"
+    },
+    {
+      "classifier_uid": "api_classification/category_fitness",
+      "path": "validation_subsets/api_classification/category_fitness.json",
+      "sha256": "5a72ddbdda8fed7941154a71d0cc002e5966195738c7ef908c11ee992c47c04f"
+    },
+    {
+      "classifier_uid": "api_classification/category_food",
+      "path": "validation_subsets/api_classification/category_food.json",
+      "sha256": "2aa71fec08a62015a2c058cc8bee8eb5684091ed4ca35c5e10383f9c364530fe"
+    },
+    {
+      "classifier_uid": "api_classification/category_forms",
+      "path": "validation_subsets/api_classification/category_forms.json",
+      "sha256": "aa2c768d7c6796a536a368805ec1eb395b8097249f1c7aa3d33df96086ae501f"
+    },
+    {
+      "classifier_uid": "api_classification/category_framework",
+      "path": "validation_subsets/api_classification/category_framework.json",
+      "sha256": "b90139413b3803df9225227018721e99d3787c9f1461b2fc76a095246948ecbd"
+    },
+    {
+      "classifier_uid": "api_classification/category_gambling",
+      "path": "validation_subsets/api_classification/category_gambling.json",
+      "sha256": "83a234656929838741bb1a78c1ae213b57316b12e668425b646e8aa5993a7fe3"
+    },
+    {
+      "classifier_uid": "api_classification/category_games",
+      "path": "validation_subsets/api_classification/category_games.json",
+      "sha256": "fecc91dc6d76c3b7fe44c0b0a03478a7620f06684cbc90ee7f9d1cda0c1cbafe"
+    },
+    {
+      "classifier_uid": "api_classification/category_geography",
+      "path": "validation_subsets/api_classification/category_geography.json",
+      "sha256": "a95e0f1501b9734404e0f3e121d8cb484640be8ae5f410cc2906b7d04baa5360"
+    },
+    {
+      "classifier_uid": "api_classification/category_government",
+      "path": "validation_subsets/api_classification/category_government.json",
+      "sha256": "5b69aed22c5ecf60673f06072d0d618abcea7a848f066dcc0b4e2c3e4e8bef5d"
+    },
+    {
+      "classifier_uid": "api_classification/category_hardware",
+      "path": "validation_subsets/api_classification/category_hardware.json",
+      "sha256": "449471d4a94559765ba708b2548e56e8ad7fa331ff96b4db031eea0b7434fdb2"
+    },
+    {
+      "classifier_uid": "api_classification/category_health",
+      "path": "validation_subsets/api_classification/category_health.json",
+      "sha256": "b86138862764dacf9c15a7ce7542cf0e9bda5a834e2b8a394a7ed6ffb7df9625"
+    },
+    {
+      "classifier_uid": "api_classification/category_healthcare",
+      "path": "validation_subsets/api_classification/category_healthcare.json",
+      "sha256": "1619a91115d16337411522e4c6a48bc4e25a39773947bb203dc9fc0809eaeb28"
+    },
+    {
+      "classifier_uid": "api_classification/category_home_automation",
+      "path": "validation_subsets/api_classification/category_home_automation.json",
+      "sha256": "dd3f18e8495404ea61a194b8c7db26e7bddcc4c1b19afc98cb319b70fd38ae27"
+    },
+    {
+      "classifier_uid": "api_classification/category_hosting",
+      "path": "validation_subsets/api_classification/category_hosting.json",
+      "sha256": "09a12784de069dbf7077308dd33a933b31cab6b723325dd966505006a72afead"
+    },
+    {
+      "classifier_uid": "api_classification/category_identity",
+      "path": "validation_subsets/api_classification/category_identity.json",
+      "sha256": "dd8794cf9f0f30cbfcfc5231354560f5796a39df7808bf0e74d7e76654da06e7"
+    },
+    {
+      "classifier_uid": "api_classification/category_images",
+      "path": "validation_subsets/api_classification/category_images.json",
+      "sha256": "481e1ca41a8c046fe76a64d0452351536bc05222413ccdf7c19d7f1825fb61c5"
+    },
+    {
+      "classifier_uid": "api_classification/category_intelligence",
+      "path": "validation_subsets/api_classification/category_intelligence.json",
+      "sha256": "5e4a52d2791d13e3cf2600b709932edc5e95306bd32b7fc31d92e66f750ec0c5"
+    },
+    {
+      "classifier_uid": "api_classification/category_internet_things",
+      "path": "validation_subsets/api_classification/category_internet_things.json",
+      "sha256": "e89d799d9309cbd22d06a64e6872cda3749b54fcb3d0c8aa97fae8fbeb05c3ad"
+    },
+    {
+      "classifier_uid": "api_classification/category_invoicing",
+      "path": "validation_subsets/api_classification/category_invoicing.json",
+      "sha256": "4e654f6bad1f7e211e1aafdb3b9e0f7130f585c315503555d4f661a1092a2dbd"
+    },
+    {
+      "classifier_uid": "api_classification/category_jobs",
+      "path": "validation_subsets/api_classification/category_jobs.json",
+      "sha256": "907b7780b335fe1bf3fcaa495bed6b6287302e067d457e1259d765b4738949be"
+    },
+    {
+      "classifier_uid": "api_classification/category_language",
+      "path": "validation_subsets/api_classification/category_language.json",
+      "sha256": "b2899b4aef186d3c5cfc1a53779292944914b77b69004ad01947e678fed34538"
+    },
+    {
+      "classifier_uid": "api_classification/category_learning_management_systems",
+      "path": "validation_subsets/api_classification/category_learning_management_systems.json",
+      "sha256": "cdb65ae8d235a180c394cd5efa0a43eb4f81fa1c1ea87e6639592ccbdd99841e"
+    },
+    {
+      "classifier_uid": "api_classification/category_library",
+      "path": "validation_subsets/api_classification/category_library.json",
+      "sha256": "47ce1ae5184d898b5456f0d68934f834cad12e02d58c92b33717314cc0cf9158"
+    },
+    {
+      "classifier_uid": "api_classification/category_location",
+      "path": "validation_subsets/api_classification/category_location.json",
+      "sha256": "f47be2b8d129908330a0e6186fb03bb3dbb7da793e86762da4e6483131240f96"
+    },
+    {
+      "classifier_uid": "api_classification/category_machine_learning",
+      "path": "validation_subsets/api_classification/category_machine_learning.json",
+      "sha256": "48133845f9ebb927bc4ff0b8dd1af04f0d26cb4d991c0c96397beeb3c3d46aec"
+    },
+    {
+      "classifier_uid": "api_classification/category_mail",
+      "path": "validation_subsets/api_classification/category_mail.json",
+      "sha256": "dcc64d73217d415adc1535a0ef6f320b3587959abee6615b896235a6bde2e30d"
+    },
+    {
+      "classifier_uid": "api_classification/category_mapping",
+      "path": "validation_subsets/api_classification/category_mapping.json",
+      "sha256": "06732d5030bb2b138075f970011e6bc62e14607fc2db4188eed9510bd365c951"
+    },
+    {
+      "classifier_uid": "api_classification/category_marketing",
+      "path": "validation_subsets/api_classification/category_marketing.json",
+      "sha256": "e1d6e45b74153f8e88a491811fffe9337260f96e6031b3c0dda2fca00fabb85b"
+    },
+    {
+      "classifier_uid": "api_classification/category_media",
+      "path": "validation_subsets/api_classification/category_media.json",
+      "sha256": "947f646b62afb2669285d153968e9a837567afa093ae7cfa783f561716389ef3"
+    },
+    {
+      "classifier_uid": "api_classification/category_medical",
+      "path": "validation_subsets/api_classification/category_medical.json",
+      "sha256": "02b98bb6898831c0141afdc25f823b4133e05504965784c0874c4c55f0b93022"
+    },
+    {
+      "classifier_uid": "api_classification/category_medicine",
+      "path": "validation_subsets/api_classification/category_medicine.json",
+      "sha256": "0701773df0c287597c413cb9d592fadadca8c3b07cda31c31d64fd3eee918f16"
+    },
+    {
+      "classifier_uid": "api_classification/category_merchants",
+      "path": "validation_subsets/api_classification/category_merchants.json",
+      "sha256": "785d8408457e570f6cfe03aa1739e3a2f34d2f5f5143c06d94c6ec86af8e187a"
+    },
+    {
+      "classifier_uid": "api_classification/category_messaging",
+      "path": "validation_subsets/api_classification/category_messaging.json",
+      "sha256": "9e81fa045f30988e2bb1baa8c5085a3ea527c3b040b98a32f10ee5749a559da6"
+    },
+    {
+      "classifier_uid": "api_classification/category_monitoring",
+      "path": "validation_subsets/api_classification/category_monitoring.json",
+      "sha256": "1acc8683d6b08625082c3f760530eceed00703ccbe53606d534821dcac7ee555"
+    },
+    {
+      "classifier_uid": "api_classification/category_movies",
+      "path": "validation_subsets/api_classification/category_movies.json",
+      "sha256": "bcf3ffbc527dca35699e10c5d00e6bf8c738d2dbda693bbcada14f253c967810"
+    },
+    {
+      "classifier_uid": "api_classification/category_music",
+      "path": "validation_subsets/api_classification/category_music.json",
+      "sha256": "f09228b5a7e4709395fd2f72133ba29a60cacb10548f9c7ba8138a91e4200b24"
+    },
+    {
+      "classifier_uid": "api_classification/category_natural_language_processing",
+      "path": "validation_subsets/api_classification/category_natural_language_processing.json",
+      "sha256": "59b2b4cf2945864ab547ba0a068da361914dc4350ade6c086a2b29dbd55e7fab"
+    },
+    {
+      "classifier_uid": "api_classification/category_news_services",
+      "path": "validation_subsets/api_classification/category_news_services.json",
+      "sha256": "8f0e913364be6fdf2061fa29a5f8baa0db851afb6e28f045f8b5f30dbeb7b0a7"
+    },
+    {
+      "classifier_uid": "api_classification/category_nutrition",
+      "path": "validation_subsets/api_classification/category_nutrition.json",
+      "sha256": "d1e2303490a91e941cfca3dc19be240009ce5b5fea816fcda92338b7927a5f24"
+    },
+    {
+      "classifier_uid": "api_classification/category_office",
+      "path": "validation_subsets/api_classification/category_office.json",
+      "sha256": "3bc8e27478f451e42adebf3f55efaa4b52b85b679a5aad8df2e371a062e4aba9"
+    },
+    {
+      "classifier_uid": "api_classification/category_other",
+      "path": "validation_subsets/api_classification/category_other.json",
+      "sha256": "a52b490b22d359af01707973841bf8acf50272517eaa1b96cf02d9516a1c2c72"
+    },
+    {
+      "classifier_uid": "api_classification/category_parsing",
+      "path": "validation_subsets/api_classification/category_parsing.json",
+      "sha256": "be48c8740327d2f083891c62b5a9ef3b544630160584cbccefcf1e640607ffdc"
+    },
+    {
+      "classifier_uid": "api_classification/category_payments",
+      "path": "validation_subsets/api_classification/category_payments.json",
+      "sha256": "77a13bd311fc5cb82b53053930977fce9d4a19ee7d1f837bcf15a54e298362e3"
+    },
+    {
+      "classifier_uid": "api_classification/category_pdf",
+      "path": "validation_subsets/api_classification/category_pdf.json",
+      "sha256": "b360692c28482334798e2e0e7f782d2f3a1e16377685fdfd670e5c8d92aabbf1"
+    },
+    {
+      "classifier_uid": "api_classification/category_performance",
+      "path": "validation_subsets/api_classification/category_performance.json",
+      "sha256": "dd540833da9f9119a1f9fca577953b553a84c5ed0913957edcba9b89591945f2"
+    },
+    {
+      "classifier_uid": "api_classification/category_personal_information_management",
+      "path": "validation_subsets/api_classification/category_personal_information_management.json",
+      "sha256": "8b07f641488b8d2b3c54697dc573e406260f16edc77605f6be46a5cb22708a79"
+    },
+    {
+      "classifier_uid": "api_classification/category_photos",
+      "path": "validation_subsets/api_classification/category_photos.json",
+      "sha256": "b3c38ab3849b3439e592c8d854d93f496a5927c227c278f5c095cc3f4bef220f"
+    },
+    {
+      "classifier_uid": "api_classification/category_platform_as_a_service",
+      "path": "validation_subsets/api_classification/category_platform_as_a_service.json",
+      "sha256": "e0a7c2d3fe8c16da12cb4d24e5bbbb92fd4631981ecce4bdf5f681a050f86258"
+    },
+    {
+      "classifier_uid": "api_classification/category_politics",
+      "path": "validation_subsets/api_classification/category_politics.json",
+      "sha256": "e726bf1f5c605677ce4de90b6baca1231b5043398d026bc920b750701507e5f9"
+    },
+    {
+      "classifier_uid": "api_classification/category_predictions",
+      "path": "validation_subsets/api_classification/category_predictions.json",
+      "sha256": "e1145f1514f6fb337e4b8b49d8cfb6a4c3e1358311940769e8e5bd897e7e5b97"
+    },
+    {
+      "classifier_uid": "api_classification/category_printing",
+      "path": "validation_subsets/api_classification/category_printing.json",
+      "sha256": "5a66baa90474eb0f525feb20cc37b09cea69f7a75f9046661f2a58493e9a68e8"
+    },
+    {
+      "classifier_uid": "api_classification/category_products",
+      "path": "validation_subsets/api_classification/category_products.json",
+      "sha256": "5fd40d5ba700116e0c00e09be493096adb35f5715bae16c7dceba6d29d952a6a"
+    },
+    {
+      "classifier_uid": "api_classification/category_project_management",
+      "path": "validation_subsets/api_classification/category_project_management.json",
+      "sha256": "0e838a0aa980128c829429ceaba68d8677e1aec2dd41cd9008b5ee93663a48f5"
+    },
+    {
+      "classifier_uid": "api_classification/category_purchasing",
+      "path": "validation_subsets/api_classification/category_purchasing.json",
+      "sha256": "fd9ccca999cc65c42e3a4c1326bab5f25cd576472360004edeeb944512fadd69"
+    },
+    {
+      "classifier_uid": "api_classification/category_qa",
+      "path": "validation_subsets/api_classification/category_qa.json",
+      "sha256": "776f5fb2f49adb7617706c53ab9182c4c65b194410296856d1f2f8aea7b10028"
+    },
+    {
+      "classifier_uid": "api_classification/category_random",
+      "path": "validation_subsets/api_classification/category_random.json",
+      "sha256": "6716e160b08f6c4599f49ef5aa9f08f9cff84c602f692c90cd961058ebeaa4bd"
+    },
+    {
+      "classifier_uid": "api_classification/category_real_estate",
+      "path": "validation_subsets/api_classification/category_real_estate.json",
+      "sha256": "a2c81d7cead790a01719789202a99e05b30acb3585d65d9296b2c58219f519f4"
+    },
+    {
+      "classifier_uid": "api_classification/category_recognition",
+      "path": "validation_subsets/api_classification/category_recognition.json",
+      "sha256": "5e33804120e31b521aa701f36cb858292afd66851273b4031d0e67b5d21ba847"
+    },
+    {
+      "classifier_uid": "api_classification/category_recommendations",
+      "path": "validation_subsets/api_classification/category_recommendations.json",
+      "sha256": "173bd6c501913ce5b22fd4eb6e366385cb6b99ddab663486b46c511e6fbce1c0"
+    },
+    {
+      "classifier_uid": "api_classification/category_reference",
+      "path": "validation_subsets/api_classification/category_reference.json",
+      "sha256": "c09f3d11f874dfcd263b4a3ec82a8263f4eea5cf56860969e4f07a36109d7d2c"
+    },
+    {
+      "classifier_uid": "api_classification/category_reporting",
+      "path": "validation_subsets/api_classification/category_reporting.json",
+      "sha256": "82372d97a08fd9ca2563fbafb16570819753d269a5be87b9f6af29201499b894"
+    },
+    {
+      "classifier_uid": "api_classification/category_rewards",
+      "path": "validation_subsets/api_classification/category_rewards.json",
+      "sha256": "83f5b8d6e9807b0081fc2c6c3dc1eff62c55413c264a6fe2d107cab7caa6a9fc"
+    },
+    {
+      "classifier_uid": "api_classification/category_ride_share",
+      "path": "validation_subsets/api_classification/category_ride_share.json",
+      "sha256": "95ba2d3f9926aa3ba8bb46c2dba11d9711337b252061341115515c14f1a1106b"
+    },
+    {
+      "classifier_uid": "api_classification/category_sales",
+      "path": "validation_subsets/api_classification/category_sales.json",
+      "sha256": "bdeec03f24d651c84a59853d4670331e2ea77234f459ca181c7cae011ed9cd43"
+    },
+    {
+      "classifier_uid": "api_classification/category_science",
+      "path": "validation_subsets/api_classification/category_science.json",
+      "sha256": "54b2c97c248ea5dc91a54b756dea5e703e6f783ad287bbe486a324fe315d87d9"
+    },
+    {
+      "classifier_uid": "api_classification/category_screenshots",
+      "path": "validation_subsets/api_classification/category_screenshots.json",
+      "sha256": "75f0d3c744c34c595e835fc54562960abab2ba191e5ad26f274d18df4d44b094"
+    },
+    {
+      "classifier_uid": "api_classification/category_search",
+      "path": "validation_subsets/api_classification/category_search.json",
+      "sha256": "8e54e805d915f3ec31afe035d1042207be498a710d81810d73d691f7c0edaccc"
+    },
+    {
+      "classifier_uid": "api_classification/category_security",
+      "path": "validation_subsets/api_classification/category_security.json",
+      "sha256": "ca17be316f56fa9016131675cbabf3949d345e88deb7e0ca2f11c1a32eb42275"
+    },
+    {
+      "classifier_uid": "api_classification/category_semantics",
+      "path": "validation_subsets/api_classification/category_semantics.json",
+      "sha256": "5300f697d8713d42eeca084378e38406f9b3890e921d1270cc5a9d1ab9f6b236"
+    },
+    {
+      "classifier_uid": "api_classification/category_sentiment",
+      "path": "validation_subsets/api_classification/category_sentiment.json",
+      "sha256": "3a127c3866b8aa1a57cf07f243003fe893bbde42f7b253ba17d34f2b7b3d8f01"
+    },
+    {
+      "classifier_uid": "api_classification/category_seo",
+      "path": "validation_subsets/api_classification/category_seo.json",
+      "sha256": "a70f25cc86c80f1e13c88e956f37be9232babd62b5d258938a585eb8f7248900"
+    },
+    {
+      "classifier_uid": "api_classification/category_shipping",
+      "path": "validation_subsets/api_classification/category_shipping.json",
+      "sha256": "5cc0dac4a5314019cd5c496f3777c820d616a7a794b7d8a2b7d69e38ee67a58c"
+    },
+    {
+      "classifier_uid": "api_classification/category_social",
+      "path": "validation_subsets/api_classification/category_social.json",
+      "sha256": "aa4c5d8c5bd53610a576ac56bd60b583ad908dd17d13a7ee6a9c96749c608d7f"
+    },
+    {
+      "classifier_uid": "api_classification/category_spam",
+      "path": "validation_subsets/api_classification/category_spam.json",
+      "sha256": "e02da957c44697b817a88145813afd1d6f17a51cd4bc6ed246cf942896ea5d31"
+    },
+    {
+      "classifier_uid": "api_classification/category_sports",
+      "path": "validation_subsets/api_classification/category_sports.json",
+      "sha256": "c9e4e58265de418946719ba1718b45df0e9f2cc8211f02c748902287fa043a63"
+    },
+    {
+      "classifier_uid": "api_classification/category_spreadsheets",
+      "path": "validation_subsets/api_classification/category_spreadsheets.json",
+      "sha256": "a0bc29d8ade918d3437f6eb97d483ddd83a8550f532f34a468dfe963b4d318b0"
+    },
+    {
+      "classifier_uid": "api_classification/category_standards",
+      "path": "validation_subsets/api_classification/category_standards.json",
+      "sha256": "12f498fd2e2e11ae8b527455271db8da3116c4d4c371c8cb62f87d97a99a9e43"
+    },
+    {
+      "classifier_uid": "api_classification/category_statistics",
+      "path": "validation_subsets/api_classification/category_statistics.json",
+      "sha256": "1e6690aa70c0e480b7aa51707adf9b27917c45eb9c3c016f6e5b802a5afdc5c8"
+    },
+    {
+      "classifier_uid": "api_classification/category_stocks",
+      "path": "validation_subsets/api_classification/category_stocks.json",
+      "sha256": "c4b406d6fc46412303bf78e0e0b6cb7b1717707abe01da311e5224b0d8bd6ac8"
+    },
+    {
+      "classifier_uid": "api_classification/category_storage",
+      "path": "validation_subsets/api_classification/category_storage.json",
+      "sha256": "1f1488e810b637dcc4a9a32d2d1f9b3504405d74ffea7b68a4116e7f3b5d8d79"
+    },
+    {
+      "classifier_uid": "api_classification/category_streaming",
+      "path": "validation_subsets/api_classification/category_streaming.json",
+      "sha256": "5f57a3991521fdfdf341522043de96c7c386f8cf4c18d82f0a7afddf5d18f03c"
+    },
+    {
+      "classifier_uid": "api_classification/category_support",
+      "path": "validation_subsets/api_classification/category_support.json",
+      "sha256": "fe3974fbec1f02cf53779fc5a37ffa05939f570c08be01046e4c7161ae9c5094"
+    },
+    {
+      "classifier_uid": "api_classification/category_tagging",
+      "path": "validation_subsets/api_classification/category_tagging.json",
+      "sha256": "3df4baacc921d64796779f55f055a888e434974a0c2ac20fa9c324c252ead19f"
+    },
+    {
+      "classifier_uid": "api_classification/category_telephony",
+      "path": "validation_subsets/api_classification/category_telephony.json",
+      "sha256": "5debae4c197b40e1ef96faf9d7b603896e9c6c7f0c4c877fa855b197d2ae12bc"
+    },
+    {
+      "classifier_uid": "api_classification/category_text",
+      "path": "validation_subsets/api_classification/category_text.json",
+      "sha256": "8c62219a5010f67f96f1d0987dabe630b29d98c582e39826c57a636c565401d7"
+    },
+    {
+      "classifier_uid": "api_classification/category_tools",
+      "path": "validation_subsets/api_classification/category_tools.json",
+      "sha256": "b6213b5a894d8611f2a9a63417bd9b1dc6ed0978e65563e28392510c85d8c2be"
+    },
+    {
+      "classifier_uid": "api_classification/category_translation",
+      "path": "validation_subsets/api_classification/category_translation.json",
+      "sha256": "a37cea32b15a3855502387c44c4316a1eb314602c08fdef52b05fd4a23f4c5ef"
+    },
+    {
+      "classifier_uid": "api_classification/category_transportation",
+      "path": "validation_subsets/api_classification/category_transportation.json",
+      "sha256": "4803717c75857fde193e0300c1eaef437a51ee3bde4486f57aa3d5673734105c"
+    },
+    {
+      "classifier_uid": "api_classification/category_travel",
+      "path": "validation_subsets/api_classification/category_travel.json",
+      "sha256": "7dc67bb1cf41ade9d7634dcbd9999f35566f76bca3ec618b02e71d67c232936d"
+    },
+    {
+      "classifier_uid": "api_classification/category_url_shortener",
+      "path": "validation_subsets/api_classification/category_url_shortener.json",
+      "sha256": "d9d76fc189bd2da1b64c94a3a97d0ff73466afc7ed03959db47077647fa46fb8"
+    },
+    {
+      "classifier_uid": "api_classification/category_video",
+      "path": "validation_subsets/api_classification/category_video.json",
+      "sha256": "5a876ef8ab66cfaeb2b7b591e9224a9e6857ff6c73a4766473840f5198809903"
+    },
+    {
+      "classifier_uid": "api_classification/category_voice",
+      "path": "validation_subsets/api_classification/category_voice.json",
+      "sha256": "82ecb3acc8f12040a9c5f39b3dbdcf6ad09c02867cb325484421f988b73bc619"
+    },
+    {
+      "classifier_uid": "api_classification/category_weather",
+      "path": "validation_subsets/api_classification/category_weather.json",
+      "sha256": "47b6d3cf78f3c089c875e6b6cda18cec8dd057219305124c8ef63c9079e528ed"
+    },
+    {
+      "classifier_uid": "api_classification/category_web_site_management",
+      "path": "validation_subsets/api_classification/category_web_site_management.json",
+      "sha256": "cf5d1657565c0fb567192c4821f9814bc7cad0d8cb237d2aa0a4e6b0f4fd8a41"
+    },
+    {
+      "classifier_uid": "api_classification/category_wi_fi",
+      "path": "validation_subsets/api_classification/category_wi_fi.json",
+      "sha256": "f371c486a3faa2a78b4f238529b6e0571234b748b9dcb184192a3fe45aa37e78"
+    },
+    {
+      "classifier_uid": "api_classification/category_widgets",
+      "path": "validation_subsets/api_classification/category_widgets.json",
+      "sha256": "f27715ea66c0cf7cafca58bc09d12d97b8b4fd39e9d1b37ec57022892d711091"
+    },
+    {
+      "classifier_uid": "api_classification/category_wiki",
+      "path": "validation_subsets/api_classification/category_wiki.json",
+      "sha256": "4ee1e67bb3b4a3387836665a27e45b6b91237359796d740e696d86d17c40b797"
+    }
+  ]
+}

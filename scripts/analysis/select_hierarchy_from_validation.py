@@ -23,21 +23,24 @@ def description_from_entry(entry: Any) -> str:
     raise ValueError("Unsupported validation record format")
 
 
-def score_candidate(task: dict[str, Any], results_dir: Path, split_dir: Path, count: int) -> dict[str, Any]:
+def score_candidate(task: dict[str, Any], results_dir: Path, split_dir: Path, count: int,
+                    *, split: str = "validation") -> dict[str, Any]:
+    if split not in {"validation", "test"}:
+        raise ValueError(f"Unsupported scoring split: {split}")
     name = task["name"]
     data_path = Path(task["evaluation_data_path"]).resolve()
-    validation_root = (split_dir / "validation").resolve()
+    validation_root = (split_dir / split).resolve()
     try:
         relative_path = data_path.relative_to(validation_root)
     except ValueError as exc:
         raise ValueError(f"{name}: evaluation data must be inside {validation_root}") from exc
     source_path = evaluation_split.SOURCE_ROOT / relative_path
-    verified_path = evaluation_split.resolve_split_path(source_path, "validation", split_dir)
+    verified_path = evaluation_split.resolve_split_path(source_path, split, split_dir)
     if verified_path != data_path:
-        raise ValueError(f"{name}: unexpected validation data path: {data_path}")
+        raise ValueError(f"{name}: unexpected {split} data path: {data_path}")
     data = json.loads(data_path.read_text(encoding="utf-8"))
     if len(data) != count:
-        raise ValueError(f"{name}: validation data count {len(data)} does not match manifest count {count}")
+        raise ValueError(f"{name}: {split} data count {len(data)} does not match manifest count {count}")
 
     csv_path = Path(task["out_csv_path"]).resolve()
     if not csv_path.is_relative_to(results_dir):
@@ -48,7 +51,7 @@ def score_candidate(task: dict[str, Any], results_dir: Path, split_dir: Path, co
             raise ValueError(f"{name}: CSV requires idx, text, and f1 columns: {csv_path}")
         rows = list(reader)
     if len(rows) != count:
-        raise ValueError(f"{name}: CSV count {len(rows)} does not match validation count {count}")
+        raise ValueError(f"{name}: CSV count {len(rows)} does not match {split} count {count}")
 
     scores = []
     for idx, (row, entry) in enumerate(zip(rows, data.values())):
@@ -58,7 +61,7 @@ def score_candidate(task: dict[str, Any], results_dir: Path, split_dir: Path, co
         except (TypeError, ValueError) as exc:
             raise ValueError(f"{name}: invalid idx or f1 at row {idx}") from exc
         if actual_idx != idx or row["text"] != description_from_entry(entry):
-            raise ValueError(f"{name}: CSV row {idx} does not match validation record order/text")
+            raise ValueError(f"{name}: CSV row {idx} does not match {split} record order/text")
         if not math.isfinite(f1) or not 0 <= f1 <= 1:
             raise ValueError(f"{name}: f1 must be finite and within [0, 1] at row {idx}")
         scores.append(f1)

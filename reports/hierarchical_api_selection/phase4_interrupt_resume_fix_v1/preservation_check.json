@@ -1,0 +1,37 @@
+{
+  "changed_existing_paths": [
+    "scripts/hierarchical_api_selection/run_all_training.py"
+  ],
+  "missing_existing_paths": [],
+  "new_paths_outside_evidence": [
+    "scripts/hierarchical_api_selection/tests/test_run_all_training_interrupts.py"
+  ],
+  "existing_test_hashes": {
+    "scripts/hierarchical_api_selection/tests/test_run_all_training.py": {
+      "sha256": "804dbaa81fea0abce60c2a22ce531a19a0244ccab48ecd2fb8a01b4a53cc262c",
+      "unchanged": true
+    },
+    "scripts/hierarchical_api_selection/api_negative_sampling/tests/test_phase3.py": {
+      "sha256": "cd908e539f82601676cd74d4d5c7624592a7df027c18394d045d84baa046f35d",
+      "unchanged": true
+    }
+  },
+  "enumeration": {
+    "total": 805,
+    "unique": 805,
+    "by_task": {
+      "api_classification": 152,
+      "category_classification": 653
+    },
+    "by_task_method": {
+      "api_classification/fixed_config": 55,
+      "api_classification/holdout": 47,
+      "api_classification/kfold": 50,
+      "category_classification/holdout": 651,
+      "category_classification/kfold": 2
+    }
+  },
+  "production_output_exists": false,
+  "git_tracked_diff": "",
+  "git_staged_diff": ""
+}

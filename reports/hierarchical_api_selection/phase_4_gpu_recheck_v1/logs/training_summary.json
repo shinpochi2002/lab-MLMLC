@@ -1,0 +1,144 @@
+{
+  "results": [
+    {
+      "tag": "api_cv_multi",
+      "case": "api_cv_multi",
+      "uid": "api_classification/category_internet_things",
+      "method": "kfold",
+      "status": "FAIL",
+      "source_train_count": 14,
+      "source_validation_count": 1316,
+      "test_train_count": 14,
+      "test_validation_count": 8,
+      "outputs": 5,
+      "final_refit": false
+    },
+    {
+      "tag": "api_holdout_multi",
+      "case": "api_holdout_multi",
+      "uid": "api_classification/category_mapping",
+      "method": "holdout",
+      "status": "FAIL",
+      "source_train_count": 2772,
+      "source_validation_count": 791,
+      "test_train_count": 16,
+      "test_validation_count": 8,
+      "outputs": 52,
+      "final_refit": false
+    },
+    {
+      "tag": "api_single_output",
+      "case": "api_single_output",
+      "uid": "api_classification/category_content",
+      "method": "holdout",
+      "status": "FAIL",
+      "source_train_count": 90,
+      "source_validation_count": 788,
+      "test_train_count": 16,
+      "test_validation_count": 8,
+      "outputs": 1,
+      "final_refit": false
+    },
+    {
+      "tag": "api_one_positive",
+      "case": "api_one_positive",
+      "uid": "api_classification/category_booking",
+      "method": "fixed_config",
+      "status": "FAIL",
+      "source_train_count": 2,
+      "source_validation_count": 792,
+      "test_train_count": 2,
+      "test_validation_count": 0,
+      "outputs": 1,
+      "final_refit": false
+    },
+    {
+      "tag": "category_holdout",
+      "case": "category_holdout",
+      "uid": "category_classification/layer2_4_43/layer_01_parent_root",
+      "method": "holdout",
+      "status": "FAIL",
+      "source_train_count": 17526,
+      "source_validation_count": 4381,
+      "test_train_count": 16,
+      "test_validation_count": 8,
+      "outputs": 4,
+      "final_refit": false
+    },
+    {
+      "tag": "category_cv",
+      "case": "category_cv",
+      "uid": "category_classification/layer3_12_6_2/layer_03_parent_5_3",
+      "method": "kfold",
+      "status": "FAIL",
+      "source_train_count": 9,
+      "source_validation_count": 3,
+      "test_train_count": 9,
+      "test_validation_count": 3,
+      "outputs": 2,
+      "final_refit": false
+    }
+  ],
+  "attempts": [
+    {
+      "tag": "api_cv_multi",
+      "attempt": 1,
+      "batch_size": 8,
+      "epochs_cap": 2,
+      "train_count": 14,
+      "validation_count": 8,
+      "status": "FAIL"
+    },
+    {
+      "tag": "api_holdout_multi",
+      "attempt": 1,
+      "batch_size": 8,
+      "epochs_cap": 2,
+      "train_count": 16,
+      "validation_count": 8,
+      "status": "FAIL"
+    },
+    {
+      "tag": "api_single_output",
+      "attempt": 1,
+      "batch_size": 8,
+      "epochs_cap": 2,
+      "train_count": 16,
+      "validation_count": 8,
+      "status": "FAIL"
+    },
+    {
+      "tag": "api_one_positive",
+      "attempt": 1,
+      "batch_size": 8,
+      "epochs_cap": 2,
+      "train_count": 2,
+      "validation_count": 0,
+      "status": "FAIL"
+    },
+    {
+      "tag": "category_holdout",
+      "attempt": 1,
+      "batch_size": 8,
+      "epochs_cap": 2,
+      "train_count": 16,
+      "validation_count": 8,
+      "status": "FAIL"
+    },
+    {
+      "tag": "category_cv",
+      "attempt": 1,
+      "batch_size": 8,
+      "epochs_cap": 2,
+      "train_count": 9,
+      "validation_count": 3,
+      "status": "FAIL"
+    }
+  ],
+  "bounded_selections": {},
+  "planned_calls": 9,
+  "actual_calls": 6,
+  "production_training_started": false,
+  "fixed_evaluation_used": false,
+  "all_primary_passed": false
+}

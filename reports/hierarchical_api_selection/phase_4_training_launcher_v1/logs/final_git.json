@@ -1,0 +1,43 @@
+{
+  "head": {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout": "5002c91ba16d19d725c0b684fdc38a4cc37f513d\n",
+    "stderr": ""
+  },
+  "status": {
+    "command": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "returncode": 0,
+    "stdout": "?? reports/hierarchical_api_selection/phase_4_gpu_recheck_v1/\n?? reports/hierarchical_api_selection/phase_4_training_launcher_v1/\n?? scripts/hierarchical_api_selection/RUN_ALL_TRAINING.md\n?? scripts/hierarchical_api_selection/run_all_training.py\n?? scripts/hierarchical_api_selection/tests/test_run_all_training.py\n",
+    "stderr": ""
+  },
+  "diff": {
+    "command": [
+      "git",
+      "diff",
+      "--stat"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "cached": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--stat"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

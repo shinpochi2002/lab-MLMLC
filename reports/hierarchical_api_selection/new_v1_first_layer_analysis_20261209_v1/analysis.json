@@ -1,0 +1,553 @@
+{
+  "scope": "saved predictions only; no training/inference; retrospective descriptive analysis",
+  "old_teacher_candidate": {
+    "path": "data/processed/studydata/layer3/layer3_12_4_3/softfill_mashup_data_new_api_category_inclu_nomash_study_data_3layer_12-4-3_12_study_data.json",
+    "historical_checkpoint_usage_confirmed": false,
+    "rows": 13308,
+    "eval_body_overlaps": 208,
+    "eval_body_overlap_old_first80pct": 208
+  },
+  "patterns": {
+    "layer3_12_4_3": {
+      "n": 336,
+      "cohorts": {
+        "overlap": {
+          "n": 208,
+          "api_f1_old": 0.4988800908933398,
+          "api_f1_new": 0.38028050907642125,
+          "delta_bootstrap95": [
+            -0.16391734004455857,
+            -0.07168222562458508
+          ],
+          "root_f1_old": 0.8484010780885781,
+          "root_f1_new": 0.6263736263736264,
+          "mean_true_api_count": 2.0576923076923075,
+          "mean_text_words": 29.46153846153846,
+          "top_true_apis": [
+            [
+              "google-maps",
+              93
+            ],
+            [
+              "twitter",
+              26
+            ],
+            [
+              "youtube",
+              23
+            ],
+            [
+              "flickr",
+              20
+            ],
+            [
+              "facebook",
+              15
+            ],
+            [
+              "amazon-product-advertising",
+              11
+            ],
+            [
+              "twilio",
+              9
+            ],
+            [
+              "lastfm",
+              7
+            ]
+          ]
+        },
+        "nonoverlap": {
+          "n": 128,
+          "api_f1_old": 0.26957882400949473,
+          "api_f1_new": 0.3374441370946305,
+          "delta_bootstrap95": [
+            0.008914621488974386,
+            0.124726684237917
+          ],
+          "root_f1_old": 0.5696986607142857,
+          "root_f1_new": 0.5432353670634921,
+          "mean_true_api_count": 2.2578125,
+          "mean_text_words": 27.921875,
+          "top_true_apis": [
+            [
+              "google-maps",
+              49
+            ],
+            [
+              "twitter",
+              19
+            ],
+            [
+              "youtube",
+              17
+            ],
+            [
+              "flickr",
+              15
+            ],
+            [
+              "facebook",
+              12
+            ],
+            [
+              "amazon-product-advertising",
+              9
+            ],
+            [
+              "twilio",
+              8
+            ],
+            [
+              "google-app-engine",
+              8
+            ]
+          ]
+        }
+      },
+      "lost_api_hits": {
+        "lost": 215,
+        "gained": 45,
+        "root_closed": 131,
+        "later_category_closed": 27,
+        "api_rejected": 57,
+        "root_closed_probability_bins": {
+          "lt_0.1": 86,
+          "0.1_to_0.3": 29,
+          "0.3_to_0.49": 15,
+          "0.49_to_0.5": 1
+        },
+        "root_closed_probability_median": 0.055544495582580566
+      },
+      "root_f1_old": 0.7422287286126572,
+      "root_f1_new": 0.5947019085411942,
+      "matched_api_set_strata": {
+        "strata": 15,
+        "minimum_count_weight": 41,
+        "cohort_new_minus_old": {
+          "overlap": -0.15319741944804058,
+          "nonoverlap": 0.023574765343058027
+        }
+      }
+    },
+    "layer2_12_13": {
+      "n": 336,
+      "cohorts": {
+        "overlap": {
+          "n": 208,
+          "api_f1_old": 0.4527481022646864,
+          "api_f1_new": 0.3640568299511277,
+          "delta_bootstrap95": [
+            -0.13568710903686942,
+            -0.04450598167114938
+          ],
+          "root_f1_old": 0.8372061965811965,
+          "root_f1_new": 0.6106570512820513,
+          "mean_true_api_count": 2.0576923076923075,
+          "mean_text_words": 29.46153846153846,
+          "top_true_apis": [
+            [
+              "google-maps",
+              93
+            ],
+            [
+              "twitter",
+              26
+            ],
+            [
+              "youtube",
+              23
+            ],
+            [
+              "flickr",
+              20
+            ],
+            [
+              "facebook",
+              15
+            ],
+            [
+              "amazon-product-advertising",
+              11
+            ],
+            [
+              "twilio",
+              9
+            ],
+            [
+              "lastfm",
+              7
+            ]
+          ]
+        },
+        "nonoverlap": {
+          "n": 128,
+          "api_f1_old": 0.27067645351502684,
+          "api_f1_new": 0.29994728065246157,
+          "delta_bootstrap95": [
+            -0.029117119305180687,
+            0.08671800360969349
+          ],
+          "root_f1_old": 0.5753551136363636,
+          "root_f1_new": 0.5699280753968254,
+          "mean_true_api_count": 2.2578125,
+          "mean_text_words": 27.921875,
+          "top_true_apis": [
+            [
+              "google-maps",
+              49
+            ],
+            [
+              "twitter",
+              19
+            ],
+            [
+              "youtube",
+              17
+            ],
+            [
+              "flickr",
+              15
+            ],
+            [
+              "facebook",
+              12
+            ],
+            [
+              "amazon-product-advertising",
+              9
+            ],
+            [
+              "twilio",
+              8
+            ],
+            [
+              "google-app-engine",
+              8
+            ]
+          ]
+        }
+      },
+      "lost_api_hits": {
+        "lost": 216,
+        "gained": 28,
+        "root_closed": 111,
+        "later_category_closed": 30,
+        "api_rejected": 75,
+        "root_closed_probability_bins": {
+          "lt_0.1": 61,
+          "0.1_to_0.3": 31,
+          "0.3_to_0.49": 19,
+          "0.49_to_0.5": 0
+        },
+        "root_closed_probability_median": 0.09259891510009766
+      },
+      "root_f1_old": 0.7374534030784031,
+      "root_f1_new": 0.5951412509448224,
+      "matched_api_set_strata": {
+        "strata": 15,
+        "minimum_count_weight": 41,
+        "cohort_new_minus_old": {
+          "overlap": -0.07958734421827611,
+          "nonoverlap": 0.0007917435405788588
+        }
+      }
+    },
+    "layer2_8_19": {
+      "n": 336,
+      "cohorts": {
+        "overlap": {
+          "n": 208,
+          "api_f1_old": 0.37590170623446595,
+          "api_f1_new": 0.41868644846295777,
+          "delta_bootstrap95": [
+            -0.0031241274117708656,
+            0.08950460260396766
+          ],
+          "root_f1_old": 0.659210927960928,
+          "root_f1_new": 0.6787278693528693,
+          "mean_true_api_count": 2.0576923076923075,
+          "mean_text_words": 29.46153846153846,
+          "top_true_apis": [
+            [
+              "google-maps",
+              93
+            ],
+            [
+              "twitter",
+              26
+            ],
+            [
+              "youtube",
+              23
+            ],
+            [
+              "flickr",
+              20
+            ],
+            [
+              "facebook",
+              15
+            ],
+            [
+              "amazon-product-advertising",
+              11
+            ],
+            [
+              "twilio",
+              9
+            ],
+            [
+              "lastfm",
+              7
+            ]
+          ]
+        },
+        "nonoverlap": {
+          "n": 128,
+          "api_f1_old": 0.2796659478711884,
+          "api_f1_new": 0.3490198090013057,
+          "delta_bootstrap95": [
+            0.010625220545871708,
+            0.12966456207457847
+          ],
+          "root_f1_old": 0.6274367559523809,
+          "root_f1_new": 0.620219494047619,
+          "mean_true_api_count": 2.2578125,
+          "mean_text_words": 27.921875,
+          "top_true_apis": [
+            [
+              "google-maps",
+              49
+            ],
+            [
+              "twitter",
+              19
+            ],
+            [
+              "youtube",
+              17
+            ],
+            [
+              "flickr",
+              15
+            ],
+            [
+              "facebook",
+              12
+            ],
+            [
+              "amazon-product-advertising",
+              9
+            ],
+            [
+              "twilio",
+              8
+            ],
+            [
+              "google-app-engine",
+              8
+            ]
+          ]
+        }
+      },
+      "lost_api_hits": {
+        "lost": 100,
+        "gained": 70,
+        "root_closed": 15,
+        "later_category_closed": 4,
+        "api_rejected": 81,
+        "root_closed_probability_bins": {
+          "lt_0.1": 8,
+          "0.1_to_0.3": 2,
+          "0.3_to_0.49": 5,
+          "0.49_to_0.5": 0
+        },
+        "root_closed_probability_median": 0.06463313102722168
+      },
+      "root_f1_old": 0.6471064814814814,
+      "root_f1_new": 0.6564389644746788,
+      "matched_api_set_strata": {
+        "strata": 15,
+        "minimum_count_weight": 41,
+        "cohort_new_minus_old": {
+          "overlap": 0.07536377136913519,
+          "nonoverlap": -0.025353628663868033
+        }
+      }
+    }
+  },
+  "same_root_groups": [
+    {
+      "patterns": [
+        "layer2_12_13",
+        "layer3_12_2_6",
+        "layer3_12_4_3",
+        "layer3_12_6_2",
+        "layer4_12_2_2_3"
+      ],
+      "exact_signature": "c5f737dafd1433b3a36e32a2677538ff168e1d82b903ce3667c2e6e9953124e1",
+      "teacher_target_and_ordered_split_settings_identical": true,
+      "new_root_f1": {
+        "layer2_12_13": 0.5951412509448224,
+        "layer3_12_2_6": 0.6228717876039305,
+        "layer3_12_4_3": 0.5947019085411942,
+        "layer3_12_6_2": 0.6004960317460317,
+        "layer4_12_2_2_3": 0.5824192176870748
+      },
+      "max_min_root_f1": 0.04045256991685564,
+      "prediction_set_disagreement_rows": {
+        "layer2_12_13__layer3_12_2_6": 183,
+        "layer2_12_13__layer3_12_4_3": 201,
+        "layer2_12_13__layer3_12_6_2": 194,
+        "layer2_12_13__layer4_12_2_2_3": 197,
+        "layer3_12_2_6__layer3_12_4_3": 197,
+        "layer3_12_2_6__layer3_12_6_2": 186,
+        "layer3_12_2_6__layer4_12_2_2_3": 187,
+        "layer3_12_4_3__layer3_12_6_2": 197,
+        "layer3_12_4_3__layer4_12_2_2_3": 178,
+        "layer3_12_6_2__layer4_12_2_2_3": 184
+      }
+    },
+    {
+      "patterns": [
+        "layer2_4_43",
+        "layer3_4_4_8"
+      ],
+      "exact_signature": "d67fdb4499536818b5da52503c71523f8ab850375b83da399c7500ec66cfe9ec",
+      "teacher_target_and_ordered_split_settings_identical": true,
+      "new_root_f1": {
+        "layer2_4_43": 0.7331065759637189,
+        "layer3_4_4_8": 0.7366071428571428
+      },
+      "max_min_root_f1": 0.0035005668934239287,
+      "prediction_set_disagreement_rows": {
+        "layer2_4_43__layer3_4_4_8": 142
+      }
+    },
+    {
+      "patterns": [
+        "layer2_8_19",
+        "layer3_8_4_4",
+        "layer4_8_3_2_3"
+      ],
+      "exact_signature": "3879c2b48cae898704a3682d8dba8ac62368cc0a13b6d4c8b6babdb243314537",
+      "teacher_target_and_ordered_split_settings_identical": true,
+      "new_root_f1": {
+        "layer2_8_19": 0.6564389644746788,
+        "layer3_8_4_4": 0.6369142101284958,
+        "layer4_8_3_2_3": 0.6430059523809524
+      },
+      "max_min_root_f1": 0.01952475434618295,
+      "prediction_set_disagreement_rows": {
+        "layer2_8_19__layer3_8_4_4": 168,
+        "layer2_8_19__layer4_8_3_2_3": 162,
+        "layer3_8_4_4__layer4_8_3_2_3": 167
+      }
+    }
+  ],
+  "teacher_composition": {
+    "old_rows": 13308,
+    "new_rows": 21907,
+    "old_rows_with_shared_body": 13099,
+    "old_rows_without_shared_body": 209,
+    "shared_sources": {
+      "mashup": 2330,
+      "api": 10769
+    },
+    "old_first80_shared_sources": {
+      "mashup": 2330,
+      "api": 8107
+    },
+    "old_last20_shared_sources": {
+      "api": 2662
+    },
+    "new_root_train_sources": {
+      "api": 14351,
+      "mashup": 3173
+    },
+    "new_root_validation_sources": {
+      "api": 3610,
+      "mashup": 773
+    }
+  },
+  "root_training_history": {
+    "layer2_12_13": {
+      "min_loss_epoch": 2,
+      "min_val_loss": 0.6601252555847168,
+      "saved_epoch": 5,
+      "saved_val_loss": 1.0946804285049438,
+      "best_weights_restored": false
+    },
+    "layer3_12_2_6": {
+      "min_loss_epoch": 2,
+      "min_val_loss": 0.6370559930801392,
+      "saved_epoch": 5,
+      "saved_val_loss": 1.071561574935913,
+      "best_weights_restored": false
+    },
+    "layer3_12_4_3": {
+      "min_loss_epoch": 2,
+      "min_val_loss": 0.6365004181861877,
+      "saved_epoch": 5,
+      "saved_val_loss": 1.0548465251922607,
+      "best_weights_restored": false
+    },
+    "layer3_12_6_2": {
+      "min_loss_epoch": 2,
+      "min_val_loss": 0.622599184513092,
+      "saved_epoch": 5,
+      "saved_val_loss": 1.0408097505569458,
+      "best_weights_restored": false
+    },
+    "layer4_12_2_2_3": {
+      "min_loss_epoch": 2,
+      "min_val_loss": 0.6357795000076294,
+      "saved_epoch": 5,
+      "saved_val_loss": 1.107069969177246,
+      "best_weights_restored": false
+    },
+    "layer2_8_19": {
+      "min_loss_epoch": 2,
+      "min_val_loss": 0.6453619599342346,
+      "saved_epoch": 5,
+      "saved_val_loss": 1.1443580389022827,
+      "best_weights_restored": false
+    }
+  },
+  "interpretation_limits": [
+    "Teacher-overlap cohorts are defined by the single layer3_12_4_3 candidate file; use by the historical checkpoint is unproven.",
+    "3000 paired normalized-body group-bootstrap repetitions, seed 42; retrospective descriptive intervals, no causal identification or hierarchy selection.",
+    "Identical root signatures compare mapped target labels, ordered teacher/train/validation IDs, learning rates and split metadata. Actual RNG states were not recorded.",
+    "Root and final API F1 use per-sample arithmetic means; lost API hits count sample-label occurrences, not distinct services or labels.",
+    "Minimum validation loss does not establish the F1-optimal epoch; earlier new-v1 weights were not saved."
+  ],
+  "same12_root_old_cohort_comparison": {
+    "layer2_12_13": {
+      "old_root_F1": 0.7374534030784031,
+      "old_root_overlap_F1": 0.8372061965811965,
+      "old_root_nonoverlap_F1": 0.5753551136363636
+    },
+    "layer3_12_2_6": {
+      "old_root_F1": 0.6455498866213152,
+      "old_root_overlap_F1": 0.6602220695970696,
+      "old_root_nonoverlap_F1": 0.6217075892857142
+    },
+    "layer3_12_4_3": {
+      "old_root_F1": 0.7422287286126572,
+      "old_root_overlap_F1": 0.8484010780885781,
+      "old_root_nonoverlap_F1": 0.5696986607142857
+    },
+    "layer3_12_6_2": {
+      "old_root_F1": 0.6242679773929773,
+      "old_root_overlap_F1": 0.6474782162282162,
+      "old_root_nonoverlap_F1": 0.5865513392857142
+    },
+    "layer4_12_2_2_3": {
+      "old_root_F1": 0.6131968065003779,
+      "old_root_overlap_F1": 0.6517132173382173,
+      "old_root_nonoverlap_F1": 0.5506076388888889
+    }
+  }
+}

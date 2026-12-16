@@ -1,0 +1,30 @@
+{
+  "uid": "api_classification/category_booking",
+  "diagnostic_only": true,
+  "used_for_selection": false,
+  "source_validation_count": 792,
+  "test_validation_count": 8,
+  "positive_samples": 0,
+  "negative_samples": 8,
+  "metrics": {
+    "validation_loss": 0.604965090751648,
+    "precision": 0.0,
+    "recall": 0.0,
+    "micro_f1": 0.0,
+    "tp": 0,
+    "fp": 2,
+    "fn": 0,
+    "services": 8
+  },
+  "elapsed_seconds": 0.5674868479836732,
+  "train_only_weights": [
+    {
+      "label": "bookingcom-content",
+      "positive": 1,
+      "negative": 1,
+      "pos_weight": 1.0,
+      "correction": null
+    }
+  ],
+  "passed": true
+}

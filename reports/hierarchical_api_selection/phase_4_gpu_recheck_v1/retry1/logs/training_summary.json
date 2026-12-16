@@ -1,0 +1,2049 @@
+{
+  "results": [
+    {
+      "tag": "api_cv_multi",
+      "case": "api_cv_multi",
+      "uid": "api_classification/category_internet_things",
+      "ratio": 1,
+      "method": "kfold",
+      "source_train_count": 14,
+      "source_validation_count": 1316,
+      "test_train_count": 14,
+      "test_validation_count": 8,
+      "saved_validation_subset_count": 8,
+      "outputs": 5,
+      "batch_size": 8,
+      "max_length": 512,
+      "precision": "FP32",
+      "learning_rate": 2e-05,
+      "epochs": 2,
+      "train_one_seconds": 7.551206015050411,
+      "peak_allocated_bytes": 4133815808,
+      "peak_reserved_bytes": 4318035968,
+      "checkpoint_bytes": 438025709,
+      "checkpoint_path": "results/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_cv_multi/best_model.pth",
+      "checkpoint_sha256": "f1577cab2ba5f033b86f3c4eebbe445114289637dff5c2a932767f4b836b61cb",
+      "checkpoint_logits_equal": true,
+      "legacy_logits_equal": true,
+      "fixed_output_order_saved": true,
+      "status": "PASS",
+      "observations": {
+        "epochs": [
+          {
+            "epoch": 1,
+            "lr": 2e-05,
+            "train_loss": 1.231594783919198,
+            "val_loss": 0.9967586398124695,
+            "measured_epoch_seconds": 2.2815332310274243
+          },
+          {
+            "epoch": 2,
+            "lr": 2e-05,
+            "train_loss": 1.1636138473238264,
+            "val_loss": 1.0163071155548096,
+            "measured_epoch_seconds": 1.1126549469772726
+          }
+        ],
+        "epoch_start": null,
+        "forward_calls": 6,
+        "logit_shapes": [
+          [
+            8,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            8,
+            5
+          ]
+        ],
+        "gradients": {
+          "classifier": {
+            "finite": true,
+            "nonzero": true
+          },
+          "encoder": {
+            "finite": true,
+            "nonzero": true
+          }
+        },
+        "optimizer_steps": 4,
+        "model_device": "cuda:0",
+        "input_device": "cuda:0",
+        "optimizer_learning_rates": [
+          2e-05
+        ],
+        "updated": {
+          "classifier": true,
+          "encoder": true
+        }
+      },
+      "training": {
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.231594783919198,
+            "validation_loss": 0.9967586398124695,
+            "precision": 0.0,
+            "recall": 0.0,
+            "micro_f1": 0.0,
+            "tp": 0,
+            "fp": 16,
+            "fn": 1,
+            "services": 8
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.1636138473238264,
+            "validation_loss": 1.0163071155548096,
+            "precision": 0.0,
+            "recall": 0.0,
+            "micro_f1": 0.0,
+            "tp": 0,
+            "fp": 19,
+            "fn": 1,
+            "services": 8
+          }
+        ],
+        "best_epoch": 1,
+        "best_metrics": {
+          "validation_loss": 0.9967586398124695,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0
+        },
+        "best_weight_sha256": "7479ff6bd9f5793dec9cc5664e0dfde62a0a4f46a4b51853568f606805215ca3",
+        "best_weights_restored": true,
+        "initial_model_sha256": "da46b06f5b0ea57158c50d558d896a2741fe6cc11c2e1cc014b39270f1e961ce",
+        "train_label_weights": [
+          {
+            "label": "amazon-alexa-proactive-events",
+            "positive": 1,
+            "negative": 13,
+            "pos_weight": 13.0,
+            "correction": null
+          },
+          {
+            "label": "amazon-alexa-smart-home-skills",
+            "positive": 1,
+            "negative": 13,
+            "pos_weight": 13.0,
+            "correction": null
+          },
+          {
+            "label": "beebotte",
+            "positive": 1,
+            "negative": 13,
+            "pos_weight": 13.0,
+            "correction": null
+          },
+          {
+            "label": "caret",
+            "positive": 2,
+            "negative": 12,
+            "pos_weight": 6.0,
+            "correction": null
+          },
+          {
+            "label": "cubesensors",
+            "positive": 2,
+            "negative": 12,
+            "pos_weight": 6.0,
+            "correction": null
+          }
+        ],
+        "train_services": 14,
+        "validation_services": 8
+      },
+      "diagnostic_validation": null,
+      "final_refit": false,
+      "final_initialization_fresh": false,
+      "inference_logits": [
+        [
+          0.2494482696056366,
+          -0.20315128564834595,
+          -0.7808965444564819,
+          0.12120416760444641,
+          0.17647963762283325
+        ]
+      ],
+      "train_positive_samples": 7,
+      "train_negative_samples": 7
+    },
+    {
+      "tag": "api_holdout_multi",
+      "case": "api_holdout_multi",
+      "uid": "api_classification/category_mapping",
+      "ratio": 1,
+      "method": "holdout",
+      "source_train_count": 2772,
+      "source_validation_count": 791,
+      "test_train_count": 16,
+      "test_validation_count": 8,
+      "saved_validation_subset_count": 8,
+      "outputs": 52,
+      "batch_size": 8,
+      "max_length": 512,
+      "precision": "FP32",
+      "learning_rate": 2e-05,
+      "epochs": 2,
+      "train_one_seconds": 6.3523838149849325,
+      "peak_allocated_bytes": 4136492032,
+      "peak_reserved_bytes": 4311744512,
+      "checkpoint_bytes": 438170285,
+      "checkpoint_path": "results/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_holdout_multi/best_model.pth",
+      "checkpoint_sha256": "a0b9fd35d6ab15924e7ae2f3686593235e0594ca9c0facb368b4a55a7b62a1e7",
+      "checkpoint_logits_equal": true,
+      "legacy_logits_equal": true,
+      "fixed_output_order_saved": true,
+      "status": "PASS",
+      "observations": {
+        "epochs": [
+          {
+            "epoch": 1,
+            "lr": 2e-05,
+            "train_loss": 0.8858091235160828,
+            "val_loss": 0.7296066284179688,
+            "measured_epoch_seconds": 1.5697760349139571
+          },
+          {
+            "epoch": 2,
+            "lr": 2e-05,
+            "train_loss": 0.8735559582710266,
+            "val_loss": 0.7261795997619629,
+            "measured_epoch_seconds": 1.5276916860602796
+          }
+        ],
+        "epoch_start": null,
+        "forward_calls": 6,
+        "logit_shapes": [
+          [
+            8,
+            52
+          ],
+          [
+            8,
+            52
+          ],
+          [
+            8,
+            52
+          ],
+          [
+            8,
+            52
+          ],
+          [
+            8,
+            52
+          ],
+          [
+            8,
+            52
+          ]
+        ],
+        "gradients": {
+          "classifier": {
+            "finite": true,
+            "nonzero": true
+          },
+          "encoder": {
+            "finite": true,
+            "nonzero": true
+          }
+        },
+        "optimizer_steps": 4,
+        "model_device": "cuda:0",
+        "input_device": "cuda:0",
+        "optimizer_learning_rates": [
+          2e-05
+        ],
+        "updated": {
+          "classifier": true,
+          "encoder": true
+        }
+      },
+      "training": {
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.8858091235160828,
+            "validation_loss": 0.7296066284179688,
+            "precision": 0.004366812227074236,
+            "recall": 0.5,
+            "micro_f1": 0.008658008658008658,
+            "tp": 1,
+            "fp": 228,
+            "fn": 1,
+            "services": 8
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8735559582710266,
+            "validation_loss": 0.7261795997619629,
+            "precision": 0.0,
+            "recall": 0.0,
+            "micro_f1": 0.0,
+            "tp": 0,
+            "fp": 211,
+            "fn": 2,
+            "services": 8
+          }
+        ],
+        "best_epoch": 2,
+        "best_metrics": {
+          "validation_loss": 0.7261795997619629,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0
+        },
+        "best_weight_sha256": "a0d12d8840c7542cb692ea0fc2bd82fbabe66f50a6c921d40ff4d314162f04b3",
+        "best_weights_restored": true,
+        "initial_model_sha256": "11bac5fe8fdf2040a3653ff51f36e2ac1223f117bec87064bd4f5109011a793f",
+        "train_label_weights": [
+          {
+            "label": "arcweb",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "bing-maps",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "bing-maps-geocode-dataflow",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "bing-maps-locations",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          },
+          {
+            "label": "bing-maps-routes",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "bing-maps-search",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "cartodb",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "decarta",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "eea-discomap",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          },
+          {
+            "label": "geoadmin",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "geocoderca",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "geoloqi",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "geonb",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "google-directions",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "google-distance-matrix",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "google-earth",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "google-geocoding",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          },
+          {
+            "label": "google-latitude",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "google-maps",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "google-maps-android",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          },
+          {
+            "label": "google-maps-elevation",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "google-maps-geolocation",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "google-maps-places",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "google-static-maps",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          },
+          {
+            "label": "ip2location",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "mapbox",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "maplarge",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          },
+          {
+            "label": "maponics",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "mapquest",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          },
+          {
+            "label": "mapquest-geocoding",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "mapquest-open-directions",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          },
+          {
+            "label": "metacarta",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "metalocator",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          },
+          {
+            "label": "microsoft-bing-maps",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          },
+          {
+            "label": "microsoft-mappoint",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "multimap",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "openlayers",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          },
+          {
+            "label": "openstreetmap",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          },
+          {
+            "label": "ordnance-survey-maps",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "peekacity",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "quova",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "scribble-maps",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "smart-ip-geo-ip",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          },
+          {
+            "label": "telize",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "tomtom-geocoding",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "usgs-elevation-query-service",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "yahoo-geoplanet",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          },
+          {
+            "label": "yahoo-internet-location-platform",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "yahoo-map-image",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "yahoo-placemaker",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          },
+          {
+            "label": "your-mapper",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          },
+          {
+            "label": "your-mapper-crimescore",
+            "positive": 0,
+            "negative": 16,
+            "pos_weight": 1.0,
+            "correction": "zero_positive_use_one"
+          }
+        ],
+        "train_services": 16,
+        "validation_services": 8
+      },
+      "diagnostic_validation": null,
+      "final_refit": false,
+      "final_initialization_fresh": false,
+      "inference_logits": [
+        [
+          0.3212146461009979,
+          -0.2503744661808014,
+          -0.864824652671814,
+          0.25970569252967834,
+          0.05037993565201759,
+          -0.6198091506958008,
+          -0.2784120738506317,
+          0.4374227821826935,
+          0.7525498270988464,
+          0.09949471801519394,
+          -0.7543805241584778,
+          0.26096296310424805,
+          0.1682613641023636,
+          -0.03011440671980381,
+          0.3323175609111786,
+          -1.043630599975586,
+          0.8808164596557617,
+          0.04175829887390137,
+          -0.5190672278404236,
+          0.5734964609146118,
+          -0.13969926536083221,
+          -0.5258951783180237,
+          -0.2666720449924469,
+          -0.19255119562149048,
+          0.16529981791973114,
+          0.10978816449642181,
+          0.5859916806221008,
+          -0.24302887916564941,
+          -0.31328508257865906,
+          -0.4225425124168396,
+          0.15993037819862366,
+          -0.1332218050956726,
+          -0.19152924418449402,
+          0.7179726362228394,
+          0.3864074647426605,
+          0.08003505319356918,
+          0.9892250895500183,
+          0.26937615871429443,
+          0.04845979064702988,
+          -0.04983256384730339,
+          -0.3575757145881653,
+          -0.08198622614145279,
+          1.0853654146194458,
+          0.1991264820098877,
+          0.5344288349151611,
+          -0.3207302391529083,
+          -0.5142512917518616,
+          -0.2071627378463745,
+          -0.33502036333084106,
+          -0.053996630012989044,
+          0.229032501578331,
+          0.436631441116333
+        ]
+      ],
+      "train_positive_samples": 15,
+      "train_negative_samples": 1
+    },
+    {
+      "tag": "api_single_output",
+      "case": "api_single_output",
+      "uid": "api_classification/category_content",
+      "ratio": 1,
+      "method": "holdout",
+      "source_train_count": 90,
+      "source_validation_count": 788,
+      "test_train_count": 16,
+      "test_validation_count": 8,
+      "saved_validation_subset_count": 8,
+      "outputs": 1,
+      "batch_size": 8,
+      "max_length": 512,
+      "precision": "FP32",
+      "learning_rate": 2e-05,
+      "epochs": 2,
+      "train_one_seconds": 6.6591833820566535,
+      "peak_allocated_bytes": 4135863808,
+      "peak_reserved_bytes": 4311744512,
+      "checkpoint_bytes": 438013421,
+      "checkpoint_path": "results/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_single_output/best_model.pth",
+      "checkpoint_sha256": "c2fdd2c8b1aa43b5da3ae1e58acf6b7131346f77810d06b1b1c61636db3da879",
+      "checkpoint_logits_equal": true,
+      "legacy_logits_equal": true,
+      "fixed_output_order_saved": true,
+      "status": "PASS",
+      "observations": {
+        "epochs": [
+          {
+            "epoch": 1,
+            "lr": 2e-05,
+            "train_loss": 0.8479599356651306,
+            "val_loss": 0.6937246322631836,
+            "measured_epoch_seconds": 1.6547040960285813
+          },
+          {
+            "epoch": 2,
+            "lr": 2e-05,
+            "train_loss": 0.6933275163173676,
+            "val_loss": 0.7095952033996582,
+            "measured_epoch_seconds": 1.2304673910839483
+          }
+        ],
+        "epoch_start": null,
+        "forward_calls": 6,
+        "logit_shapes": [
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            1
+          ]
+        ],
+        "gradients": {
+          "classifier": {
+            "finite": true,
+            "nonzero": true
+          },
+          "encoder": {
+            "finite": true,
+            "nonzero": true
+          }
+        },
+        "optimizer_steps": 4,
+        "model_device": "cuda:0",
+        "input_device": "cuda:0",
+        "optimizer_learning_rates": [
+          2e-05
+        ],
+        "updated": {
+          "classifier": true,
+          "encoder": true
+        }
+      },
+      "training": {
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.8479599356651306,
+            "validation_loss": 0.6937246322631836,
+            "precision": 0.0,
+            "recall": 0.0,
+            "micro_f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "services": 8
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.6933275163173676,
+            "validation_loss": 0.7095952033996582,
+            "precision": 0.0,
+            "recall": 0.0,
+            "micro_f1": 0.0,
+            "tp": 0,
+            "fp": 4,
+            "fn": 1,
+            "services": 8
+          }
+        ],
+        "best_epoch": 1,
+        "best_metrics": {
+          "validation_loss": 0.6937246322631836,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0
+        },
+        "best_weight_sha256": "a3aa19a1bb82b83784bb5c21da1b8b225b3b58d9b99f033608486a69282ed983",
+        "best_weights_restored": true,
+        "initial_model_sha256": "117b5b9e966fc4cdd22e261d80b7b632297508283978687adc13c54c3ef8f5e3",
+        "train_label_weights": [
+          {
+            "label": "box",
+            "positive": 7,
+            "negative": 9,
+            "pos_weight": 1.2857142857142858,
+            "correction": null
+          }
+        ],
+        "train_services": 16,
+        "validation_services": 8
+      },
+      "diagnostic_validation": null,
+      "final_refit": false,
+      "final_initialization_fresh": false,
+      "inference_logits": [
+        [
+          0.09037453681230545
+        ]
+      ],
+      "train_positive_samples": 7,
+      "train_negative_samples": 9
+    },
+    {
+      "tag": "api_one_positive",
+      "case": "api_one_positive",
+      "uid": "api_classification/category_booking",
+      "ratio": 1,
+      "method": "fixed_config",
+      "source_train_count": 2,
+      "source_validation_count": 792,
+      "test_train_count": 2,
+      "test_validation_count": 0,
+      "saved_validation_subset_count": 8,
+      "outputs": 1,
+      "batch_size": 8,
+      "max_length": 512,
+      "precision": "FP32",
+      "learning_rate": 2e-05,
+      "epochs": 2,
+      "train_one_seconds": 3.758867754950188,
+      "peak_allocated_bytes": 2288153600,
+      "peak_reserved_bytes": 2491416576,
+      "checkpoint_bytes": 438013421,
+      "checkpoint_path": "results/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_one_positive/model_weights.pth",
+      "checkpoint_sha256": "93e3390c18b9e6fbd23f31809dba1e279424f152a61e1908840d6ff32d03233f",
+      "checkpoint_logits_equal": true,
+      "legacy_logits_equal": true,
+      "fixed_output_order_saved": true,
+      "status": "PASS",
+      "observations": {
+        "epochs": [
+          {
+            "epoch": 1,
+            "lr": 2e-05,
+            "train_loss": 0.7579432725906372,
+            "val_loss": null,
+            "measured_epoch_seconds": 0.18609949701931328
+          },
+          {
+            "epoch": 2,
+            "lr": 2e-05,
+            "train_loss": 0.46190503239631653,
+            "val_loss": null,
+            "measured_epoch_seconds": 0.1648866090690717
+          }
+        ],
+        "epoch_start": null,
+        "forward_calls": 2,
+        "logit_shapes": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "gradients": {
+          "classifier": {
+            "finite": true,
+            "nonzero": true
+          },
+          "encoder": {
+            "finite": true,
+            "nonzero": true
+          }
+        },
+        "optimizer_steps": 2,
+        "model_device": "cuda:0",
+        "input_device": "cuda:0",
+        "optimizer_learning_rates": [
+          2e-05
+        ],
+        "updated": {
+          "classifier": true,
+          "encoder": true
+        }
+      },
+      "training": {
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.7579432725906372
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.46190503239631653
+          }
+        ],
+        "best_epoch": null,
+        "best_metrics": null,
+        "best_weight_sha256": null,
+        "best_weights_restored": false,
+        "initial_model_sha256": "117b5b9e966fc4cdd22e261d80b7b632297508283978687adc13c54c3ef8f5e3",
+        "train_label_weights": [
+          {
+            "label": "bookingcom-content",
+            "positive": 1,
+            "negative": 1,
+            "pos_weight": 1.0,
+            "correction": null
+          }
+        ],
+        "train_services": 2,
+        "validation_services": 0
+      },
+      "diagnostic_validation": {
+        "validation_ids": [
+          "mashup:10",
+          "mashup:1001",
+          "mashup:1007",
+          "mashup:1008",
+          "mashup:101",
+          "mashup:102",
+          "mashup:1020",
+          "mashup:1021"
+        ],
+        "positive_samples": 0,
+        "used_for_selection": false,
+        "evaluated": false
+      },
+      "final_refit": false,
+      "final_initialization_fresh": false,
+      "inference_logits": [
+        [
+          0.6327596306800842
+        ]
+      ],
+      "train_positive_samples": 1,
+      "train_negative_samples": 1
+    },
+    {
+      "tag": "category_holdout",
+      "case": "category_holdout",
+      "uid": "category_classification/layer2_4_43/layer_01_parent_root",
+      "ratio": 0,
+      "method": "holdout",
+      "source_train_count": 17526,
+      "source_validation_count": 4381,
+      "test_train_count": 16,
+      "test_validation_count": 8,
+      "saved_validation_subset_count": 8,
+      "outputs": 4,
+      "batch_size": 8,
+      "max_length": 512,
+      "precision": "FP32",
+      "learning_rate": 2e-05,
+      "epochs": 2,
+      "train_one_seconds": 6.463015830959193,
+      "peak_allocated_bytes": 4135900672,
+      "peak_reserved_bytes": 4311744512,
+      "checkpoint_bytes": 438022637,
+      "checkpoint_path": "results/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_holdout/best_model.pth",
+      "checkpoint_sha256": "59d84a4f69a419ef84980dcf0f4057166e1bd583ad5b13c351dea9e2b58b611b",
+      "checkpoint_logits_equal": true,
+      "legacy_logits_equal": true,
+      "fixed_output_order_saved": true,
+      "status": "PASS",
+      "observations": {
+        "epochs": [
+          {
+            "epoch": 1,
+            "lr": 2e-05,
+            "train_loss": 1.0418910384178162,
+            "val_loss": 0.9449357986450195,
+            "measured_epoch_seconds": 1.569278022972867
+          },
+          {
+            "epoch": 2,
+            "lr": 2e-05,
+            "train_loss": 0.9771163165569305,
+            "val_loss": 0.9594677090644836,
+            "measured_epoch_seconds": 1.2351787249790505
+          }
+        ],
+        "epoch_start": null,
+        "forward_calls": 6,
+        "logit_shapes": [
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            4
+          ]
+        ],
+        "gradients": {
+          "classifier": {
+            "finite": true,
+            "nonzero": true
+          },
+          "encoder": {
+            "finite": true,
+            "nonzero": true
+          }
+        },
+        "optimizer_steps": 4,
+        "model_device": "cuda:0",
+        "input_device": "cuda:0",
+        "optimizer_learning_rates": [
+          2e-05
+        ],
+        "updated": {
+          "classifier": true,
+          "encoder": true
+        }
+      },
+      "training": {
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.0418910384178162,
+            "validation_loss": 0.9449357986450195,
+            "precision": 0.3333333333333333,
+            "recall": 0.375,
+            "micro_f1": 0.35294117647058826,
+            "tp": 3,
+            "fp": 6,
+            "fn": 5,
+            "services": 8
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.9771163165569305,
+            "validation_loss": 0.9594677090644836,
+            "precision": 0.25,
+            "recall": 0.375,
+            "micro_f1": 0.3,
+            "tp": 3,
+            "fp": 9,
+            "fn": 5,
+            "services": 8
+          }
+        ],
+        "best_epoch": 1,
+        "best_metrics": {
+          "validation_loss": 0.9449357986450195,
+          "precision": 0.3333333333333333,
+          "recall": 0.375,
+          "micro_f1": 0.35294117647058826
+        },
+        "best_weight_sha256": "5984f7c075ebb65d8bea4639b314700f09e36dc4106c0adb49ab9202d753c5b5",
+        "best_weights_restored": true,
+        "initial_model_sha256": "b576743ff3b93bbad599707b8338491e6ea83142ac4bd492be7e5945904be637",
+        "train_label_weights": [
+          {
+            "label": "0",
+            "positive": 8,
+            "negative": 8,
+            "pos_weight": 1.0,
+            "correction": null
+          },
+          {
+            "label": "1",
+            "positive": 3,
+            "negative": 13,
+            "pos_weight": 4.333333333333333,
+            "correction": null
+          },
+          {
+            "label": "2",
+            "positive": 4,
+            "negative": 12,
+            "pos_weight": 3.0,
+            "correction": null
+          },
+          {
+            "label": "3",
+            "positive": 1,
+            "negative": 15,
+            "pos_weight": 15.0,
+            "correction": null
+          }
+        ],
+        "train_services": 16,
+        "validation_services": 8
+      },
+      "diagnostic_validation": null,
+      "final_refit": false,
+      "final_initialization_fresh": false,
+      "inference_logits": [
+        [
+          -0.846672773361206,
+          0.08660168200731277,
+          0.5660761594772339,
+          -0.39687591791152954
+        ]
+      ],
+      "train_positive_samples": 16,
+      "train_negative_samples": 0
+    },
+    {
+      "tag": "category_cv",
+      "case": "category_cv",
+      "uid": "category_classification/layer3_12_6_2/layer_03_parent_5_3",
+      "ratio": 0,
+      "method": "kfold",
+      "source_train_count": 9,
+      "source_validation_count": 3,
+      "test_train_count": 9,
+      "test_validation_count": 3,
+      "saved_validation_subset_count": 3,
+      "outputs": 2,
+      "batch_size": 8,
+      "max_length": 512,
+      "precision": "FP32",
+      "learning_rate": 2e-05,
+      "epochs": 2,
+      "train_one_seconds": 5.306169108953327,
+      "peak_allocated_bytes": 4133778944,
+      "peak_reserved_bytes": 4332716032,
+      "checkpoint_bytes": 438016493,
+      "checkpoint_path": "results/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_cv/best_model.pth",
+      "checkpoint_sha256": "19abb4d29f8d04d82f99c124e58572b46b1d2a668f6d775864340f86c50fdb81",
+      "checkpoint_logits_equal": true,
+      "legacy_logits_equal": true,
+      "fixed_output_order_saved": true,
+      "status": "PASS",
+      "observations": {
+        "epochs": [
+          {
+            "epoch": 1,
+            "lr": 2e-05,
+            "train_loss": 0.7251476711697049,
+            "val_loss": 0.7133476138114929,
+            "measured_epoch_seconds": 1.0265534070786089
+          },
+          {
+            "epoch": 2,
+            "lr": 2e-05,
+            "train_loss": 0.6658926871087816,
+            "val_loss": 0.6272402405738831,
+            "measured_epoch_seconds": 1.0025515089510009
+          }
+        ],
+        "epoch_start": null,
+        "forward_calls": 6,
+        "logit_shapes": [
+          [
+            8,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "gradients": {
+          "classifier": {
+            "finite": true,
+            "nonzero": true
+          },
+          "encoder": {
+            "finite": true,
+            "nonzero": true
+          }
+        },
+        "optimizer_steps": 4,
+        "model_device": "cuda:0",
+        "input_device": "cuda:0",
+        "optimizer_learning_rates": [
+          2e-05
+        ],
+        "updated": {
+          "classifier": true,
+          "encoder": true
+        }
+      },
+      "training": {
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.7251476711697049,
+            "validation_loss": 0.7133476138114929,
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "micro_f1": 0.3333333333333333,
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "services": 3
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.6658926871087816,
+            "validation_loss": 0.6272402405738831,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "micro_f1": 0.6666666666666666,
+            "tp": 2,
+            "fp": 1,
+            "fn": 1,
+            "services": 3
+          }
+        ],
+        "best_epoch": 2,
+        "best_metrics": {
+          "validation_loss": 0.6272402405738831,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "micro_f1": 0.6666666666666666
+        },
+        "best_weight_sha256": "8496e1ba9d94473614fae21d56b31f034e38ea2d31c8fbfc5217bfd14ff7065f",
+        "best_weights_restored": true,
+        "initial_model_sha256": "b235a792ae4523ee68ec3a9e6f770806c2a3746cd94ff490ee54e35f7c4e8a82",
+        "train_label_weights": [
+          {
+            "label": "framework",
+            "positive": 5,
+            "negative": 4,
+            "pos_weight": 0.8,
+            "correction": null
+          },
+          {
+            "label": "purchasing",
+            "positive": 4,
+            "negative": 5,
+            "pos_weight": 1.25,
+            "correction": null
+          }
+        ],
+        "train_services": 9,
+        "validation_services": 3
+      },
+      "diagnostic_validation": null,
+      "final_refit": false,
+      "final_initialization_fresh": false,
+      "inference_logits": [
+        [
+          0.39817675948143005,
+          -0.1878710240125656
+        ]
+      ],
+      "train_positive_samples": 9,
+      "train_negative_samples": 0
+    },
+    {
+      "tag": "api_cv_multi_lr3e5",
+      "case": "api_cv_multi",
+      "uid": "api_classification/category_internet_things",
+      "ratio": 1,
+      "method": "kfold",
+      "source_train_count": 14,
+      "source_validation_count": 1316,
+      "test_train_count": 14,
+      "test_validation_count": 8,
+      "saved_validation_subset_count": 8,
+      "outputs": 5,
+      "batch_size": 8,
+      "max_length": 512,
+      "precision": "FP32",
+      "learning_rate": 3e-05,
+      "epochs": 2,
+      "train_one_seconds": 6.083061604993418,
+      "peak_allocated_bytes": 4133815808,
+      "peak_reserved_bytes": 4318035968,
+      "checkpoint_bytes": 438025709,
+      "checkpoint_path": "results/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/api_cv_multi_lr3e5/best_model.pth",
+      "checkpoint_sha256": "9c7021b4a69c2bdd679a206004828f16048ebd4e15b6fb8ad94961c3f5898cc6",
+      "checkpoint_logits_equal": true,
+      "legacy_logits_equal": true,
+      "fixed_output_order_saved": true,
+      "status": "PASS",
+      "observations": {
+        "epochs": [
+          {
+            "epoch": 1,
+            "lr": 3e-05,
+            "train_loss": 1.2572345563343592,
+            "val_loss": 0.9495095610618591,
+            "measured_epoch_seconds": 1.4381023501046002
+          },
+          {
+            "epoch": 2,
+            "lr": 3e-05,
+            "train_loss": 1.1889568396977015,
+            "val_loss": 0.8816396594047546,
+            "measured_epoch_seconds": 1.4269581988919526
+          }
+        ],
+        "epoch_start": null,
+        "forward_calls": 6,
+        "logit_shapes": [
+          [
+            8,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            8,
+            5
+          ]
+        ],
+        "gradients": {
+          "classifier": {
+            "finite": true,
+            "nonzero": true
+          },
+          "encoder": {
+            "finite": true,
+            "nonzero": true
+          }
+        },
+        "optimizer_steps": 4,
+        "model_device": "cuda:0",
+        "input_device": "cuda:0",
+        "optimizer_learning_rates": [
+          3e-05
+        ],
+        "updated": {
+          "classifier": true,
+          "encoder": true
+        }
+      },
+      "training": {
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.2572345563343592,
+            "validation_loss": 0.9495095610618591,
+            "precision": 0.0,
+            "recall": 0.0,
+            "micro_f1": 0.0,
+            "tp": 0,
+            "fp": 15,
+            "fn": 1,
+            "services": 8
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.1889568396977015,
+            "validation_loss": 0.8816396594047546,
+            "precision": 0.0,
+            "recall": 0.0,
+            "micro_f1": 0.0,
+            "tp": 0,
+            "fp": 14,
+            "fn": 1,
+            "services": 8
+          }
+        ],
+        "best_epoch": 2,
+        "best_metrics": {
+          "validation_loss": 0.8816396594047546,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0
+        },
+        "best_weight_sha256": "ee491b250f4894fedbc9f13ba9d553531e7f5ecbca456e5e0ba5742fe29b4dbc",
+        "best_weights_restored": true,
+        "initial_model_sha256": "da46b06f5b0ea57158c50d558d896a2741fe6cc11c2e1cc014b39270f1e961ce",
+        "train_label_weights": [
+          {
+            "label": "amazon-alexa-proactive-events",
+            "positive": 1,
+            "negative": 13,
+            "pos_weight": 13.0,
+            "correction": null
+          },
+          {
+            "label": "amazon-alexa-smart-home-skills",
+            "positive": 1,
+            "negative": 13,
+            "pos_weight": 13.0,
+            "correction": null
+          },
+          {
+            "label": "beebotte",
+            "positive": 1,
+            "negative": 13,
+            "pos_weight": 13.0,
+            "correction": null
+          },
+          {
+            "label": "caret",
+            "positive": 2,
+            "negative": 12,
+            "pos_weight": 6.0,
+            "correction": null
+          },
+          {
+            "label": "cubesensors",
+            "positive": 2,
+            "negative": 12,
+            "pos_weight": 6.0,
+            "correction": null
+          }
+        ],
+        "train_services": 14,
+        "validation_services": 8
+      },
+      "diagnostic_validation": null,
+      "final_refit": false,
+      "final_initialization_fresh": false,
+      "inference_logits": [
+        [
+          0.5603250861167908,
+          0.047426264733076096,
+          -0.7185723185539246,
+          0.49985143542289734,
+          -0.13443109393119812
+        ]
+      ],
+      "train_positive_samples": 7,
+      "train_negative_samples": 7
+    },
+    {
+      "tag": "category_cv_lr3e5",
+      "case": "category_cv",
+      "uid": "category_classification/layer3_12_6_2/layer_03_parent_5_3",
+      "ratio": 0,
+      "method": "kfold",
+      "source_train_count": 9,
+      "source_validation_count": 3,
+      "test_train_count": 9,
+      "test_validation_count": 3,
+      "saved_validation_subset_count": 3,
+      "outputs": 2,
+      "batch_size": 8,
+      "max_length": 512,
+      "precision": "FP32",
+      "learning_rate": 3e-05,
+      "epochs": 2,
+      "train_one_seconds": 5.140160890063271,
+      "peak_allocated_bytes": 4133778944,
+      "peak_reserved_bytes": 4332716032,
+      "checkpoint_bytes": 438016493,
+      "checkpoint_path": "results/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_cv_lr3e5/best_model.pth",
+      "checkpoint_sha256": "0898bc404316cb0bcf13ee00700d564f27cb6632b15d6ffb8a84c0dbffb50fe7",
+      "checkpoint_logits_equal": true,
+      "legacy_logits_equal": true,
+      "fixed_output_order_saved": true,
+      "status": "PASS",
+      "observations": {
+        "epochs": [
+          {
+            "epoch": 1,
+            "lr": 3e-05,
+            "train_loss": 0.7239391141467624,
+            "val_loss": 0.703366756439209,
+            "measured_epoch_seconds": 1.030561277992092
+          },
+          {
+            "epoch": 2,
+            "lr": 3e-05,
+            "train_loss": 0.6431092818578085,
+            "val_loss": 0.6119146347045898,
+            "measured_epoch_seconds": 1.0220005030278116
+          }
+        ],
+        "epoch_start": null,
+        "forward_calls": 6,
+        "logit_shapes": [
+          [
+            8,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "gradients": {
+          "classifier": {
+            "finite": true,
+            "nonzero": true
+          },
+          "encoder": {
+            "finite": true,
+            "nonzero": true
+          }
+        },
+        "optimizer_steps": 4,
+        "model_device": "cuda:0",
+        "input_device": "cuda:0",
+        "optimizer_learning_rates": [
+          3e-05
+        ],
+        "updated": {
+          "classifier": true,
+          "encoder": true
+        }
+      },
+      "training": {
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.7239391141467624,
+            "validation_loss": 0.703366756439209,
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "micro_f1": 0.3333333333333333,
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "services": 3
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.6431092818578085,
+            "validation_loss": 0.6119146347045898,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "micro_f1": 0.6666666666666666,
+            "tp": 2,
+            "fp": 1,
+            "fn": 1,
+            "services": 3
+          }
+        ],
+        "best_epoch": 2,
+        "best_metrics": {
+          "validation_loss": 0.6119146347045898,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "micro_f1": 0.6666666666666666
+        },
+        "best_weight_sha256": "ce8c1cfb490d8c598891d90c0f1fa5687ecafb8165a610ab3132199cc735a6da",
+        "best_weights_restored": true,
+        "initial_model_sha256": "b235a792ae4523ee68ec3a9e6f770806c2a3746cd94ff490ee54e35f7c4e8a82",
+        "train_label_weights": [
+          {
+            "label": "framework",
+            "positive": 5,
+            "negative": 4,
+            "pos_weight": 0.8,
+            "correction": null
+          },
+          {
+            "label": "purchasing",
+            "positive": 4,
+            "negative": 5,
+            "pos_weight": 1.25,
+            "correction": null
+          }
+        ],
+        "train_services": 9,
+        "validation_services": 3
+      },
+      "diagnostic_validation": null,
+      "final_refit": false,
+      "final_initialization_fresh": false,
+      "inference_logits": [
+        [
+          0.4705682396888733,
+          -0.16012614965438843
+        ]
+      ],
+      "train_positive_samples": 9,
+      "train_negative_samples": 0
+    },
+    {
+      "tag": "category_cv_final",
+      "case": "category_cv",
+      "uid": "category_classification/layer3_12_6_2/layer_03_parent_5_3",
+      "ratio": 0,
+      "method": "kfold",
+      "source_train_count": 9,
+      "source_validation_count": 3,
+      "test_train_count": 12,
+      "test_validation_count": 0,
+      "saved_validation_subset_count": 3,
+      "outputs": 2,
+      "batch_size": 8,
+      "max_length": 512,
+      "precision": "FP32",
+      "learning_rate": 3e-05,
+      "epochs": 2,
+      "train_one_seconds": 5.145877956994809,
+      "peak_allocated_bytes": 4133778944,
+      "peak_reserved_bytes": 4311744512,
+      "checkpoint_bytes": 438016493,
+      "checkpoint_path": "results/hierarchical_api_selection/phase_4_gpu_recheck_v1/retry1/category_cv_final/model_weights.pth",
+      "checkpoint_sha256": "ba2d112c4711bfd2a6f1ce80d65efddfcede8634658891e3b1819c39369fd26e",
+      "checkpoint_logits_equal": true,
+      "legacy_logits_equal": true,
+      "fixed_output_order_saved": true,
+      "status": "PASS",
+      "observations": {
+        "epochs": [
+          {
+            "epoch": 1,
+            "lr": 3e-05,
+            "train_loss": 0.7768806020418803,
+            "val_loss": null,
+            "measured_epoch_seconds": 0.8366621440509334
+          },
+          {
+            "epoch": 2,
+            "lr": 3e-05,
+            "train_loss": 0.6451253493626913,
+            "val_loss": null,
+            "measured_epoch_seconds": 0.8184640520485118
+          }
+        ],
+        "epoch_start": null,
+        "forward_calls": 4,
+        "logit_shapes": [
+          [
+            8,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "gradients": {
+          "classifier": {
+            "finite": true,
+            "nonzero": true
+          },
+          "encoder": {
+            "finite": true,
+            "nonzero": true
+          }
+        },
+        "optimizer_steps": 4,
+        "model_device": "cuda:0",
+        "input_device": "cuda:0",
+        "optimizer_learning_rates": [
+          3e-05
+        ],
+        "updated": {
+          "classifier": true,
+          "encoder": true
+        }
+      },
+      "training": {
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.7768806020418803
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.6451253493626913
+          }
+        ],
+        "best_epoch": null,
+        "best_metrics": null,
+        "best_weight_sha256": null,
+        "best_weights_restored": false,
+        "initial_model_sha256": "b235a792ae4523ee68ec3a9e6f770806c2a3746cd94ff490ee54e35f7c4e8a82",
+        "train_label_weights": [
+          {
+            "label": "framework",
+            "positive": 7,
+            "negative": 5,
+            "pos_weight": 0.7142857142857143,
+            "correction": null
+          },
+          {
+            "label": "purchasing",
+            "positive": 5,
+            "negative": 7,
+            "pos_weight": 1.4,
+            "correction": null
+          }
+        ],
+        "train_services": 12,
+        "validation_services": 0
+      },
+      "diagnostic_validation": null,
+      "final_refit": true,
+      "final_initialization_fresh": true,
+      "inference_logits": [
+        [
+          0.29720696806907654,
+          -0.18913573026657104
+        ]
+      ],
+      "train_positive_samples": 12,
+      "train_negative_samples": 0
+    }
+  ],
+  "attempts": [
+    {
+      "tag": "api_cv_multi",
+      "attempt": 1,
+      "batch_size": 8,
+      "epochs_cap": 2,
+      "train_count": 14,
+      "validation_count": 8,
+      "status": "PASS"
+    },
+    {
+      "tag": "api_holdout_multi",
+      "attempt": 1,
+      "batch_size": 8,
+      "epochs_cap": 2,
+      "train_count": 16,
+      "validation_count": 8,
+      "status": "PASS"
+    },
+    {
+      "tag": "api_single_output",
+      "attempt": 1,
+      "batch_size": 8,
+      "epochs_cap": 2,
+      "train_count": 16,
+      "validation_count": 8,
+      "status": "PASS"
+    },
+    {
+      "tag": "api_one_positive",
+      "attempt": 1,
+      "batch_size": 8,
+      "epochs_cap": 2,
+      "train_count": 2,
+      "validation_count": 0,
+      "status": "PASS"
+    },
+    {
+      "tag": "category_holdout",
+      "attempt": 1,
+      "batch_size": 8,
+      "epochs_cap": 2,
+      "train_count": 16,
+      "validation_count": 8,
+      "status": "PASS"
+    },
+    {
+      "tag": "category_cv",
+      "attempt": 1,
+      "batch_size": 8,
+      "epochs_cap": 2,
+      "train_count": 9,
+      "validation_count": 3,
+      "status": "PASS"
+    },
+    {
+      "tag": "api_cv_multi_lr3e5",
+      "attempt": 1,
+      "batch_size": 8,
+      "epochs_cap": 2,
+      "train_count": 14,
+      "validation_count": 8,
+      "status": "PASS"
+    },
+    {
+      "tag": "category_cv_lr3e5",
+      "attempt": 1,
+      "batch_size": 8,
+      "epochs_cap": 2,
+      "train_count": 9,
+      "validation_count": 3,
+      "status": "PASS"
+    },
+    {
+      "tag": "category_cv_final",
+      "attempt": 1,
+      "batch_size": 8,
+      "epochs_cap": 2,
+      "train_count": 12,
+      "validation_count": 0,
+      "status": "PASS"
+    }
+  ],
+  "bounded_selections": {
+    "api_cv_multi": {
+      "chosen": {
+        "ratio": 1,
+        "learning_rate": 3e-05,
+        "mean_metrics": {
+          "validation_loss": 0.8816396594047546,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0
+        },
+        "best_epochs": [
+          2
+        ],
+        "epochs": 2,
+        "selection_origin": "local development validation; not fixed validation100/test236",
+        "per_ratio_best": [
+          {
+            "ratio": 1,
+            "learning_rate": 3e-05,
+            "mean_metrics": {
+              "validation_loss": 0.8816396594047546,
+              "precision": 0.0,
+              "recall": 0.0,
+              "micro_f1": 0.0
+            },
+            "best_epochs": [
+              2
+            ]
+          }
+        ]
+      },
+      "scope": "one saved Fold, bounded subset, API ratio1 only; NOT production hyperparameter selection",
+      "actual_gpu_scores": [
+        {
+          "ratio": 1,
+          "learning_rate": 2e-05,
+          "fold_id": "fold_01",
+          "best_epoch": 1,
+          "validation_loss": 0.9967586398124695,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0
+        },
+        {
+          "ratio": 1,
+          "learning_rate": 3e-05,
+          "fold_id": "fold_01",
+          "best_epoch": 2,
+          "validation_loss": 0.8816396594047546,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0
+        }
+      ]
+    },
+    "category_cv": {
+      "chosen": {
+        "ratio": 0,
+        "learning_rate": 3e-05,
+        "mean_metrics": {
+          "validation_loss": 0.6119146347045898,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "micro_f1": 0.6666666666666666
+        },
+        "best_epochs": [
+          2
+        ],
+        "epochs": 2,
+        "selection_origin": "local development validation; not fixed validation100/test236",
+        "per_ratio_best": [
+          {
+            "ratio": 0,
+            "learning_rate": 3e-05,
+            "mean_metrics": {
+              "validation_loss": 0.6119146347045898,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "micro_f1": 0.6666666666666666
+            },
+            "best_epochs": [
+              2
+            ]
+          }
+        ]
+      },
+      "scope": "one saved Fold, bounded subset, API ratio1 only; NOT production hyperparameter selection",
+      "actual_gpu_scores": [
+        {
+          "ratio": 0,
+          "learning_rate": 2e-05,
+          "fold_id": "fold_01",
+          "best_epoch": 2,
+          "validation_loss": 0.6272402405738831,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "micro_f1": 0.6666666666666666
+        },
+        {
+          "ratio": 0,
+          "learning_rate": 3e-05,
+          "fold_id": "fold_01",
+          "best_epoch": 2,
+          "validation_loss": 0.6119146347045898,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "micro_f1": 0.6666666666666666
+        }
+      ]
+    }
+  },
+  "planned_calls": 9,
+  "actual_calls": 9,
+  "production_training_started": false,
+  "fixed_evaluation_used": false,
+  "all_primary_passed": true
+}

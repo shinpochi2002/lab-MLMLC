@@ -1,0 +1,24 @@
+{
+  "status": "READY_DRY_RUN_PASS",
+  "classifiers": 805,
+  "api": 152,
+  "category": 653,
+  "selection_fits": 2600,
+  "final_fits": 805,
+  "training_fits": 3405,
+  "new_tests_passed": 16,
+  "existing_tests_passed": 19,
+  "bert_training_started": false,
+  "production_output_exists": false,
+  "existing_files_checked": 15584,
+  "existing_changes": [],
+  "verified_input_code_hashes": 1499,
+  "independent_review": "not performed",
+  "human_understanding_check": "question presented; answer not received at report creation",
+  "plan_fingerprint": "9d4501235b7d4311727b24385da704ddfa9b4b9b009d67c4e09506d7a6e44664",
+  "new_source_files": [
+    "scripts/hierarchical_api_selection/run_all_training.py",
+    "scripts/hierarchical_api_selection/tests/test_run_all_training.py",
+    "scripts/hierarchical_api_selection/RUN_ALL_TRAINING.md"
+  ]
+}

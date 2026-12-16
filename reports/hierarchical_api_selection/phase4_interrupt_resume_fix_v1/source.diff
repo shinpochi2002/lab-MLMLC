@@ -1,0 +1,125 @@
+--- before/run_all_training.py
++++ after/run_all_training.py
+@@ -44,7 +44,10 @@
+ 
+ 
+ def read(path):
+-    return json.loads(Path(path).read_text(), object_pairs_hook=unique_pairs)
++    try:
++        return json.loads(Path(path).read_text(), object_pairs_hook=unique_pairs)
++    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
++        raise ValueError(f'Invalid JSON in {path}. File preserved; manual inspection/recovery required: {exc}') from exc
+ 
+ 
+ def canonical(obj):
+@@ -65,8 +68,10 @@
+ 
+ 
+ def exclusive(path, value):
+-    with Path(path).open('x') as stream:
+-        stream.write(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n')
++    path = Path(path)
++    if path.exists() or path.is_symlink():
++        raise FileExistsError(f'Refuse existing JSON: {path}')
++    atomic(path, value)
+ 
+ 
+ def atomic(path, value):
+@@ -79,8 +84,12 @@
+             os.fsync(stream.fileno())
+         os.replace(temporary, path)
+     finally:
+-        if os.path.exists(temporary):
++        try:
+             os.unlink(temporary)  # Only this function's own temporary metadata file.
++        except FileNotFoundError:
++            pass
++        except OSError as exc:
++            print(f'WARNING: could not remove temporary JSON {temporary}: {exc}', file=sys.stderr)
+ 
+ 
+ def runtime_env():
+@@ -387,19 +396,42 @@
+         writer.writerows(rows)
+ 
+ 
+-def stop_child(process):
+-    if process.poll() is not None:
+-        return
+-    process.send_signal(signal.SIGINT)
++@contextlib.contextmanager
++def defer_sigint(replay=True):
++    """Keep a process handle reachable before dispatching Ctrl+C; main-thread CLI only."""
++    previous = signal.getsignal(signal.SIGINT)
++    pending = None
++    def remember(signum, frame):
++        nonlocal pending
++        pending = (signum, frame)
++    signal.signal(signal.SIGINT, remember)
+     try:
+-        process.wait(timeout=30)
+-    except subprocess.TimeoutExpired:
+-        process.terminate()
++        yield
++    finally:
++        signal.signal(signal.SIGINT, previous)
++    if replay and pending is not None and previous != signal.SIG_IGN:
++        if callable(previous):
++            previous(*pending)
++        else:
++            raise KeyboardInterrupt
++
++
++def stop_child(process, timeout=10):
++    if process.poll() is None:
+         try:
+-            process.wait(timeout=10)
++            process.terminate()
++        except ProcessLookupError:
++            pass
++        try:
++            process.wait(timeout=timeout)
+         except subprocess.TimeoutExpired:
+-            process.kill()
++            try:
++                process.kill()
++            except ProcessLookupError:
++                pass
+             process.wait()
++    else:
++        process.wait()
+ 
+ 
+ def launch_child(root, job, attempt, plan):
+@@ -407,17 +439,27 @@
+                '--output', str(root), '--_attempt', str(attempt), '--device', plan['environment']['device']]
+     exclusive(attempt / 'invocation.json', {'command': command, 'started_at': now(), 'fingerprint': plan['fingerprint']})
+     with (attempt / 'stdout.log').open('x') as log:
+-        process = subprocess.Popen(command, cwd=ROOT, env=runtime_env(), stdout=subprocess.PIPE,
+-                                   stderr=subprocess.STDOUT, text=True, bufsize=1, start_new_session=True)
++        process = None
+         try:
++            with defer_sigint():
++                process = subprocess.Popen(command, cwd=ROOT, env=runtime_env(), stdout=subprocess.PIPE,
++                                           stderr=subprocess.STDOUT, text=True, bufsize=1, start_new_session=True)
+             for line in process.stdout:
+                 log.write(line)
+                 log.flush()
+                 emit(root, line.rstrip('\n'))
+             return process.wait()
+-        except BaseException:
+-            stop_child(process)
++        except BaseException as exc:
++            if process is not None:
++                try:
++                    with defer_sigint(replay=False):
++                        stop_child(process)
++                except Exception as cleanup:
++                    exc.add_note(f'Child cleanup failed for PID {process.pid}: {cleanup}')
+             raise
++        finally:
++            if process is not None and process.stdout is not None:
++                process.stdout.close()
+ 
+ 
+ def worker(args):

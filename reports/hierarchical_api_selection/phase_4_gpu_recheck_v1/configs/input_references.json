@@ -1,0 +1,31 @@
+{
+  "formal_inputs": [
+    "group_5fold_v1",
+    "classifier_cv_v1",
+    "api_negative_sampling_v2"
+  ],
+  "files": {
+    "data/hierarchical_api_selection/group_5fold_v1/source_records/unified_services.json": "b67caffa3fb947644f343b3bec2f23bdde886475801f1ce4ce05461fe712e8bd",
+    "data/hierarchical_api_selection/group_5fold_v1/manifests/label_schema.json": "e34c0f20ada096b12b6bb3b1d44be39bda217d1c71ef9356e81808a6bb711636",
+    "data/hierarchical_api_selection/classifier_cv_v1/manifests/classifier_manifest.json": "a51c425972091d689ad00fa5164f977db1b4c51b87ce614b76297287fa398ab7",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/manifests/classifier_manifest.json": "90cb42161a201bb0fdc87d3434290621567fc996fc531bebc9614f626b6b8a75",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_internet_things.json": "35bf752efa16bd90aafe1a63321ad231e0a40edbafd78b32955b437ee11839e4",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_internet_things.json": "4bf50bf438ba61322f1b49796c68ff7ea10fe2dd55322f553e09a70de6354a99",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_internet_things.json": "a17e409c6894fc062715dc2756d265c151af08bb4043d21e66df8e2fe278676c",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_internet_things.json": "f9a08a8c33f0e4046fc90866ab237e8fefa598f47a52625e367e0084d60a16d6",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_mapping.json": "cce0212d3220cc35afa9956541832c41258cfbed23ce0050cf76952bdaf9ff84",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_mapping.json": "2e07241ab9d4d8e4e7c6cd6f65331117dbaff7fbadab9c68e96b61454d0a62c5",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_mapping.json": "0b5cfdcf3b31b1c38d67c2ac7893b24852c3447de7190d62c4546f9a88ca8a58",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_mapping.json": "9e7b48756e8f3f329c559079172005b22016221022621f343f32d81327cff863",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_content.json": "e210efa89810bff5639ddcf23be1c45d7d1e0e1d53d79287183b36bd93a7c595",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_content.json": "d5c903536bd777b9b0d006fde166ffe36393d22de462fec1b04d018d7666037b",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_content.json": "dc0a186922f0e2b1a3f4ecbae68f3988faa38da7b75c8bc48b8093a12a2193a8",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_content.json": "24757e6f94d20ffacd8db3eea0256442136d83f5ad543bf3731c672158c272f0",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/splits/api_classification/category_booking.json": "2b777ca43ae8239438ab44d281a5eba63a1ea2bf5387cc2e7fb2630da4ead1a5",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_1/category_booking.json": "830d6d1905257bfd83fe302a71341b9b39dc7faca04e8c211937e358c0e9cb99",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_3/category_booking.json": "595096931bbcec0c52c6e50149a403c30a6572fa4b228fd5b190e50d2292a6f4",
+    "data/hierarchical_api_selection/api_negative_sampling_v2/negative_samples/negative_ratio_5/category_booking.json": "3b659716439033b882550581f1d757c2dc82ceb1013d1f22e32d1f4b97b3864d",
+    "data/hierarchical_api_selection/classifier_cv_v1/splits/category_classification/layer2_4_43/layer_01_parent_root.json": "8c690aa57016fa738fec3ca8ae9bfa0d95b8741fc27240a29f38cc1e74b85fea",
+    "data/hierarchical_api_selection/classifier_cv_v1/splits/category_classification/layer3_12_6_2/layer_03_parent_5_3.json": "e8c7e0171626408675aa58b97ff073cf71b18f576d0daa9e88cb13ec483c48a1"
+  }
+}
