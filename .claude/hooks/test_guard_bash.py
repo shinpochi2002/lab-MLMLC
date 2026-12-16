@@ -118,6 +118,24 @@ class AskUnisolatedTests(unittest.TestCase):
         "python3 -c 'import unittest; unittest.main(module=None)'",
         "python3 -I -m unittest discover -s .claude/hooks && python3 -m unittest discover -s tests",
         "python3 -m unittest tests.test_project_paths",
+        "python3 -m pytest tests; cd /home/nakagawa/lab-MLMLC/.claude/hooks",
+        "timeout 60 python3 -m pytest tests",
+        "nice -n 10 python3 -m pytest tests",
+        "python3 -X dev -m pytest tests",
+        "python3 -W ignore -m unittest discover -s tests",
+        "find tests -name 'test_*.py' | xargs python3 -m pytest",
+        "xargs -I {} python3 -m pytest {}",
+        "env -i python3 -m unittest discover -s tests",
+        "time -p python3 -m unittest discover -s tests",
+        "env -i python3 -c \"import pytest; pytest.main()\"",
+        "(cd .claude/hooks) && python3 -m pytest",
+        "uv run --python 3.12 pytest tests",
+        "uv run --with x pytest tests",
+        "env -C /tmp python3 -m pytest",
+        "env A=1 -- python3 -m pytest tests",
+        "timeout -s KILL 5 python3 -m pytest tests",
+        "xargs -0 python3 -m pytest",
+        "python3 -m unittest discover -s '/tmp/a\x00b'",
     ]
     ALLOW = [
         "python3 -I -m unittest discover -s .claude/hooks -p 'test_guard_bash.py'",
@@ -130,6 +148,8 @@ class AskUnisolatedTests(unittest.TestCase):
         "grep -rn \"pytest\" scripts",
         "echo pytest",
         "python3 -I -m unittest discover -s /home/nakagawa/lab-MLMLC/.claude/hooks -p 'test_guard_*.py'",
+        "cd .claude/hooks && python3 -m unittest discover",
+        "timeout 60 python3 -I -m unittest discover -s .claude/hooks -p 'test_guard_*.py'",
     ]
 
     def test_cases(self):

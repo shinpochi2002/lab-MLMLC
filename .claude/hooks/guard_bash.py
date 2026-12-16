@@ -115,6 +115,7 @@ def decide(cmd: str, cwd: Path, depth: int = 0) -> tuple[str, str] | None:
     if depth > 3:
         return "ask", "入れ子のシェル呼び出しが深すぎるため判定できません。"
     cmd = re.sub(r"\$\(\s*pwd\s*\)|`\s*pwd\s*`", "$PWD", cmd)
+    start_cwd = cwd
     ask_reason = None
     segments = split_segments(cmd)
     any_protected = any(is_protected(t, cwd) or maybe_protected(t) for seg in segments for t in seg[1:])
@@ -190,7 +191,7 @@ def decide(cmd: str, cwd: Path, depth: int = 0) -> tuple[str, str] | None:
     heavy = heavy_target(cmd)
     if heavy:
         return heavy_decision(heavy)
-    test_run = unisolated_test_target(cmd, cwd)
+    test_run = unisolated_test_target(cmd, start_cwd)
     if test_run:
         return "ask", (f"隔離なしのテスト実行: {test_run}。一部のテストは results/ に書き込む"
                        "（例: test_loss_selection_audit）か実データを読む。通常は /fast-verify"
@@ -203,15 +204,57 @@ def decide(cmd: str, cwd: Path, depth: int = 0) -> tuple[str, str] | None:
 SAFE_TEST_DIRS = (ROOT / ".claude" / "hooks",
                   Path.home() / ".local" / "share" / "lab-MLMLC-devtools")
 TEST_WRAPPERS = {"env", "time", "nohup", "nice", "ionice", "timeout", "command", "exec",
-                 "uv", "poetry", "pipenv", "pdm", "hatch", "run", "conda"}
+                 "uv", "poetry", "pipenv", "pdm", "hatch", "run", "conda", "xargs", "stdbuf"}
+# Per-wrapper options that take a separate value (e.g. nice -n 10, xargs -I {}).
+# Options not listed take no value (env -i, time -p, xargs -0).
+WRAPPER_VALUE_OPTIONS = {
+    "nice": {"-n", "--adjustment"},
+    "ionice": {"-c", "-n", "-p", "-t"},
+    "timeout": {"-s", "-k", "--signal", "--kill-after"},
+    "xargs": {"-I", "-P", "-L", "-d", "-a", "-n", "-s", "-E", "--max-args", "--max-procs"},
+    "env": {"-u", "-C", "-S", "--unset", "--chdir", "--split-string"},
+    "stdbuf": {"-i", "-o", "-e"},
+    "uv": {"-p", "--python", "--with", "--project", "--directory", "--group", "--extra"},
+    "poetry": {"-C", "--directory"},
+    "conda": {"-n", "-p", "--name", "--prefix"},
+}
+# Interpreter options that take a separate value (python -X dev, -W ignore).
+INTERPRETER_VALUE_OPTIONS = {"-X", "-W", "-Q"}
 VALUE_OPTIONS = {"-k", "-p", "-t", "-m", "-c", "--pattern", "--top-level-directory",
                  "--rootdir", "-o", "--deselect", "--ignore"}
 
 
 def _is_safe_target(token: str, cwd: Path) -> bool:
-    path = Path(expand(token, cwd))
-    path = (path if path.is_absolute() else cwd / path).resolve()
+    try:
+        path = Path(expand(token, cwd))
+        path = (path if path.is_absolute() else cwd / path).resolve()
+    except (OSError, ValueError, RuntimeError):
+        return False  # unresolvable target: treat as unsafe (ask)
     return any(path == d or d in path.parents for d in SAFE_TEST_DIRS)
+
+
+def _strip_test_wrappers(seg: list[str]) -> list[str]:
+    while seg:
+        head = seg[0]
+        if "=" in head and not head.startswith("-"):
+            seg = seg[1:]
+            continue
+        if head not in TEST_WRAPPERS:
+            break
+        seg = seg[1:]
+        if head == "run":
+            continue
+        if seg and seg[0] == "run":  # uv run / poetry run / conda run ...: options follow "run"
+            seg = seg[1:]
+        values = WRAPPER_VALUE_OPTIONS.get(head, set())
+        while seg and (seg[0].startswith("-") or (head == "env" and "=" in seg[0])):
+            if seg[0] == "--":
+                seg = seg[1:]
+                break
+            seg = seg[2:] if seg[0] in values else seg[1:]
+        if head == "timeout" and seg and re.fullmatch(r"[0-9.]+[smhd]?", seg[0]):
+            seg = seg[1:]  # duration
+    return seg
 
 
 def unisolated_test_target(cmd: str, cwd: Path = ROOT) -> str | None:
@@ -222,11 +265,14 @@ def unisolated_test_target(cmd: str, cwd: Path = ROOT) -> str | None:
     every test target (discover -s value, test module/file paths, or cwd when none)
     resolves under SAFE_TEST_DIRS. Heuristic: `make test` etc. are not detected.
     """
+    subshell = "(" in cmd  # cd inside ( ) does not change the outer cwd: don't track
     for seg in split_segments(cmd):
-        while seg and (seg[0] in TEST_WRAPPERS or ("=" in seg[0] and not seg[0].startswith("-"))
-                       or (seg[0].startswith("-") and len(seg) > 1)):
-            seg = seg[1:]
+        seg = _strip_test_wrappers(seg)
         if not seg:
+            continue
+        if seg[0] == "cd" and not subshell:  # track the directory per segment, in order
+            target = Path(os.path.expanduser(expand(seg[1].strip("'\""), cwd))) if len(seg) > 1 else Path.home()
+            cwd = Path(os.path.normpath(target if target.is_absolute() else cwd / target))
             continue
         prog, args = os.path.basename(seg[0]), seg[1:]
         targets: list[str] = []
@@ -248,6 +294,9 @@ def unisolated_test_target(cmd: str, cwd: Path = ROOT) -> str | None:
                     if re.search(r"\b(unittest|pytest)\.main\b", args[i + 1]):
                         runs_tests = True
                     break
+                elif arg in INTERPRETER_VALUE_OPTIONS:
+                    i += 2
+                    continue
                 elif arg.startswith("-"):
                     i += 1
                     continue
