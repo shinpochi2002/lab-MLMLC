@@ -2,10 +2,15 @@
   "permissions": {
     "deny": [
       "Edit(/data/**)",
+      "Edit(//home/nakagawa/lab-MLMLC/data/**)",
       "Edit(/models/**)",
+      "Edit(//home/nakagawa/lab-MLMLC/models/**)",
       "Edit(/results/**)",
+      "Edit(//home/nakagawa/lab-MLMLC/results/**)",
       "Edit(/analysis/**)",
+      "Edit(//home/nakagawa/lab-MLMLC/analysis/**)",
       "Edit(/archive/**)",
+      "Edit(//home/nakagawa/lab-MLMLC/archive/**)",
       "Bash(git push:*)",
       "Bash(git reset --hard:*)",
       "Bash(git clean:*)"
@@ -26,6 +31,16 @@
             "type": "command",
             "command": "/usr/bin/python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_bash.py\"",
             "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_read.py\"",
+            "timeout": 10
           }
         ]
       }

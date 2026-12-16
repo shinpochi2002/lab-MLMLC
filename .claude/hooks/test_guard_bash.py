@@ -102,6 +102,45 @@ class AllowReadsAndOutside(unittest.TestCase):
                 self.assertEqual(verdict(cmd), "allow")
 
 
+class AskUnisolatedTests(unittest.TestCase):
+    ASK = [
+        "python3 -m unittest discover -s scripts/hierarchical_api_selection/tests",
+        "python3 -I -m unittest scripts/hierarchical_api_selection/tests/test_loss_selection_audit.py",
+        "pytest tests",
+        "python3 scripts/hierarchical_api_selection/tests/test_loss_selection_audit.py",
+        "cd scripts && python -m pytest -q",
+        "python3 -m unittest discover -s scripts -p 'test_*.py' -k .claude/hooks",
+        "python3 scripts/hierarchical_api_selection/tests/test_loss_selection_audit.py /x/lab-MLMLC-devtools/",
+        "python3 -munittest discover -s scripts",
+        "bash -c \"python3 -m unittest discover -s tests\"",
+        "uv run pytest tests",
+        "py.test",
+        "python3 -c 'import unittest; unittest.main(module=None)'",
+        "python3 -I -m unittest discover -s .claude/hooks && python3 -m unittest discover -s tests",
+        "python3 -m unittest tests.test_project_paths",
+    ]
+    ALLOW = [
+        "python3 -I -m unittest discover -s .claude/hooks -p 'test_guard_bash.py'",
+        "python3 -I -m unittest discover -s .claude/hooks -p 'test_guard_read.py'",
+        "/usr/bin/python3 -B -I -S /home/nakagawa/.local/share/lab-MLMLC-devtools/test_run_checks.py -v",
+        "python3 /home/nakagawa/.local/share/lab-MLMLC-devtools/run_checks.py --profile fast",
+        "grep -n unittest scripts/hierarchical_api_selection/tests/test_pipeline.py",
+        "git commit -m \"fix pytest config\"",
+        "git commit -m \"run python -m unittest later\"",
+        "grep -rn \"pytest\" scripts",
+        "echo pytest",
+        "python3 -I -m unittest discover -s /home/nakagawa/lab-MLMLC/.claude/hooks -p 'test_guard_*.py'",
+    ]
+
+    def test_cases(self):
+        for cmd in self.ASK:
+            with self.subTest(cmd=cmd):
+                self.assertEqual(verdict(cmd), "ask")
+        for cmd in self.ALLOW:
+            with self.subTest(cmd=cmd):
+                self.assertEqual(verdict(cmd), "allow")
+
+
 class HookProtocol(unittest.TestCase):
     def run_hook(self, payload: dict) -> str:
         proc = subprocess.run([sys.executable, "-I", str(GUARD)], input=json.dumps(payload),

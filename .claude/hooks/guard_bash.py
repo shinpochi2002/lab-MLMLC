@@ -190,6 +190,94 @@ def decide(cmd: str, cwd: Path, depth: int = 0) -> tuple[str, str] | None:
     heavy = heavy_target(cmd)
     if heavy:
         return heavy_decision(heavy)
+    test_run = unisolated_test_target(cmd, cwd)
+    if test_run:
+        return "ask", (f"隔離なしのテスト実行: {test_run}。一部のテストは results/ に書き込む"
+                       "（例: test_loss_selection_audit）か実データを読む。通常は /fast-verify"
+                       "（隔離環境）を使い、直接実行する場合は対象テストが保護資産に書き込まないことを確認してください。")
+    return None
+
+
+# Test runs that are safe without isolation: the guard's own tests and the
+# isolated fast runner (its children run under Landlock). Judged by resolved path.
+SAFE_TEST_DIRS = (ROOT / ".claude" / "hooks",
+                  Path.home() / ".local" / "share" / "lab-MLMLC-devtools")
+TEST_WRAPPERS = {"env", "time", "nohup", "nice", "ionice", "timeout", "command", "exec",
+                 "uv", "poetry", "pipenv", "pdm", "hatch", "run", "conda"}
+VALUE_OPTIONS = {"-k", "-p", "-t", "-m", "-c", "--pattern", "--top-level-directory",
+                 "--rootdir", "-o", "--deselect", "--ignore"}
+
+
+def _is_safe_target(token: str, cwd: Path) -> bool:
+    path = Path(expand(token, cwd))
+    path = (path if path.is_absolute() else cwd / path).resolve()
+    return any(path == d or d in path.parents for d in SAFE_TEST_DIRS)
+
+
+def unisolated_test_target(cmd: str, cwd: Path = ROOT) -> str | None:
+    """Return a description of a unittest/pytest run outside isolation, or None.
+
+    Only segments whose program is python/pytest are considered, so words such as
+    "pytest" inside grep patterns or commit messages do not trigger. Safe only if
+    every test target (discover -s value, test module/file paths, or cwd when none)
+    resolves under SAFE_TEST_DIRS. Heuristic: `make test` etc. are not detected.
+    """
+    for seg in split_segments(cmd):
+        while seg and (seg[0] in TEST_WRAPPERS or ("=" in seg[0] and not seg[0].startswith("-"))
+                       or (seg[0].startswith("-") and len(seg) > 1)):
+            seg = seg[1:]
+        if not seg:
+            continue
+        prog, args = os.path.basename(seg[0]), seg[1:]
+        targets: list[str] = []
+        runs_tests = False
+        if prog in {"pytest", "py.test"}:
+            runs_tests = True
+            rest = args
+        elif INTERPRETER.match(prog):
+            rest = []
+            i = 0
+            while i < len(args):
+                arg = args[i]
+                module = None
+                if arg == "-m" and i + 1 < len(args):
+                    module, i = args[i + 1], i + 2
+                elif arg.startswith("-m") and len(arg) > 2:
+                    module, i = arg[2:], i + 1
+                elif arg == "-c" and i + 1 < len(args):
+                    if re.search(r"\b(unittest|pytest)\.main\b", args[i + 1]):
+                        runs_tests = True
+                    break
+                elif arg.startswith("-"):
+                    i += 1
+                    continue
+                else:
+                    if re.search(r"(^|/)test_[^/]*\.py$", arg):
+                        runs_tests, targets = True, [arg]
+                    break
+                if module is not None:
+                    if module in {"unittest", "pytest"}:
+                        runs_tests, rest = True, args[i:]
+                    break
+        else:
+            continue
+        if not runs_tests:
+            continue
+        j = 0
+        while j < len(rest):
+            tok = rest[j]
+            if tok in {"-s", "--start-directory"} and j + 1 < len(rest):
+                targets.append(rest[j + 1]); j += 2; continue
+            if tok in VALUE_OPTIONS:
+                j += 2; continue
+            if not tok.startswith("-") and tok != "discover":
+                targets.append(tok.replace(".", "/") if "/" not in tok and not tok.endswith(".py")
+                               and "." in tok else tok)
+            j += 1
+        if not targets:
+            targets = ["."]
+        if not all(_is_safe_target(t, cwd) for t in targets):
+            return " ".join(seg)[:120]
     return None
 
 

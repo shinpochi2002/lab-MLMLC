@@ -7,7 +7,11 @@ import tempfile
 import unittest
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-import pipeline as p
+# Load by path under a unique name: other tests in this directory put
+# api_negative_sampling/pipeline.py into sys.modules['pipeline'] (name collision).
+import importlib.util
+_spec=importlib.util.spec_from_file_location('hierarchical_api_selection_pipeline_under_test',Path(__file__).resolve().parents[1]/'pipeline.py')
+p=importlib.util.module_from_spec(_spec);sys.modules[_spec.name]=p;_spec.loader.exec_module(p)
 
 class SplitSafetyTests(unittest.TestCase):
     def records(self):
