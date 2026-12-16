@@ -13,6 +13,8 @@ import json
 import os
 import re
 import shlex
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -24,7 +26,7 @@ WRITERS = {"cp", "tee", "rsync", "ln", "install", "dd", "touch", "mkdir", "chmod
 
 HEAVY_PATTERNS = [
     r"scripts/inference/(run_|mashup_)[^/\s]*\.py",
-    r"scripts/hierarchical_api_selection/(?!.*tests/)[^\s]*\.py",
+    r"scripts/hierarchical_api_selection/(?:[^\s/]+/)?(?:run_[^\s/]*|training|classifier_pipeline|pipeline)\.py",
     r"scripts/experiments/[^/\s]*\.py",
     r"scripts/create_study_data_and_model/mashup_[^/\s]*\.py",
     r"scripts/baselines/run_[^/\s]*\.py",
@@ -32,9 +34,37 @@ HEAVY_PATTERNS = [
 HEAVY_WORDS = re.compile(r"(^|[\s;&|(])(torchrun|accelerate\s+launch|deepspeed)\b")
 
 
-def is_protected(token: str, cwd: Path) -> bool:
+SHELLS = {"bash", "sh", "zsh", "dash", "ksh"}
+INTERPRETER = re.compile(r"^(python[0-9.]*|perl|ruby|node)$")
+# Python/Perl/Ruby/Node calls that delete/move files, or that write them.
+CODE_DESTRUCTIVE = re.compile(
+    r"rmtree|os\.remove|os\.unlink|\.unlink\(|os\.rmdir|\.rmdir\(|os\.rename|os\.replace"
+    r"|shutil\.move|unlink\s|rmdir\s|File\.delete|fs\.(rm|unlink|rename)")
+CODE_WRITE = re.compile(
+    r"open\([^)]*['\"][wax][+b]?['\"]|Path\([^)]*\)\.(?:rename|replace)\(|\.write_text\(|\.write_bytes\(|\.touch\(|\.mkdir\(|shutil\.copy"
+    r"|\.to_csv\(|\.to_json\(|\.to_parquet\(|json\.dump\(|torch\.save\(|np\.save|\.savefig\(|writeFile")
+STRING_LITERAL = re.compile(r"""(['"])(.*?)\1""")
+
+
+def expand(token: str, cwd: Path) -> str:
+    """Expand the variables a guard can know: $HOME and $PWD (also ${...})."""
+    home = str(Path.home())
+    for var, val in (("HOME", home), ("PWD", str(cwd))):
+        token = re.sub(r"\$\{" + var + r"\}|\$" + var + r"(?![A-Za-z0-9_])", lambda _m, v=val: v, token)
+    return token
+
+
+def maybe_protected(token: str) -> bool:
+    """A path with an unresolved $VAR / `cmd` that names a protected directory."""
     token = token.strip("'\"")
-    if not token or token.startswith("-"):
+    if "$" not in token and "`" not in token:
+        return False
+    return any(part in PROTECTED for part in re.split(r"[/'\"]", token))
+
+
+def is_protected(token: str, cwd: Path) -> bool:
+    token = expand(token.strip("'\""), cwd)
+    if not token or token.startswith("-") or "$" in token or "`" in token:
         return False
     token = token.split("=", 1)[-1] if token.startswith("--") else token
     token = re.split(r"[*?\[]", token, maxsplit=1)[0] or "."
@@ -69,20 +99,75 @@ def split_segments(cmd: str) -> list[list[str]]:
     return segs
 
 
-def decide(cmd: str, cwd: Path) -> tuple[str, str] | None:
+def check_inline_code(code: str, cwd: Path) -> tuple[str, str] | None:
+    """Heuristic for `python -c` / heredoc code: a protected path in a string literal plus a delete/write call."""
+    paths = [lit for _q, lit in STRING_LITERAL.findall(code) if is_protected(lit, cwd)]
+    if not paths:
+        return None
+    if CODE_DESTRUCTIVE.search(code):
+        return "deny", f"インラインコードで研究資産を削除・移動しようとしています（AGENTS.md）: {', '.join(paths[:3])}。人間が対象と操作を明示して自分で実行してください。"
+    if CODE_WRITE.search(code):
+        return "ask", f"インラインコードから保護ディレクトリへの書き込み: {', '.join(paths[:3])}"
+    return None
+
+
+def decide(cmd: str, cwd: Path, depth: int = 0) -> tuple[str, str] | None:
+    if depth > 3:
+        return "ask", "入れ子のシェル呼び出しが深すぎるため判定できません。"
+    cmd = re.sub(r"\$\(\s*pwd\s*\)|`\s*pwd\s*`", "$PWD", cmd)
     ask_reason = None
-    for seg in split_segments(cmd):
+    segments = split_segments(cmd)
+    any_protected = any(is_protected(t, cwd) or maybe_protected(t) for seg in segments for t in seg[1:])
+    for seg in segments:
         # strip leading wrappers
-        while seg and (seg[0] in {"sudo", "env", "nohup", "time", "command", "xargs"} or "=" in seg[0] and not seg[0].startswith("-")):
+        via_xargs = False
+        while seg and (seg[0] in {"sudo", "env", "nohup", "time", "command", "xargs", "exec", "nice", "ionice", "timeout"} or "=" in seg[0] and not seg[0].startswith("-")):
+            via_xargs = via_xargs or seg[0] == "xargs"
             seg = seg[1:]
+            while via_xargs and seg and seg[0].startswith("-"):  # xargs options
+                seg = seg[1:]
         if not seg:
             continue
         prog = os.path.basename(seg[0])
         args = seg[1:]
         if prog in {"cd", "pushd"}:
-            target = Path(os.path.expanduser(args[0])) if args else Path.home()
+            target = Path(os.path.expanduser(expand(args[0].strip("'\""), cwd))) if args else Path.home()
             cwd = Path(os.path.normpath(target if target.is_absolute() else cwd / target))
             continue
+
+        # nested shells: bash -c "...", eval "..."
+        nested = None
+        if prog in SHELLS and "-c" in args and args.index("-c") + 1 < len(args):
+            nested = args[args.index("-c") + 1]
+        elif prog == "eval":
+            nested = " ".join(args)
+        if nested is not None:
+            sub = decide(nested, cwd, depth + 1)
+            if sub and sub[0] == "deny":
+                return sub
+            if sub:
+                ask_reason = ask_reason or sub[1]
+            continue
+
+        # inline interpreter code: python -c "...", perl -e "...", python - <<EOF
+        if INTERPRETER.match(prog):
+            code = None
+            for flag in ("-c", "-e"):
+                if flag in args and args.index(flag) + 1 < len(args):
+                    code = args[args.index(flag) + 1]
+            if code is None and "<<" in cmd:
+                code = cmd
+            if code is not None:
+                sub = check_inline_code(code, cwd)
+                if sub and sub[0] == "deny":
+                    return sub
+                if sub:
+                    ask_reason = ask_reason or sub[1]
+
+        if via_xargs and prog in DESTRUCTIVE and any_protected:
+            return "deny", f"保護ディレクトリ由来の一覧を xargs {prog} に渡しています。人間が対象を確認して自分で実行してください。"
+        if prog in DESTRUCTIVE and any(maybe_protected(a) for a in args):
+            ask_reason = ask_reason or f"未展開の変数を含むパスで保護ディレクトリ名を {prog} しようとしています: {' '.join(a for a in args if maybe_protected(a))}。実際のパスを確認してください。"
 
         # redirects: tokens after > or >>
         for i, t in enumerate(seg):
@@ -102,14 +187,86 @@ def decide(cmd: str, cwd: Path) -> tuple[str, str] | None:
     if ask_reason:
         return "ask", ask_reason + "（既存成果物の上書きでないこと・許可された出力先であることを確認してください）"
 
-    if "unittest" not in cmd and "pytest" not in cmd:
-        for pat in HEAVY_PATTERNS:
-            m = re.search(pat, cmd)
-            if m and "/tests/" not in m.group(0) and not os.path.basename(m.group(0)).startswith("test_"):
-                return "ask", f"GPU学習・全体評価の可能性がある処理です: {m.group(0)}。対象・出力先・計算コストを確認してから許可してください（AGENTS.md）。"
-        if HEAVY_WORDS.search(cmd):
-            return "ask", "分散/GPU学習ランチャーの実行です。対象・出力先・計算コストを確認してください。"
+    heavy = heavy_target(cmd)
+    if heavy:
+        return heavy_decision(heavy)
     return None
+
+
+SAFE_FLAGS = {"--dry-run", "--help", "-h"}
+
+
+def heavy_target(cmd: str) -> str | None:
+    """Return the heavy script/launcher a command would start, or None.
+
+    A segment that carries --dry-run/--help is not heavy (launchers here only
+    build/print a plan in that mode).
+    """
+    for seg in split_segments(cmd):
+        text = " ".join(seg)
+        if "unittest" in text or "pytest" in text:
+            continue
+        if SAFE_FLAGS & set(seg):
+            continue
+        for pat in HEAVY_PATTERNS:
+            m = re.search(pat, text)
+            if m and "/tests/" not in m.group(0) and not os.path.basename(m.group(0)).startswith("test_"):
+                return m.group(0)
+        if HEAVY_WORDS.search(text):
+            return "torchrun/accelerate/deepspeed"
+    return None
+
+
+MIN_FREE_BYTES = 20 * 1024 ** 3  # same order as the launcher's 20GiB reserve
+
+
+def gpu_processes() -> list[str]:
+    try:
+        out = subprocess.run(
+            ["nvidia-smi", "--query-compute-apps=pid,process_name,used_memory", "--format=csv,noheader"],
+            capture_output=True, text=True, timeout=8,
+        ).stdout
+        return [line.strip() for line in out.splitlines() if line.strip()]
+    except Exception:
+        return ["(nvidia-smi 取得失敗)"]
+
+
+def running_heavy_processes() -> list[str]:
+    found = []
+    me = os.getpid()
+    for pid in os.listdir("/proc"):
+        if not pid.isdigit() or int(pid) == me:
+            continue
+        try:
+            raw = Path(f"/proc/{pid}/cmdline").read_bytes()
+        except OSError:
+            continue
+        argv = [a.decode(errors="replace") for a in raw.split(b"\0") if a]
+        if not argv or not os.path.basename(argv[0]).startswith("python") or "guard_bash.py" in raw.decode(errors="replace"):
+            continue  # only real python processes, not shells whose command text mentions a script
+        cmdline = " ".join(argv)
+        if any(re.search(p, cmdline) for p in HEAVY_PATTERNS) and not SAFE_FLAGS & set(cmdline.split()):
+            found.append(f"pid {pid}: {cmdline[:160]}")
+    return found
+
+
+def heavy_decision(target: str) -> tuple[str, str]:
+    procs = running_heavy_processes()
+    gpu = gpu_processes()
+    try:
+        free = shutil.disk_usage(ROOT / "results").free
+    except OSError:
+        free = -1
+    status = (f"GPU計算プロセス: {', '.join(gpu) if gpu else 'なし'} / "
+              f"実行中の学習・推論スクリプト: {len(procs)}件 / results/ 空き容量: {free / 1024 ** 3:,.0f} GiB")
+    if procs:
+        return "deny", (f"{target} を起動しようとしていますが、既に学習・推論スクリプトが実行中です: "
+                        + "; ".join(procs[:3]) + f"。{status}。終了を待つか、人間が判断して手動で起動してください。")
+    if 0 <= free < MIN_FREE_BYTES:
+        return "deny", f"ディスク空き容量が不足しています（20GiB未満）。{status}。チェックポイントの削除は行わず、人間に判断を仰いでください。"
+    return "ask", (f"GPU学習・全体評価の可能性がある処理です: {target}。{status}。"
+                   "対象・出力先・計算コストを確認してから許可してください（AGENTS.md）。"
+                   "長時間の学習は /train-prep で準備し、人間が tmux で起動する運用を推奨。")
 
 
 def main() -> int:
