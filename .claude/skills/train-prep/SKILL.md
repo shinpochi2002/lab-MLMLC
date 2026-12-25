@@ -20,17 +20,23 @@ argument-hint: "[launcher.py] [--output <dir>]"
    - 存在しない → 新規実行
    - `run_manifest.json` と `progress.json` がある → 再開（resume）。state・completed/total を報告
    - launcher 管理外のディレクトリ → ランチャーが拒否するので、新しい `--output` が必要と報告
-   - **注意**: 既存出力に対する dry-run は、完了済みの全モデルの SHA-256 を検証するため数十分〜数時間かかることがある。既に完了済みが多い場合は、実行前にユーザーに確認する。
-4. **dry-run**（GPU では import と CUDA の有無の確認だけを行い、モデルの構築も学習もしない。hook は通過する）:
+   - **注意**: 既存出力に対する dry-run は、完了済みの全モデルの SHA-256 を検証するため数十分〜数時間かかることがある。既に完了済みが多い場合は、実行前にユーザーに確認する。v1-CV（`run_v1_cv.py`）の dry-run は例外で、`completed.json` の数を数えるだけで中身は検証しない（検証は `--run` の再開時）。
+   - **v1-CV のみ：秘密情報の確認**（dry-run の前と、`--run` を起動するシェルの両方）。`HF_`・`NVIDIA_` などで始まる環境変数は値ごと manifest とログに残る。次で変数名だけを確かめ、何か出たら値は表示せずに止めて報告する: `env | cut -d= -f1 | grep -E '^(CUDA|CUDNN|CUBLAS|NVIDIA|NCCL|TORCH|PYTORCH|HF|TRANSFORMERS|OMP|MKL)_.*(TOKEN|KEY|SECRET|PASSWORD)'`
+4. **dry-run**（GPU では import と CUDA の有無の確認だけを行い、モデルの構築も学習もしない。hook は通過する）。
+   `<python>` はランチャーごとに決まっている。dry-run と `--run` で必ず同じものを使う（v1-CV は fingerprint に実行ファイルと全パッケージが入り、違えば再開を拒否するため）:
+   - `run_v1_cv.py`（v1-CV）: `/home/nakagawa/lab-MLMLC/.venv/bin/python -I`（`-I` 必須。`--stage folds|final` も必須。worker は同じ Python で起動され、GPU の dry-run は cuDNN の取得のため torch を読み込む）
+   - それ以外（新v1 など）: `source /home/nakagawa/venvs/swallow-py312/bin/activate` のうえで `python`
+   - いずれもリポジトリのルートで、ランチャーを `scripts/hierarchical_api_selection/...` のパスで指定する（`/train-status` がコマンドラインのパスでランチャーを検出するため）
    ```bash
-   cd /home/nakagawa/lab-MLMLC && source /home/nakagawa/venvs/swallow-py312/bin/activate
+   cd /home/nakagawa/lab-MLMLC
    mkdir -p ~/.local/state/lab-MLMLC-devtools/train-prep
-   python <launcher> --dry-run --device cuda:0 [--output <dir>] \
+   <python> <launcher> --dry-run --device cuda:0 [--output <dir>] \
      --plan-output ~/.local/state/lab-MLMLC-devtools/train-prep/plan-$(date +%Y%m%dT%H%M%S).json \
      > ~/.local/state/lab-MLMLC-devtools/train-prep/dryrun-$(date +%Y%m%dT%H%M%S).log 2>&1; echo "exit=$?"
    ```
    ランチャーが `--plan-output` をサポートしない場合は省略する。ログは head/tail だけ読む（805 行のジョブ一覧が出るため）。
 5. **plan の読み取り**: `learning_runs`（総 fit 数）、`estimated_all_checkpoint_bytes`、`initial_disk_check`（free / required）、`verified_completed_uids` の件数、`environment`（GPU 名・available・versions）、`gpu_warning`、`fingerprint`。
+   - v1-CV のキーは別: 標準出力の `estimate.*`（`jobs`、`stopping_counts`、`gpu_hours_by_es_epochs`、`required_free_bytes`）、`disk_free_bytes`、`output_state`、`completed_markers`（**未検証**の完了マーカー数。「検証済み」と報告しない）、`fingerprint_changes`（最大20件で打ち切り。20件なら他にも変更があり得る）、`environment`。
 6. **報告**（表形式）:
    - 対象 HEAD、ランチャー、出力先、新規 or 再開（完了済み件数／総数）
    - 総 fit 数・チェックポイント見積もり・ディスク空き（必要量 = 見積もり×1.1 + 20GiB）
@@ -41,7 +47,7 @@ argument-hint: "[launcher.py] [--output <dir>]"
    ```bash
    tmux new -s <名前>        # tmux 内なら: tmux new-window -n <名前>
    cd /home/nakagawa/lab-MLMLC
-   source /home/nakagawa/venvs/swallow-py312/bin/activate
-   python <launcher> --run --device cuda:0 [--output <dir>]
+   <python> <launcher> --run --device cuda:0 [--output <dir>]   # <python> は手順4と同じ
    ```
+   v1-CV の運用上の注意（ランチャーでは防げないもの）も添える: 同じ GPU で別のランチャー（folds と final、本番とパイロット）を同時に動かさない。再開する前に `pgrep -af common_cv/train_fold.py` と `nvidia-smi` で前回の worker が残っていないか確かめ（`nvidia-smi` だけではスクリプト名が分からないことがある）、残っていれば人間が止めてから再開する。
    最後に、起動後は `/train-status` か `/loop 30m /train-status` で監視できることを案内する。
